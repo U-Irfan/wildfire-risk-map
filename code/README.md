@@ -1,0 +1,104 @@
+# Modelling code: predicting wildfire starts at California's WUI
+
+Python code for the final-year project models and experiments. The website
+(`index.html`) and its README at the repo root are separate.
+
+One sample is one place on one day. The label says whether a recorded fire
+started there that day. Inputs are the 10 days before the day (never the day
+itself) plus fixed inputs:
+
+- daily, global (default): ERA5-Land max/min temperature, dewpoint, rain, wind
+  u/v, top-layer soil moisture
+- daily, US only (comparison only): GRIDMET erc, bi, fm100, fm1000, vs, rmin, vpd
+- fixed: MODIS NDVI/EVI, SRTM elevation/slope/aspect, GPWv4 population density
+- fire history (optional): FPA FOD fires 1992-2011 within 1, 5 and 10 km and the
+  distance to the nearest one
+- WUI block features (optional): appended automatically when
+  `data/block_features.csv` (keyed by `sample_id`) exists
+- excluded: `road_dist_m` (a shortcut: alone it gave AUPRC 0.81) and `landcover`
+
+Tasks:
+
+| name | question | samples | 2019 chance AUPRC |
+|---|---|---|---|
+| `where` | which places? each fire vs 2 matched no-fire places (same year, +-30 days, same housing-density band) | `samples_all.csv` | 0.333 |
+| `where_hist` | same, plus fire history (+ block) | `samples_all.csv` | 0.333 |
+| `when` | which days? each fire vs the same place 7 days before and after | `samples_xover.csv` | 0.4065 |
+
+Years: train 2012-2018, validate 2019. **2020 is the locked test year:
+`data.load_task` drops those rows as soon as the files are read, so nothing here
+can score, tune on or look at them.**
+
+## Setup
+
+```
+pip install -r requirements.txt
+```
+
+Data are not in git. Put them in `$WILDFIRE_WORK/data/` (default
+`/home/claude/work/data/`): `samples_all.csv`, `features_all.csv`,
+`samples_xover.csv`, `features_xover.csv`, and the FOD sqlite at
+`$WILDFIRE_WORK/fod/Data/FPA_FOD_20221014.sqlite` (or set `WILDFIRE_FOD`).
+Outputs go to `$WILDFIRE_WORK/results` and `$WILDFIRE_WORK/figures` and are
+copied into `code/results` and `code/figures` here.
+
+## Package `wildfire/`
+
+| file | what it does |
+|---|---|
+| `config.py` | paths, input lists, input groups, figure style and colours |
+| `history.py` | fire-history inputs from FOD (BallTree, haversine); `python -m wildfire.history` |
+| `data.py` | loading, 2020 lock, clip to 0.1-99.9 percentiles and standardise on training rows (one scaling per daily variable across its 10 days), missing -> 0, arrays for flat and sequence models |
+| `models.py` | logistic regression, random forest, LightGBM, and LSTM / GRU / temporal CNN / Transformer (PyTorch) with a shared head and training loop |
+| `evaluate.py` | AUPRC, AUROC, best-threshold F1, top-third recall, paired cluster bootstrap over `pair_id` groups |
+| `settings.py` | the settings chosen on 2019 in E0-E2, reused later without re-tuning |
+| `regions.py` | k-means (k = 5) regions and North/Central/South latitude bands |
+| `calibration.py` | prior correction (Dal Pozzolo et al. 2015) and reliability bins |
+| `preds.py` | loads the saved 2019 predictions |
+
+## Experiments (`experiments/`, run from `code/`, in this order)
+
+| script | experiment | outputs |
+|---|---|---|
+| `e0_reproduction.py` | reproduce the original LR / RF / LSTM 2019 results, three tasks | `results/reproduction.json` |
+| `e1_lightgbm.py` | LightGBM baseline (grid + early stopping on 2019) | `results/lightgbm.json` |
+| `e2_deep.py` | LSTM tuning, GRU, temporal CNN, Transformer; best config x 3 seeds | `results/deep.json` |
+| `e3_significance.py` | paired cluster bootstrap of AUPRC differences (2,000 resamples) | `results/significance.json` |
+| `e4_rolling_origin.py` | train 2012..k-1, score year k, k = 2015-2019 | `results/rolling_origin.json`, `figures/rolling_origin.png` |
+| `e5_spatial.py` | spatial hold-out regions inside California | `results/spatial.json`, `figures/spatial.png`, `figures/spatial_regions.png` |
+| `e6_learning_curves.py` | 1k-18.7k training fires | `results/learning_curves.json`, `figures/learning_curves.png` |
+| `e7_importance.py` | permutation importance by input group; SHAP for LightGBM | `results/importance.json`, `figures/importance.png`, `figures/shap_*.png` |
+| `e8_ablations.py` | inputs added one group at a time; GRIDMET comparison | `results/ablations.json`, `figures/ablations.png` |
+| `e9_size_cause.py` | results by fire size and by FOD cause | `results/size_cause.json`, `figures/size_cause.png` |
+| `e10_calibration.py` | reliability and prior correction to per-cell-day probabilities | `results/calibration.json`, `figures/calibration.png` |
+| `e11_errors.py` | which fires are missed (month, region, size); PR curves | `results/errors.json`, `figures/errors.png`, `figures/pr_curves.png` |
+
+Example:
+
+```
+cd code
+python -m wildfire.history
+python experiments/e0_reproduction.py
+python experiments/e1_lightgbm.py
+python experiments/e2_deep.py          # resumable
+python experiments/e3_significance.py  # needs E0-E2 predictions
+...
+```
+
+`run_all.sh` runs everything in order. E3, E9, E10 and E11 read the 2019
+predictions that E0-E2 save in `$WILDFIRE_WORK/cache/preds`. E4-E8 read the
+chosen settings from `results/reproduction.json`, `lightgbm.json` and
+`deep.json`, so run E0-E2 first.
+
+## Protocol notes
+
+- Model selection uses 2019 everywhere: C for LR, depth for RF, config and
+  number of trees for LightGBM, config and best epoch for the deep models. The
+  2019 numbers are therefore slightly optimistic; the locked 2020 year is the
+  unbiased check.
+- Where the scored data must not choose anything (rolling-origin E4, spatial
+  hold-out E5), the LSTM trains for the E0 best epoch and LightGBM for the E1
+  number of trees, with no early stopping.
+- F1 is the best F1 over thresholds (as in the original results).
+- Fire-history counts and distances are log1p-transformed before clipping and
+  standardising.
