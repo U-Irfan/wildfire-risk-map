@@ -18,7 +18,7 @@ from shapely.geometry import box  # noqa: E402
 from pyproj import Transformer  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import export_blocks as eb  # noqa: E402
 
 TO5070 = Transformer.from_crs(4326, 5070, always_xy=True)
