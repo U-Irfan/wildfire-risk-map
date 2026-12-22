@@ -9,6 +9,7 @@ Model selection always uses 2019 AUPRC (validation year); 2020 is never used.
 """
 import copy
 import time
+import warnings
 
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
@@ -64,6 +65,7 @@ class LightGBM:
 
     def fit(self, train, val=None):
         import lightgbm as lgb
+        warnings.filterwarnings("ignore", message=".*eval_set.*")
         self.m = lgb.LGBMClassifier(**self.kw)
         if self.early_stopping and val is not None:
             self.m.fit(train.flat, train.y, eval_set=[(val.flat, val.y)],

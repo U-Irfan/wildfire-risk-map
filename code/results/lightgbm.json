@@ -1,0 +1,209 @@
+{
+  "where": {
+    "AUPRC": 0.5476709603980583,
+    "AUROC": 0.6924342962105843,
+    "F1": 0.5543894719307013,
+    "F1@0.5": 0.3753590807532716,
+    "chance": 0.3333333333333333,
+    "n": 6585,
+    "best_config": {
+      "num_leaves": 15,
+      "learning_rate": 0.1
+    },
+    "best_iteration": 323,
+    "grid": [
+      {
+        "config": {
+          "num_leaves": 15,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.5421809685570053,
+        "seconds": 7.1,
+        "best_iteration": 538
+      },
+      {
+        "config": {
+          "num_leaves": 15,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.5476709603980583,
+        "seconds": 4.3,
+        "best_iteration": 323
+      },
+      {
+        "config": {
+          "num_leaves": 31,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.5474120357023615,
+        "seconds": 8.6,
+        "best_iteration": 558
+      },
+      {
+        "config": {
+          "num_leaves": 31,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.538126937440824,
+        "seconds": 2.7,
+        "best_iteration": 67
+      },
+      {
+        "config": {
+          "num_leaves": 63,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.544315384430666,
+        "seconds": 5.1,
+        "best_iteration": 141
+      },
+      {
+        "config": {
+          "num_leaves": 63,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.5438742894926447,
+        "seconds": 4.2,
+        "best_iteration": 116
+      }
+    ]
+  },
+  "where_hist": {
+    "AUPRC": 0.6435187933797671,
+    "AUROC": 0.7543533916905787,
+    "F1": 0.5984541774015458,
+    "F1@0.5": 0.4997108155002892,
+    "chance": 0.3333333333333333,
+    "n": 6585,
+    "best_config": {
+      "num_leaves": 31,
+      "learning_rate": 0.03
+    },
+    "best_iteration": 570,
+    "grid": [
+      {
+        "config": {
+          "num_leaves": 15,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.6393092327242516,
+        "seconds": 7.8,
+        "best_iteration": 524
+      },
+      {
+        "config": {
+          "num_leaves": 15,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.6384278632368808,
+        "seconds": 2.8,
+        "best_iteration": 146
+      },
+      {
+        "config": {
+          "num_leaves": 31,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.6435187933797671,
+        "seconds": 9.8,
+        "best_iteration": 570
+      },
+      {
+        "config": {
+          "num_leaves": 31,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.6409151319494352,
+        "seconds": 3.3,
+        "best_iteration": 105
+      },
+      {
+        "config": {
+          "num_leaves": 63,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.6404146570204013,
+        "seconds": 6.2,
+        "best_iteration": 148
+      },
+      {
+        "config": {
+          "num_leaves": 63,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.6388613979760317,
+        "seconds": 3.4,
+        "best_iteration": 34
+      }
+    ]
+  },
+  "when": {
+    "AUPRC": 0.4791200682749901,
+    "AUROC": 0.5790510982626094,
+    "F1": 0.5879905699625573,
+    "F1@0.5": 0.19421793921423278,
+    "chance": 0.4064814814814815,
+    "n": 5400,
+    "best_config": {
+      "num_leaves": 31,
+      "learning_rate": 0.03
+    },
+    "best_iteration": 160,
+    "grid": [
+      {
+        "config": {
+          "num_leaves": 15,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.47868595101001915,
+        "seconds": 2.7,
+        "best_iteration": 162
+      },
+      {
+        "config": {
+          "num_leaves": 15,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.4742622465521966,
+        "seconds": 1.6,
+        "best_iteration": 42
+      },
+      {
+        "config": {
+          "num_leaves": 31,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.4791200682749901,
+        "seconds": 3.7,
+        "best_iteration": 160
+      },
+      {
+        "config": {
+          "num_leaves": 31,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.4730773703060487,
+        "seconds": 2.0,
+        "best_iteration": 43
+      },
+      {
+        "config": {
+          "num_leaves": 63,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.4759374172703645,
+        "seconds": 4.3,
+        "best_iteration": 119
+      },
+      {
+        "config": {
+          "num_leaves": 63,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.46689328050638756,
+        "seconds": 2.4,
+        "best_iteration": 24
+      }
+    ]
+  }
+}

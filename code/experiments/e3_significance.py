@@ -11,30 +11,12 @@ python experiments/e3_significance.py -> results/significance.json
 import sys
 from pathlib import Path
 
-import numpy as np
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from wildfire.data import VARIANTS, load_task  # noqa: E402
+from wildfire.data import VARIANTS  # noqa: E402
+from wildfire.preds import DEEP, aligned  # noqa: E402
 from wildfire.evaluate import cluster_bootstrap_diff, fast_ap  # noqa: E402
-from wildfire.io import load_preds, log_md, md_table, save_json, stamp  # noqa: E402
-
-DEEP = ["LSTM", "GRU", "TCN", "Transformer"]
-
-
-def aligned(var):
-    df = load_task(VARIANTS[var][0])
-    va = df[df.split == "val"].reset_index(drop=True)
-    preds = {}
-    for m in ["LR", "RF", "LightGBM"] + DEEP:
-        r = load_preds(var, m)
-        if r is None:
-            continue
-        sid, p = r
-        s = dict(zip(sid, p))
-        preds[m] = np.array([s[i] for i in va.sample_id])
-    return va, preds
-
+from wildfire.io import log_md, md_table, save_json, stamp  # noqa: E402
 
 def main():
     out, rows = {}, []
