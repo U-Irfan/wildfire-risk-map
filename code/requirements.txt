@@ -1,0 +1,7 @@
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+lightgbm>=4.0
+shap>=0.44
+torch>=2.2
+matplotlib>=3.8
