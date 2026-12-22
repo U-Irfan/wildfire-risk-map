@@ -1,0 +1,9 @@
+# Data and caches stay out of git (large CSVs)
+data/
+*.csv
+*.npz
+*.pkl
+cache/
+__pycache__/
+*.pyc
+*.log
