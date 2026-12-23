@@ -5,3 +5,5 @@ lightgbm>=4.0
 shap>=0.44
 torch>=2.2
 matplotlib>=3.8
+geopandas>=0.14
+pyogrio>=0.7

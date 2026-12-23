@@ -69,7 +69,7 @@ def shap_part(out):
     fig = plt.gcf()
     fig.set_size_inches(8, 7)
     ax = fig.axes[0]
-    ax.set_xlabel("SHAP value (change in log-odds of a fire; LightGBM, where + history, 2019)")
+    ax.set_xlabel("SHAP value (change in log-odds of a fire; LightGBM, where + history + block, 2019)")
     save_fig(fig, "shap_beeswarm_where")
     plt.close(fig)
     absmean = np.abs(sv).mean(0)
@@ -82,7 +82,7 @@ def shap_part(out):
     ax.barh(order, [by_group[g] for g in order], color=COLOURS["LightGBM"])
     ax.set_xlabel("Sum over inputs of mean |SHAP| (log-odds)")
     ax.set_ylabel("Input group")
-    ax.set_title("LightGBM, where + history, 2019 validation")
+    ax.set_title("LightGBM, where + history + block, 2019 validation")
     save_fig(fig, "shap_groups_where")
     plt.close(fig)
     top = sorted(zip(names, absmean), key=lambda t: -t[1])[:20]

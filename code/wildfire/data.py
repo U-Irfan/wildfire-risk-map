@@ -175,5 +175,5 @@ VARIANTS = {
     "when": ("when", False),            # same-place / case-crossover
 }
 VARIANT_LABELS = {"where": "Where (conditions only)",
-                  "where_hist": "Where + history",
+                  "where_hist": "Where + history + block",
                   "when": "When (same place)"}

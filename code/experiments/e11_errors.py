@@ -76,7 +76,7 @@ def main():
         ax.set_ylim(0, 1)
     axes[0].set_ylabel("Share of 2019 fires in top-scored third")
     axes[0].legend(fontsize=8, loc="upper left")
-    fig.suptitle("Where + history, 2019 validation: which fires are missed", fontsize=10)
+    fig.suptitle("Where + history + block, 2019 validation: which fires are missed", fontsize=10)
     fig.tight_layout()
     save_fig(fig, "errors")
 

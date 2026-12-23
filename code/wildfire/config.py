@@ -47,6 +47,7 @@ GROUPS = {
     "terrain": ["elevation", "slope", "aspect"],
     "population": ["population_density"],
     "fire history": HISTORY,
+    "WUI block": ["blk_huden", "blk_area_km2", "blk_veg_pc", "blk_intermix", "blk_interface"],
 }
 
 COLOURS = {
