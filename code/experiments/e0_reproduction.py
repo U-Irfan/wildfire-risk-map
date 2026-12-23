@@ -12,8 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from wildfire.data import VARIANTS, get_split  # noqa: E402
 from wildfire.evaluate import metrics  # noqa: E402
-from wildfire.io import (load_json, log_md, md_table, save_json,  # noqa: E402
-                         save_preds, stamp)
+from wildfire.io import (load_json, load_preds, log_md, md_table,  # noqa: E402
+                         save_json, save_preds, stamp)
 from wildfire.models import LR_GRID, RF_GRID, tune  # noqa: E402
 
 TARGETS = {  # 2019 AUPRC from results_overnight.csv
@@ -32,6 +32,8 @@ def main(models, variants):
         tr, va = get_split(task, hist)
         print(f"{var}: train {tr.flat.shape}, val {va.flat.shape}", flush=True)
         for name in models:
+            if name in out.get(var, {}) and load_preds(var, name) is not None:
+                continue  # finished before a restart
             cfg, m, p, table = tune(name, GRIDS[name], tr, va)
             r = metrics(va.y, p)
             r.update(best_config=cfg, grid=table, target_AUPRC=TARGETS[var][name],

@@ -26,7 +26,7 @@ class LR:
         self.C = C
 
     def fit(self, train, val=None):
-        self.m = LogisticRegression(C=self.C, max_iter=2000).fit(train.flat, train.y)
+        self.m = LogisticRegression(C=self.C, max_iter=3000).fit(train.flat, train.y)
         return self
 
     def predict(self, a):

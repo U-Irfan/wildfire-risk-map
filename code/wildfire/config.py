@@ -25,11 +25,18 @@ ERA5 = [
 # GRIDMET daily variables: US-only, comparison only.
 GRIDMET = ["erc", "bi", "fm100", "fm1000", "vs", "rmin", "vpd"]
 # Fixed (single-value) default inputs.
-FIXED = ["NDVI", "EVI", "elevation", "slope", "aspect", "population_density"]
+# Aspect is an angle, so it enters as sine and cosine (as in the original pipeline).
+FIXED = ["NDVI", "EVI", "elevation", "slope", "aspect_sin", "aspect_cos", "population_density"]
 # Excluded: road_dist_m (shortcut), landcover (check only).
-HISTORY = ["hist_n_1km", "hist_n_5km", "hist_n_10km", "hist_nearest_km"]
-# Block features appended when block_features.csv exists (SILVIS WUI blocks).
-BLOCK_FILE = DATA / "block_features.csv"
+# Extra per-sample inputs (history_features.csv, same columns and transforms
+# as the original pipeline; all already log1p-transformed except vegetation_pc):
+BLOCK = ["housing_density", "block_area", "vegetation_pc"]          # SILVIS WUI block
+HISTORY = ["past_fires_1km", "past_fires_5km", "past_fires_10km",
+           "nearest_past_fire_km"]                                   # FOD 1992-2011
+WUI_CLASS = ["wui_intermix", "wui_interface"]                        # optional, not default
+EXTRA_FILE = DATA / "history_features.csv"           # combined file used by the models
+ORIGINAL_EXTRA = DATA / "history_features_original.csv"  # from the original pipeline
+BLOCK_FILE = DATA / "block_features.csv"             # rebuilt block join (blocks.py)
 
 TASK_FILES = {
     "where": ("samples_all.csv", "features_all.csv"),
@@ -44,10 +51,10 @@ GROUPS = {
     "wind": ["u_component_of_wind_10m", "v_component_of_wind_10m"],
     "soil moisture": ["volumetric_soil_water_layer_1"],
     "vegetation": ["NDVI", "EVI"],
-    "terrain": ["elevation", "slope", "aspect"],
+    "terrain": ["elevation", "slope", "aspect_sin", "aspect_cos"],
     "population": ["population_density"],
     "fire history": HISTORY,
-    "WUI block": ["blk_huden", "blk_area_km2", "blk_veg_pc", "blk_intermix", "blk_interface"],
+    "WUI block": BLOCK,
 }
 
 COLOURS = {

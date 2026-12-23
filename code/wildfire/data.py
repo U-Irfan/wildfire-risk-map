@@ -11,19 +11,20 @@ percentiles and standardised (mean 0, sd 1). Statistics come from training
 rows only. A daily variable uses one set of statistics pooled over all 10
 days, so every day of a variable gets the same scaling. Missing values
 (about 1.8%) become 0 after standardising. Fire-history counts and
-distances, block housing density and block area are log1p-transformed
-first (they are heavy-tailed).
+distances, housing density and block area arrive already log1p-transformed
+in history_features.csv (as in the original pipeline). Aspect enters as its
+sine and cosine. The flattened matrix is day-major (all variables of day 0,
+then day 1, ...), as in the original pipeline.
 """
 from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
 
-from .config import (BLOCK_FILE, CACHE, DATA, ERA5, FIXED, HISTORY, N_DAYS,
-                     TASK_FILES)
-from .history import load_history
+from .config import (BLOCK, CACHE, DATA, ERA5, EXTRA_FILE, FIXED, HISTORY,
+                     N_DAYS, TASK_FILES)
 
-LOG1P = set(HISTORY) | {"blk_huden", "blk_area_km2"}  # heavy-tailed
+LOG1P = set()  # extra inputs are already transformed in history_features.csv
 _RAW = {}
 
 
@@ -31,15 +32,11 @@ def daily_cols(var):
     return [f"{var}_d{i}" for i in range(N_DAYS)]
 
 
-def load_block_features():
-    """Optional SILVIS WUI block inputs (housing density, block size,
-    vegetation share, ...) keyed by sample_id. Returns (df, columns) or
-    (None, []) when block_features.csv is not present yet."""
-    if not BLOCK_FILE.exists():
-        return None, []
-    b = pd.read_csv(BLOCK_FILE)
-    cols = [c for c in b.columns if c != "sample_id"]
-    return b, cols
+def load_extra():
+    """Per-sample extra inputs (fire history + WUI block), keyed by sample_id."""
+    if not EXTRA_FILE.exists():
+        raise FileNotFoundError(f"{EXTRA_FILE} missing: run python -m wildfire.blocks && python -m wildfire.history")
+    return pd.read_csv(EXTRA_FILE).drop(columns=["source"], errors="ignore")
 
 
 def load_task(task):
@@ -57,25 +54,19 @@ def load_task(task):
         s = s[s.split != "test"].copy()  # 2020 locked
         f = pd.read_csv(DATA / ff)
         df = s.merge(f, on="sample_id", how="left", validate="1:1")
-        h = load_history(task, sf)
-        df = df.merge(h, on="sample_id", how="left", validate="1:1")
+        df = df.merge(load_extra(), on="sample_id", how="left", validate="1:1")
         df = df.copy()
+        asp = np.deg2rad(df["aspect"].to_numpy(float))
+        df["aspect_sin"], df["aspect_cos"] = np.sin(asp), np.cos(asp)
         df["date"] = pd.to_datetime(df["date"])
         df["year"] = df.date.dt.year
         fire_year = df[df.label == 1].set_index("pair_id").year
         df["pair_year"] = df.pair_id.map(fire_year).astype(int)
         df = df.reset_index(drop=True)
         df.to_pickle(cache)
-    b, bcols = load_block_features()
-    if b is not None:
-        df = df.merge(b, on="sample_id", how="left")
     assert (df.split != "test").all()
     _RAW[task] = df
     return df
-
-
-def block_columns():
-    return load_block_features()[1]
 
 
 @dataclass
@@ -90,14 +81,14 @@ class Arrays:
 
     @property
     def flat(self):
-        """(N, 10V + F): var-major daily columns (v_d0..v_d9 per var), then fixed."""
+        """(N, 10V + F): day-major daily columns (all variables of d0, then d1,
+        ...), then fixed inputs, as in the original pipeline."""
         n = len(self.y)
-        s = np.transpose(self.seq, (0, 2, 1)).reshape(n, -1)
-        return np.hstack([s, self.fixed]).astype(np.float32)
+        return np.hstack([self.seq.reshape(n, -1), self.fixed]).astype(np.float32)
 
     @property
     def flat_names(self):
-        return [c for v in self.daily_vars for c in daily_cols(v)] + list(self.fixed_cols)
+        return [f"{v}_d{i}" for i in range(N_DAYS) for v in self.daily_vars] + list(self.fixed_cols)
 
     def subset(self, idx):
         idx = np.asarray(idx)
@@ -120,40 +111,60 @@ def _apply(x, st):
     return np.where(np.isfinite(out), out, 0.0)
 
 
-def build_arrays(df, train_mask, daily_vars=ERA5, fixed_cols=FIXED):
-    """Standardise with statistics from rows where train_mask is True."""
-    train_mask = np.asarray(train_mask, bool)
+def build_arrays(df, train_mask, daily_vars=ERA5, fixed_cols=FIXED, stats=None):
+    """Standardise with statistics from rows where train_mask is True, or
+    with given stats (e.g. training statistics applied to map cells)."""
+    train_mask = np.asarray(train_mask, bool) if stats is None else None
     n = len(df)
     seq = np.zeros((n, N_DAYS, len(daily_vars)), np.float32)
-    stats = {}
+    new_stats = {}
     for j, v in enumerate(daily_vars):
         x = df[daily_cols(v)].to_numpy(float)
-        st = _clip_scale(x[train_mask].ravel())
-        stats[v] = st
+        st = stats[v] if stats is not None else _clip_scale(x[train_mask].ravel())
+        new_stats[v] = st
         seq[:, :, j] = _apply(x, st)
     fixed = np.zeros((n, len(fixed_cols)), np.float32)
     for j, c in enumerate(fixed_cols):
         x = df[c].to_numpy(float)
         if c in LOG1P:
             x = np.log1p(x)
-        st = _clip_scale(x[train_mask])
-        stats[c] = st
+        st = stats[c] if stats is not None and c in stats else _clip_scale(x[train_mask])
+        new_stats[c] = st
         fixed[:, j] = _apply(x, st)
     meta_cols = [c for c in ["sample_id", "pair_id", "lat", "lon", "date",
                              "fire_acres", "label", "split", "year", "pair_year"]
                  if c in df]
     return Arrays(seq, fixed, df.label.to_numpy(np.int64), list(daily_vars),
-                  list(fixed_cols), df[meta_cols].reset_index(drop=True), stats)
+                  list(fixed_cols), df[meta_cols].reset_index(drop=True), new_stats)
 
 
-def fixed_inputs(history=False, block=True):
-    """Default fixed inputs; with history=True add fire history and, if the
-    block file is present, block features."""
+def load_map():
+    """October 2019 map cell-days (5,003 WUI cells * 31 days): samples_mapmonth
+    + features_mapmonth + extra inputs. The 'label' column of the samples file
+    is a placeholder; observed fires are attached by the caller."""
+    cache = CACHE / "raw_mapmonth.pkl"
+    if cache.exists():
+        return pd.read_pickle(cache)
+    s = pd.read_csv(DATA / "samples_mapmonth.csv")
+    f = pd.read_csv(DATA / "features_mapmonth.csv")
+    df = s.merge(f, on="sample_id", how="left", validate="1:1")
+    df = df.merge(load_extra(), on="sample_id", how="left", validate="1:1").copy()
+    asp = np.deg2rad(df["aspect"].to_numpy(float))
+    df["aspect_sin"], df["aspect_cos"] = np.sin(asp), np.cos(asp)
+    df["date"] = pd.to_datetime(df["date"])
+    df["year"] = df.date.dt.year
+    df["pair_year"] = df.year
+    df = df.reset_index(drop=True)
+    df.to_pickle(cache)
+    return df
+
+
+def fixed_inputs(history=False):
+    """Default fixed inputs; with history=True add the WUI block and fire
+    history inputs (original pipeline order: block, then history)."""
     cols = list(FIXED)
     if history:
-        cols += HISTORY
-        if block:
-            cols += block_columns()
+        cols += BLOCK + HISTORY
     return cols
 
 
