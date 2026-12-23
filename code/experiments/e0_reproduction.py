@@ -24,10 +24,11 @@ TARGETS = {  # 2019 AUPRC from results_overnight.csv
 GRIDS = {"LR": LR_GRID, "RF": RF_GRID, "LSTM": [dict(hidden=64, layers=1, dropout=0.2, seed=0)]}
 
 
-def main(models):
+def main(models, variants):
     out = load_json("reproduction")
     rows = []
-    for var, (task, hist) in VARIANTS.items():
+    for var in variants:
+        task, hist = VARIANTS[var]
         tr, va = get_split(task, hist)
         print(f"{var}: train {tr.flat.shape}, val {va.flat.shape}", flush=True)
         for name in models:
@@ -56,4 +57,6 @@ def main(models):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["LR", "RF", "LSTM"])
-    main(ap.parse_args().models)
+    ap.add_argument("--variants", nargs="+", default=list(VARIANTS))
+    a = ap.parse_args()
+    main(a.models, a.variants)
