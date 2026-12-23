@@ -90,7 +90,7 @@ def main():
     ax.axhline(1 / 3, color=COLOURS["chance"], lw=0.6, ls=":")
     ax.set_xlabel("Mean raw score in bin")
     ax.set_ylabel("Observed fire share in bin")
-    ax.set_title("Reliability, where + history, 2019 (1 fire : 2 no-fire)")
+    ax.set_title("Reliability, where + history + block, 2019 (1 fire : 2 no-fire)")
     ax.legend(fontsize=7)
     ax = axes[1]
     p = np.linspace(0.001, 0.999, 400)

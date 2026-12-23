@@ -13,8 +13,13 @@ itself) plus fixed inputs:
 - fixed: MODIS NDVI/EVI, SRTM elevation/slope/aspect, GPWv4 population density
 - fire history (optional): FPA FOD fires 1992-2011 within 1, 5 and 10 km and the
   distance to the nearest one
-- WUI block features (optional): appended automatically when
-  `data/block_features.csv` (keyed by `sample_id`) exists
+- WUI block features: SILVIS California WUI blocks (2020 census blocks). Each
+  sample point is joined to its block (point in polygon): housing density
+  (`HUDEN2010`, or `HUDEN2020` for 2020 samples), wildland vegetation share
+  (`VEG2011PC` / `VEG2019PC`), WUI class (`WUIFLAG2010` / `WUIFLAG2020`: intermix
+  or interface) and block area (km2, EPSG:5070). Built by
+  `python -m wildfire.blocks` into `data/block_features.csv` (keyed by
+  `sample_id`) and appended to the where + history inputs whenever that file exists
 - excluded: `road_dist_m` (a shortcut: alone it gave AUPRC 0.81) and `landcover`
 
 Tasks:
@@ -22,7 +27,7 @@ Tasks:
 | name | question | samples | 2019 chance AUPRC |
 |---|---|---|---|
 | `where` | which places? each fire vs 2 matched no-fire places (same year, +-30 days, same housing-density band) | `samples_all.csv` | 0.333 |
-| `where_hist` | same, plus fire history (+ block) | `samples_all.csv` | 0.333 |
+| `where_hist` | same, plus fire history and WUI block inputs | `samples_all.csv` | 0.333 |
 | `when` | which days? each fire vs the same place 7 days before and after | `samples_xover.csv` | 0.4065 |
 
 Years: train 2012-2018, validate 2019. **2020 is the locked test year:
@@ -38,7 +43,9 @@ pip install -r requirements.txt
 Data are not in git. Put them in `$WILDFIRE_WORK/data/` (default
 `/home/claude/work/data/`): `samples_all.csv`, `features_all.csv`,
 `samples_xover.csv`, `features_xover.csv`, and the FOD sqlite at
-`$WILDFIRE_WORK/fod/Data/FPA_FOD_20221014.sqlite` (or set `WILDFIRE_FOD`).
+`$WILDFIRE_WORK/fod/Data/FPA_FOD_20221014.sqlite` (or set `WILDFIRE_FOD`), and the
+unzipped SILVIS geodatabase at `$WILDFIRE_WORK/wui/CA_wui_block_1990_2020_change_v4.gdb`
+(or set `WILDFIRE_WUI`).
 Outputs go to `$WILDFIRE_WORK/results` and `$WILDFIRE_WORK/figures` and are
 copied into `code/results` and `code/figures` here.
 
@@ -48,6 +55,7 @@ copied into `code/results` and `code/figures` here.
 |---|---|
 | `config.py` | paths, input lists, input groups, figure style and colours |
 | `history.py` | fire-history inputs from FOD (BallTree, haversine); `python -m wildfire.history` |
+| `blocks.py` | WUI block inputs from the SILVIS block geodatabase; `python -m wildfire.blocks` |
 | `data.py` | loading, 2020 lock, clip to 0.1-99.9 percentiles and standardise on training rows (one scaling per daily variable across its 10 days), missing -> 0, arrays for flat and sequence models |
 | `models.py` | logistic regression, random forest, LightGBM, and LSTM / GRU / temporal CNN / Transformer (PyTorch) with a shared head and training loop |
 | `evaluate.py` | AUPRC, AUROC, best-threshold F1, top-third recall, paired cluster bootstrap over `pair_id` groups |
@@ -78,6 +86,7 @@ Example:
 ```
 cd code
 python -m wildfire.history
+python -m wildfire.blocks
 python experiments/e0_reproduction.py
 python experiments/e1_lightgbm.py
 python experiments/e2_deep.py          # resumable
@@ -100,5 +109,5 @@ chosen settings from `results/reproduction.json`, `lightgbm.json` and
   hold-out E5), the LSTM trains for the E0 best epoch and LightGBM for the E1
   number of trees, with no early stopping.
 - F1 is the best F1 over thresholds (as in the original results).
-- Fire-history counts and distances are log1p-transformed before clipping and
-  standardising.
+- Fire-history counts and distances, block housing density and block area are
+  log1p-transformed before clipping and standardising.

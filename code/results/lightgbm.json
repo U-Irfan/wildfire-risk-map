@@ -205,5 +205,91 @@
         "best_iteration": 34
       }
     ]
+  },
+  "where_hist": {
+    "AUPRC": 0.6532377388044335,
+    "AUROC": 0.763753820289434,
+    "F1": 0.6082454458293385,
+    "F1@0.5": 0.5088319088319089,
+    "chance": 0.3333333333333333,
+    "n": 6585,
+    "best_config": {
+      "num_leaves": 63,
+      "learning_rate": 0.03
+    },
+    "best_iteration": 228,
+    "grid": [
+      {
+        "config": {
+          "num_leaves": 15,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.6521421084198558,
+        "seconds": 10.3,
+        "best_iteration": 815
+      },
+      {
+        "config": {
+          "num_leaves": 15,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.6520002715063904,
+        "seconds": 3.5,
+        "best_iteration": 219
+      },
+      {
+        "config": {
+          "num_leaves": 31,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.6522963436446596,
+        "seconds": 10.0,
+        "best_iteration": 513
+      },
+      {
+        "config": {
+          "num_leaves": 31,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.6514420014808037,
+        "seconds": 2.9,
+        "best_iteration": 95
+      },
+      {
+        "config": {
+          "num_leaves": 63,
+          "learning_rate": 0.03
+        },
+        "val_AUPRC": 0.6532377388044335,
+        "seconds": 7.3,
+        "best_iteration": 228
+      },
+      {
+        "config": {
+          "num_leaves": 63,
+          "learning_rate": 0.1
+        },
+        "val_AUPRC": 0.6503848308515991,
+        "seconds": 3.6,
+        "best_iteration": 48
+      }
+    ],
+    "fixed_inputs": [
+      "NDVI",
+      "EVI",
+      "elevation",
+      "slope",
+      "aspect",
+      "population_density",
+      "hist_n_1km",
+      "hist_n_5km",
+      "hist_n_10km",
+      "hist_nearest_km",
+      "blk_huden",
+      "blk_area_km2",
+      "blk_veg_pc",
+      "blk_intermix",
+      "blk_interface"
+    ]
   }
 }

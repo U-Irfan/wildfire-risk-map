@@ -136,7 +136,7 @@ def main():
                   rotation=40, ha="right", fontsize=7)
     ax.set_ylabel("Share of fires in top-scored third")
     ax.set_xlabel("FOD general cause (2019 fires)")
-    fig.suptitle("Where + history, 2019 validation", fontsize=10)
+    fig.suptitle("Where + history + block, 2019 validation", fontsize=10)
     fig.tight_layout()
     save_fig(fig, "size_cause")
     st = "; ".join(f"{v}: exact {out[v]['cause_join']['exact_rate']:.4f}, own FOD_ID {out[v]['cause_join']['own_id_rate']:.4f} "
