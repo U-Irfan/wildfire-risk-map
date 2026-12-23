@@ -161,7 +161,169 @@
       ]
     }
   },
-  "where_hist": {
+  "when": {
+    "LR": {
+      "AUPRC": 0.4696242227985782,
+      "AUROC": 0.5763579117196578,
+      "F1": 0.5860554488059291,
+      "F1@0.5": 0.17998506348020912,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "best_config": {
+        "C": 0.01
+      },
+      "grid": [
+        {
+          "config": {
+            "C": 0.01
+          },
+          "val_AUPRC": 0.4696242227985782,
+          "seconds": 0.1
+        },
+        {
+          "config": {
+            "C": 0.1
+          },
+          "val_AUPRC": 0.4694190749384033,
+          "seconds": 0.2
+        },
+        {
+          "config": {
+            "C": 1
+          },
+          "val_AUPRC": 0.46918685818646444,
+          "seconds": 0.2
+        },
+        {
+          "config": {
+            "C": 10
+          },
+          "val_AUPRC": 0.46952038935429213,
+          "seconds": 0.2
+        }
+      ],
+      "target_AUPRC": 0.4697,
+      "n_fixed": 6,
+      "fixed_inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect",
+        "population_density"
+      ]
+    },
+    "RF": {
+      "AUPRC": 0.47996733892495047,
+      "AUROC": 0.5744388572809427,
+      "F1": 0.5869415807560138,
+      "F1@0.5": 0.16241299303944315,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "best_config": {
+        "max_depth": 15
+      },
+      "grid": [
+        {
+          "config": {
+            "max_depth": 5
+          },
+          "val_AUPRC": 0.46840351772206434,
+          "seconds": 20.4
+        },
+        {
+          "config": {
+            "max_depth": 10
+          },
+          "val_AUPRC": 0.47850767446817466,
+          "seconds": 36.0
+        },
+        {
+          "config": {
+            "max_depth": 15
+          },
+          "val_AUPRC": 0.47996733892495047,
+          "seconds": 46.7
+        },
+        {
+          "config": {
+            "max_depth": null
+          },
+          "val_AUPRC": 0.47543109150958734,
+          "seconds": 77.4
+        }
+      ],
+      "target_AUPRC": 0.4804,
+      "n_fixed": 6,
+      "fixed_inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect",
+        "population_density"
+      ]
+    },
+    "LSTM": {
+      "AUPRC": 0.48878675875788147,
+      "AUROC": 0.5932978439866524,
+      "F1": 0.5864308415089126,
+      "F1@0.5": 0.22780203784570596,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "best_config": {
+        "hidden": 64,
+        "layers": 1,
+        "dropout": 0.2,
+        "seed": 0
+      },
+      "grid": [
+        {
+          "config": {
+            "hidden": 64,
+            "layers": 1,
+            "dropout": 0.2,
+            "seed": 0
+          },
+          "val_AUPRC": 0.48878675875788147,
+          "seconds": 21.8,
+          "best_epoch": 12
+        }
+      ],
+      "target_AUPRC": 0.4882,
+      "n_fixed": 6,
+      "fixed_inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect",
+        "population_density"
+      ],
+      "best_epoch": 12,
+      "val_curve": [
+        0.4704772108230599,
+        0.47846757662088,
+        0.480739252790071,
+        0.4772010183218789,
+        0.4794997902214929,
+        0.4836218321014518,
+        0.48147837963851603,
+        0.484744395103311,
+        0.48542829269445836,
+        0.48605669653057404,
+        0.4868744005990017,
+        0.48878675875788147,
+        0.4844000852221119,
+        0.4861355494795106,
+        0.48669760531049855,
+        0.482418143495895,
+        0.4874873835498237,
+        0.47755175029833075
+      ]
+    }
+  },
+  "where_hist_noblock": {
     "LR": {
       "AUPRC": 0.6038887107560263,
       "AUROC": 0.738138137514853,
@@ -338,14 +500,14 @@
       ]
     }
   },
-  "when": {
+  "where_hist": {
     "LR": {
-      "AUPRC": 0.4696242227985782,
-      "AUROC": 0.5763579117196578,
-      "F1": 0.5860554488059291,
-      "F1@0.5": 0.17998506348020912,
-      "chance": 0.4064814814814815,
-      "n": 5400,
+      "AUPRC": 0.6090598445468252,
+      "AUROC": 0.7417786333611802,
+      "F1": 0.5866340952713314,
+      "F1@0.5": 0.4842998585572843,
+      "chance": 0.3333333333333333,
+      "n": 6585,
       "best_config": {
         "C": 0.01
       },
@@ -354,149 +516,49 @@
           "config": {
             "C": 0.01
           },
-          "val_AUPRC": 0.4696242227985782,
-          "seconds": 0.1
+          "val_AUPRC": 0.6090598445468252,
+          "seconds": 0.3
         },
         {
           "config": {
             "C": 0.1
           },
-          "val_AUPRC": 0.4694190749384033,
-          "seconds": 0.2
+          "val_AUPRC": 0.6084854053524176,
+          "seconds": 0.3
         },
         {
           "config": {
             "C": 1
           },
-          "val_AUPRC": 0.46918685818646444,
-          "seconds": 0.2
+          "val_AUPRC": 0.6085352711844478,
+          "seconds": 0.3
         },
         {
           "config": {
             "C": 10
           },
-          "val_AUPRC": 0.46952038935429213,
-          "seconds": 0.2
+          "val_AUPRC": 0.6084203760158176,
+          "seconds": 0.4
         }
       ],
-      "target_AUPRC": 0.4697,
-      "n_fixed": 6,
+      "target_AUPRC": 0.6102,
+      "n_fixed": 15,
       "fixed_inputs": [
         "NDVI",
         "EVI",
         "elevation",
         "slope",
         "aspect",
-        "population_density"
-      ]
-    },
-    "RF": {
-      "AUPRC": 0.47996733892495047,
-      "AUROC": 0.5744388572809427,
-      "F1": 0.5869415807560138,
-      "F1@0.5": 0.16241299303944315,
-      "chance": 0.4064814814814815,
-      "n": 5400,
-      "best_config": {
-        "max_depth": 15
-      },
-      "grid": [
-        {
-          "config": {
-            "max_depth": 5
-          },
-          "val_AUPRC": 0.46840351772206434,
-          "seconds": 20.4
-        },
-        {
-          "config": {
-            "max_depth": 10
-          },
-          "val_AUPRC": 0.47850767446817466,
-          "seconds": 36.0
-        },
-        {
-          "config": {
-            "max_depth": 15
-          },
-          "val_AUPRC": 0.47996733892495047,
-          "seconds": 46.7
-        },
-        {
-          "config": {
-            "max_depth": null
-          },
-          "val_AUPRC": 0.47543109150958734,
-          "seconds": 77.4
-        }
-      ],
-      "target_AUPRC": 0.4804,
-      "n_fixed": 6,
-      "fixed_inputs": [
-        "NDVI",
-        "EVI",
-        "elevation",
-        "slope",
-        "aspect",
-        "population_density"
-      ]
-    },
-    "LSTM": {
-      "AUPRC": 0.48878675875788147,
-      "AUROC": 0.5932978439866524,
-      "F1": 0.5864308415089126,
-      "F1@0.5": 0.22780203784570596,
-      "chance": 0.4064814814814815,
-      "n": 5400,
-      "best_config": {
-        "hidden": 64,
-        "layers": 1,
-        "dropout": 0.2,
-        "seed": 0
-      },
-      "grid": [
-        {
-          "config": {
-            "hidden": 64,
-            "layers": 1,
-            "dropout": 0.2,
-            "seed": 0
-          },
-          "val_AUPRC": 0.48878675875788147,
-          "seconds": 21.8,
-          "best_epoch": 12
-        }
-      ],
-      "target_AUPRC": 0.4882,
-      "n_fixed": 6,
-      "fixed_inputs": [
-        "NDVI",
-        "EVI",
-        "elevation",
-        "slope",
-        "aspect",
-        "population_density"
-      ],
-      "best_epoch": 12,
-      "val_curve": [
-        0.4704772108230599,
-        0.47846757662088,
-        0.480739252790071,
-        0.4772010183218789,
-        0.4794997902214929,
-        0.4836218321014518,
-        0.48147837963851603,
-        0.484744395103311,
-        0.48542829269445836,
-        0.48605669653057404,
-        0.4868744005990017,
-        0.48878675875788147,
-        0.4844000852221119,
-        0.4861355494795106,
-        0.48669760531049855,
-        0.482418143495895,
-        0.4874873835498237,
-        0.47755175029833075
+        "population_density",
+        "hist_n_1km",
+        "hist_n_5km",
+        "hist_n_10km",
+        "hist_nearest_km",
+        "blk_huden",
+        "blk_area_km2",
+        "blk_veg_pc",
+        "blk_intermix",
+        "blk_interface"
       ]
     }
   }

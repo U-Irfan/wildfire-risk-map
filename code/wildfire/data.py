@@ -11,7 +11,8 @@ percentiles and standardised (mean 0, sd 1). Statistics come from training
 rows only. A daily variable uses one set of statistics pooled over all 10
 days, so every day of a variable gets the same scaling. Missing values
 (about 1.8%) become 0 after standardising. Fire-history counts and
-distances are log1p-transformed first (they are heavy-tailed).
+distances, block housing density and block area are log1p-transformed
+first (they are heavy-tailed).
 """
 from dataclasses import dataclass, field
 
@@ -22,7 +23,7 @@ from .config import (BLOCK_FILE, CACHE, DATA, ERA5, FIXED, HISTORY, N_DAYS,
                      TASK_FILES)
 from .history import load_history
 
-LOG1P = set(HISTORY)
+LOG1P = set(HISTORY) | {"blk_huden", "blk_area_km2"}  # heavy-tailed
 _RAW = {}
 
 
