@@ -20,7 +20,7 @@ from wildfire import regions  # noqa: E402
 from wildfire.config import COLOURS, NAMES, set_style  # noqa: E402
 from wildfire.data import VARIANT_LABELS, VARIANTS, build_arrays, fixed_inputs, load_task  # noqa: E402
 from wildfire.evaluate import metrics  # noqa: E402
-from wildfire.io import load_json, log_md, md_table, save_fig, save_json, stamp  # noqa: E402
+from wildfire.io import load_json, load_preds, log_md, md_table, save_fig, save_json, save_preds, stamp  # noqa: E402
 from wildfire.models import make  # noqa: E402
 from wildfire.settings import chosen  # noqa: E402
 
@@ -66,17 +66,27 @@ def main():
         a = build_arrays(df, tr_all, fixed_cols=fixed_inputs(hist))
         A = a.subset(np.where(tr_all)[0]); V = a.subset(np.where(va_all)[0])
         for m in MODELS:
+            cached = load_preds(var, m, tag="spatial_all_regions")
+            if cached is not None:  # finished before a restart
+                full_preds[m] = cached[1]
+                continue
             full_preds[m] = make(m, **chosen(var, m, fixed_epochs=True)).fit(A, None).predict(V)
+            save_preds(var, m, V.meta.sample_id, full_preds[m], tag="spatial_all_regions")
             print(var, "all regions", m, metrics(V.y, full_preds[m])["AUPRC"], flush=True)
         for sch in SCHEMES:
             reg = regions.assign(df, sch)
             reg_va = reg[va_all]
             for R, rname in regions.names(sch).items():
+                done = out.get(var, {}).get(sch, {}).get(str(R), {})
+                if all(m in done for m in MODELS):
+                    continue
                 tr = tr_all & (reg != R)
                 te = va_all & (reg == R)
                 b = build_arrays(df, tr, fixed_cols=fixed_inputs(hist))
                 Btr = b.subset(np.where(tr)[0]); Bte = b.subset(np.where(te)[0])
                 for m in MODELS:
+                    if m in done:
+                        continue
                     p_out = make(m, **chosen(var, m, fixed_epochs=True)).fit(Btr, None).predict(Bte)
                     r_out = metrics(Bte.y, p_out)
                     r_in = metrics(V.y[reg_va == R], full_preds[m][reg_va == R])

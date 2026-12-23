@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from wildfire.data import VARIANTS, get_split  # noqa: E402
 from wildfire.evaluate import metrics  # noqa: E402
-from wildfire.io import load_json, log_md, md_table, save_json, save_preds, stamp  # noqa: E402
+from wildfire.io import load_json, load_preds, log_md, md_table, save_json, save_preds, stamp  # noqa: E402
 from wildfire.models import LGB_GRID, tune  # noqa: E402
 
 
@@ -22,6 +22,8 @@ def main(variants):
     out, rows = load_json("lightgbm"), []
     rep = load_json("reproduction")
     for var in variants:
+        if var in out and load_preds(var, "LightGBM") is not None:
+            continue  # finished before a restart
         task, hist = VARIANTS[var]
         tr, va = get_split(task, hist)
         cfg, m, p, table = tune("LightGBM", LGB_GRID, tr, va)

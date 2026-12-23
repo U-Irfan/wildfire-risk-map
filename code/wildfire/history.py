@@ -6,7 +6,16 @@ include the sample's own fire or any later one (no leakage).
 For each sample point: number of past fires within 1, 5 and 10 km and the
 distance in km to the nearest past fire (BallTree, haversine metric).
 
-Run:  python -m wildfire.history   (writes cache/history_<task>.csv)
+build_extra() then writes data/history_features.csv, the per-sample extra
+inputs used by the models, in the original pipeline's columns and
+transforms: housing_density = log1p(housing units/km2), block_area =
+log1p(block km2), vegetation_pc (%), past_fires_1km/5km/10km = log1p(count),
+nearest_past_fire_km = log1p(km), plus wui_intermix / wui_interface (0/1,
+optional). Rows the original pipeline's history_features.csv covers
+(samples_all) are taken from it unchanged; every other sample (same-place
+controls, map cells) uses the rebuilt history and block join (blocks.py).
+
+Run:  python -m wildfire.blocks && python -m wildfire.history
 """
 import sqlite3
 
@@ -66,6 +75,40 @@ def load_history(task, samples_file):
     return pd.read_csv(p)
 
 
+def build_extra():
+    from .blocks import BLOCK_COLS  # noqa: F401
+    from .config import BLOCK_FILE, EXTRA_FILE, ORIGINAL_EXTRA, TASK_FILES
+    blk = pd.read_csv(BLOCK_FILE).set_index("sample_id")
+    tasks = dict(TASK_FILES)
+    if (DATA / "samples_mapmonth.csv").exists():
+        tasks["mapmonth"] = ("samples_mapmonth.csv", None)
+    parts = []
+    for task, (sf, _) in tasks.items():
+        h = load_history(task, sf).set_index("sample_id")
+        b = blk.reindex(h.index)
+        e = pd.DataFrame({
+            "housing_density": np.log1p(b.blk_huden), "block_area": np.log1p(b.blk_area_km2),
+            "vegetation_pc": b.blk_veg_pc,
+            "past_fires_1km": np.log1p(h.hist_n_1km), "past_fires_5km": np.log1p(h.hist_n_5km),
+            "past_fires_10km": np.log1p(h.hist_n_10km), "nearest_past_fire_km": np.log1p(h.hist_nearest_km),
+            "wui_intermix": b.blk_intermix, "wui_interface": b.blk_interface}, index=h.index)
+        e["source"] = "rebuilt"
+        parts.append(e)
+    e = pd.concat(parts)
+    e = e[~e.index.duplicated()]
+    if ORIGINAL_EXTRA.exists():
+        o = pd.read_csv(ORIGINAL_EXTRA).set_index("sample_id")
+        both = e.index.intersection(o.index)
+        cols = [c for c in o.columns]
+        e.loc[both, cols] = o.loc[both, cols].values
+        e.loc[both, "source"] = "original"
+        print(f"{len(both)} rows from the original history_features.csv, {len(e) - len(both)} rebuilt")
+    e.index.name = "sample_id"
+    e.reset_index().to_csv(EXTRA_FILE, index=False)
+    print(f"-> {EXTRA_FILE} ({len(e)} rows)")
+    return e
+
+
 if __name__ == "__main__":
     from .config import TASK_FILES
     for task, (sf, _) in TASK_FILES.items():
@@ -74,3 +117,4 @@ if __name__ == "__main__":
         build("samples_mapmonth.csv", history_path("mapmonth"))
     else:
         print("samples_mapmonth.csv not present: map-month history skipped")
+    build_extra()
