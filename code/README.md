@@ -63,6 +63,7 @@ copied into `code/results` and `code/figures` here.
 | `config.py` | paths, input lists, input groups, figure style and colours |
 | `history.py` | fire-history inputs from FOD (BallTree, haversine); `python -m wildfire.history` |
 | `blocks.py` | WUI block inputs from the SILVIS block geodatabase; `python -m wildfire.blocks` |
+| `build_samples.py` | new sample files with the original sampling rules: CA 2001-2011 (decade-matched WUI map), season-long 2019 map cells, western states from `pc_run/export_blocks.py` outputs; rolling 10-year fire history (`history_rolling.csv`) and block inputs for them. Test: `python -m pytest -q tests/test_build_samples.py` |
 | `data.py` | loading, 2020 lock, clip to 0.1-99.9 percentiles and standardise on training rows (one scaling per daily variable across its 10 days), missing -> 0, arrays for flat and sequence models |
 | `models.py` | logistic regression, random forest, LightGBM, and LSTM / GRU / temporal CNN / Transformer (PyTorch) with a shared head and training loop |
 | `evaluate.py` | AUPRC, AUROC, best-threshold F1, top-third recall, paired cluster bootstrap over `pair_id` groups |
