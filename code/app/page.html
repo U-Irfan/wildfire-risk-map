@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildfire Risk Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an operations board for a fire analyst: calm, exact, nothing decorative.
+   IDEA: a daily fire-danger map pinned on the wall of an incident room, with today's ignitions marked on it.
+   PICTURE: California's WUI drawn cell by cell in an ember ramp, real fire starts ringed on top.
+   COLOUR and TYPE: white sheet, ash ink, one ember ramp for risk; Red Hat Display titles, Red Hat Text body.
+   LAYOUT: map large on the left, controls and the clicked cell on the right; the month as a strip of daily bars below. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141312);--panel:light-dark(#f5f4f2,#1d1c1a);--ink:light-dark(#1d1b19,#ecebe8);
+--soft:light-dark(#5f5b56,#a9a49d);--line:light-dark(#dcd9d4,#34312d);
+--r0:light-dark(#efe9e2,#2a2724);--r1:light-dark(#f6c9a0,#5a3a22);--r2:light-dark(#ee9a5c,#9a5428);
+--r3:light-dark(#d4602a,#d4702f);--r4:light-dark(#8f2a12,#f4a46a);--fire:light-dark(#1d1b19,#ffffff);--ring:light-dark(#ffffff,#141312);
+--up:light-dark(#c4521f,#e07a3a);--down:light-dark(#2f6db0,#5b95d0);--nodata:light-dark(#d9d6d1,#3a3733)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(26px,3.4vw,40px)}h2{font-size:18px}h3{font-size:15px;margin-top:14px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1280px;margin:0 auto}
+.sub{color:var(--soft);margin:6px 0 0;max-width:72ch}
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+.fig{position:sticky;top:12px;height:min(760px,calc(100vh - 24px));min-height:560px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.fig>canvas.drag{cursor:grabbing}
+.zoom{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.zoom button{width:44px;height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;
+font:600 20px "Red Hat Text",sans-serif;cursor:pointer;line-height:1}
+.zoom button.rs{font-size:12px}
+.hint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--soft);pointer-events:none;background:var(--bg);padding:0 4px;border-radius:3px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:4px;white-space:nowrap;display:none;z-index:3}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border-radius:6px;padding:16px}
+label,.lab{font-size:13px;color:var(--soft);display:block;margin-bottom:6px}
+.day{font-family:"Red Hat Display",sans-serif;font-size:26px;font-weight:700}
+.dayrow{display:flex;align-items:center;gap:8px}
+.dayrow input{flex:1}
+.step{width:44px;height:44px;flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;font:600 18px "Red Hat Text",sans-serif;cursor:pointer}
+input[type=range]{width:100%;height:44px;accent-color:var(--r3)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{flex:1 1 140px;min-height:52px;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+font:600 14px/1.2 "Red Hat Text",sans-serif;border-radius:4px;cursor:pointer;padding:6px 10px;text-align:left}
+.seg button small{display:block;font-weight:400;font-size:12px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button[aria-pressed=true] small{color:var(--bg);opacity:.85}
+.seg.small button{min-height:44px;flex:1 1 90px;font-size:13px}
+details.more{margin-top:8px;font-size:13px}
+details.more summary{cursor:pointer;color:var(--soft);min-height:32px;display:flex;align-items:center}
+.about{font-size:13px;color:var(--soft);margin:8px 0 0}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--r3);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.stat b{display:block;font:700 22px "Red Hat Display",sans-serif;font-variant-numeric:tabular-nums}.stat span{font-size:12.5px;color:var(--soft);line-height:1.3;display:block}
+.wxline{font-size:13px;color:var(--soft);margin:10px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--soft);margin-top:10px;align-items:center}
+.legend i,.sw{display:inline-block;width:14px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.sw.vh,.legend i.vh{background-image:radial-gradient(circle,var(--bg) 0 2px,transparent 2.5px)}
+.legend .f{margin:0 8px 0 3px;border-radius:50%;background:var(--fire);box-shadow:0 0 0 2px var(--ring),0 0 0 3px var(--fire);border:0}
+.legend .nd{background:var(--nodata)}
+.info{position:relative;display:inline-block}
+.info>button{min-height:32px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;font:500 12.5px "Red Hat Text",sans-serif;cursor:pointer;padding:0 10px}
+.pop{position:absolute;z-index:5;left:0;top:38px;width:min(360px,80vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.pop table{border-collapse:collapse;width:100%;margin-top:6px}.pop td,.pop th{padding:3px 4px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pop th{font-weight:600;color:var(--soft)}
+dl{display:grid;grid-template-columns:auto auto;gap:4px 12px;margin:6px 0 0;font-size:14px}
+dt{color:var(--soft)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+dl .sec{grid-column:1/-1;font-weight:600;color:var(--ink);margin-top:6px;font-size:13px}
+.empty{color:var(--soft);font-size:14px;margin:6px 0 0}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;margin:6px 0 0;font-size:14px;color:var(--ink);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--r3)}
+.head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-weight:700;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:2px 8px}
+.big{font:700 30px "Red Hat Display",sans-serif;margin-top:6px;font-variant-numeric:tabular-nums}
+.big small{font:500 14px "Red Hat Text",sans-serif;color:var(--soft)}
+.small{font-size:13px;color:var(--soft);margin:4px 0 0}
+.xb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.2em;gap:6px 8px;align-items:center;margin-top:8px;font-size:13.5px}
+.xb .nm{line-height:1.2}
+.xb .tr{position:relative;height:16px}
+.xb .tr::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--soft)}
+.xb .bar{position:absolute;top:2px;height:12px;border-radius:2px}
+.xb .bar.u{left:50%;background:var(--up);border-radius:0 4px 4px 0}
+.xb .bar.d{right:50%;background:var(--down);border-radius:4px 0 0 4px}
+.xb .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.xkey{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:6px}
+.month{margin-top:24px}
+.bars{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:3px;align-items:end;height:130px;margin-top:10px}
+.bars .bar{position:relative;height:100%;display:flex;align-items:flex-end;cursor:pointer;border:0;background:none;padding:0}
+.bars .bar .t{position:absolute;bottom:0;left:0;right:0;background:var(--r0);border-radius:2px 2px 0 0;outline:1px solid var(--line)}
+.bars .bar .c{position:absolute;bottom:0;left:0;right:0;background:var(--r3);border-radius:2px 2px 0 0}
+.bars .bar[aria-current=true] .t{outline:2px solid var(--ink)}
+.axis{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:3px;font-size:11px;color:var(--soft);text-align:center;margin-top:4px}
+.note{font-size:13px;color:var(--soft);margin-top:14px;max-width:90ch}
+.good{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.good .stat b{font-size:24px}
+.cmp{font-size:13px;color:var(--soft);margin:10px 0 0}
+.caveat{font-size:13px;margin:10px 0 0;padding-left:10px;border-left:3px solid var(--r3)}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.fig{position:relative;top:0;height:auto;min-height:440px}
+  .axis span:nth-child(even){visibility:hidden}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.bars .bar .c,.bars .bar .t{transition:height .25s}}
+.ask{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.ask button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+.ask button[disabled]{opacity:.55;cursor:default}
+.askOut{margin-top:10px;font-size:15px;line-height:1.5;white-space:pre-wrap}
+.askNote{font-size:12.5px;color:var(--soft);margin-top:8px}
+.askNote.bad{color:var(--r4)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Wildfire risk around California's settlements, day by day</h1>
+  <p class="sub">Every 5 km cell of the wildland-urban interface (WUI), scored from the 10 days of weather before each day of October 2019, plus fire history and housing. Rings are the fires that actually started that day. The models were trained on 2012–2018; October 2019 is a validation month.</p>
+  <div class="main">
+    <div class="fig" id="fig"><canvas id="map" aria-label="Risk map of California's wildland-urban interface. Use the day controls and the selected-cell panel for the values." role="img"></canvas><div class="tip" id="tip"></div>
+      <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" class="rs" aria-label="Reset zoom">Reset</button></div>
+      <div class="hint" id="hint">Scroll or pinch to zoom, drag to move, click a cell</div></div>
+    <div class="side">
+      <div class="card">
+        <label for="slider">Day</label>
+        <div class="day" id="dayLabel" aria-live="polite">–</div>
+        <div class="dayrow"><button class="step" id="prev" aria-label="Previous day">‹</button>
+          <input id="slider" type="range" min="0" max="30" value="23" aria-label="Day">
+          <button class="step" id="next" aria-label="Next day">›</button></div>
+        <span class="lab" style="margin-top:10px" id="modelLab">Model</span>
+        <div class="seg" id="seg" role="group" aria-labelledby="modelLab"></div>
+        <details class="more" id="moreModels"><summary>Earlier prototype models (ranks only)</summary><div class="seg small" id="seg2" role="group" aria-label="Prototype models"></div></details>
+        <p class="about" id="about"></p>
+        <div class="legend" id="legend"></div>
+        <label class="chk"><input type="checkbox" id="cities" checked> Show cities</label>
+      </div>
+      <div class="card">
+        <h2>That day</h2>
+        <div class="stats">
+          <div class="stat"><b id="sFires">–</b><span id="sFiresL">fire starts</span></div>
+          <div class="stat"><b id="sExp">–</b><span>expected by the model</span></div>
+          <div class="stat"><b id="s10">–</b><span>fire cells in riskiest 10%</span></div>
+          <div class="stat"><b id="s20">–</b><span>fire cells in riskiest 20%</span></div>
+        </div>
+        <p class="wxline" id="wxLine"></p>
+      </div>
+      <div class="card" id="cell">
+        <h2>Selected cell</h2>
+        <p class="empty" id="cellEmpty">Click the map to see a cell's risk, what drives it and its inputs.</p>
+        <div id="cellBody" hidden>
+          <div class="head" id="cellHead"></div>
+          <div class="big" id="cellBig"></div>
+          <p class="small" id="cellSmall"></p>
+          <div id="xpl"></div>
+          <h3>Inputs (a few of the model's 83)</h3>
+          <dl id="cellDl"></dl>
+        </div>
+        <div class="ask" id="ask" hidden>
+          <button type="button" id="askBtn">Explain this cell</button>
+          <div class="askOut" id="askOut" aria-live="polite"></div>
+          <p class="askNote" id="askNote"></p>
+        </div>
+      </div>
+      <div class="card" id="goodCard">
+        <h2>How good is this map?</h2>
+        <div class="good" id="good"></div>
+        <p class="cmp" id="cmp"></p>
+        <p class="caveat" id="caveat"></p>
+      </div>
+    </div>
+  </div>
+  <div class="month">
+    <h2 id="monthTitle">October 2019</h2>
+    <div class="bars" id="bars" role="list"></div>
+    <div class="axis" id="axis" aria-hidden="true"></div>
+    <div class="legend"><span><i style="background:var(--r0)"></i>cells with a real WUI fire start</span><span><i style="background:var(--r3)"></i>of those, in the riskiest 20% of the map that day</span></div>
+  </div>
+  <p class="note">Project app (University of Surrey final-year project). Map model: random forest trained on 2012–2018 (fire records: FPA FOD; WUI blocks: SILVIS; weather: ERA5-Land; vegetation: MODIS; terrain: SRTM; population: GPWv4). The probability is prior-corrected to the October 2012–2018 rate of WUI fire starts (1.3 per 1,000 cell-days) and the explanation bars are exact TreeSHAP values summed by input group. They describe what drives the model's score, not proven causes. October 2019 helped choose the map model, so its scores are slightly optimistic; the locked 2020 test is still to come. <b>Explain this cell</b> writes its text from the numbers in the panel only; in the Claude-hosted version two AI agents write it instead and every number is checked against the map's data.</p>
+</div>
+<script type="application/json" id="appdata">{}</script>
+<script>
+{
+// major cities for orientation: [name, lat, lon, label side, minor, dy]
+const CITIES=[["Eureka",40.80,-124.16,"L"],["Redding",40.59,-122.39,"R"],["Chico",39.73,-121.84,"R",1],["Sacramento",38.58,-121.49,"R"],
+["Santa Rosa",38.44,-122.71,"L",1],["San Francisco",37.77,-122.42,"L"],["San Jose",37.34,-121.89,"L"],["Fresno",36.74,-119.79,"R"],
+["Bakersfield",35.37,-119.02,"R"],["Santa Barbara",34.42,-119.70,"L"],["Los Angeles",34.05,-118.24,"L"],["Riverside",33.95,-117.40,"R",1,-9],
+["Palm Springs",33.83,-116.55,"R",1,9],["San Diego",32.72,-117.16,"L"]];
+const LVN=["Low","Moderate","High","Very high"],LVC=[0,1,3,4];
+const GNAME={"fire history":"Past fires nearby","WUI block":"Housing and WUI block","temperature":"Temperature","humidity":"Humidity",
+  "rain":"Rain","wind":"Wind","soil moisture":"Soil moisture","vegetation":"Vegetation","terrain":"Terrain","population":"Population"};
+const MAIN=["rf","lgb"];
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+const css=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color;};   // resolves light-dark() to rgb for the canvas
+const $=id=>document.getElementById(id);
+const fig=$('fig'),cv=$('map'),ctx=cv.getContext('2d'),tip=$('tip'),slider=$('slider');
+let D=null,model='rf',pos=0,day=0,sel=-1,proj=null,view={z:1,x:0,y:0},ORDER=[],FC=null,WX={},grid=new Map(),askFor='',OCT=[];
+const M={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDay=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const fmtShort=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});
+const f1=x=>x>=10?x.toFixed(0):x>=1?x.toFixed(1):x.toFixed(2);   // per-1,000 values
+const pct=x=>Math.round(100*x)+'%';
+// ---------------------------------------------------------------- decoding (base64 typed arrays, row = day*n + cell)
+function u8(s){const b=atob(s),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+const LE=new Uint8Array(new Uint16Array([1]).buffer)[0]===1;
+function u16(s){const a=u8(s);if(LE)return new Uint16Array(a.buffer);const dv=new DataView(a.buffer),o=new Uint16Array(a.length/2);for(let i=0;i<o.length;i++)o[i]=dv.getUint16(2*i,true);return o;}
+function i16(s){const a=u8(s);if(LE)return new Int16Array(a.buffer);const dv=new DataView(a.buffer),o=new Int16Array(a.length/2);for(let i=0;i<o.length;i++)o[i]=dv.getInt16(2*i,true);return o;}
+function mod(k){   // decoded lazily, the first time a model is shown
+  if(M[k])return M[k];const s=D.m[k],o={k,s,rank:u8(s.rank)};
+  if(s.kind==='prob'){const q=u16(s.p);o.p=new Float32Array(q.length);for(let i=0;i<q.length;i++)o.p[i]=Math.pow(10,q[i]/65535*6-6);
+    o.g=u8(s.g);const c=i16(s.c);o.c=new Float32Array(c.length);for(let i=0;i<c.length;i++)o.c[i]=c[i]*s.cs;}
+  return M[k]=o;}
+function lvl(o,row){if(o.p){const r=o.p[row]/D.pi;return r<0.5?0:r<1.5?1:r<3?2:3;}const rk=o.rank[row];if(rk===255)return -1;return rk>=95?3:rk>=80?2:rk>=50?1:0;}
+const mult=(o,l)=>o.p?o.s.lv[l].x:o.s.x[l];
+// weather per cell-day: tx °C+60, rh %, rn 0.1 mm, dr days, ws 0.1 m/s, sm 0.5 %
+const WXDEF={tx:[u8,v=>v===255?null:v-60],rh:[u8,v=>v===255?null:v],rn:[u16,v=>v===65535?null:v/10],dr:[u8,v=>v===255?null:v],ws:[u8,v=>v===255?null:v/10],sm:[u8,v=>v===255?null:v/2]};
+const wx=(k,row)=>WXDEF[k][1](WX[k][row]);
+// ---------------------------------------------------------------- spatial lookup
+const gkey=(lo,la)=>Math.floor(lo/0.05)+','+Math.floor(la/0.05);
+function buildGrid(){for(let i=0;i<D.n;i++){const k=gkey(D.cells.lo[i],D.cells.la[i]);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(i);}}
+function nearestCell(lon,lat,maxKm=3.6){const bx=Math.floor(lon/0.05),by=Math.floor(lat/0.05),kc=Math.cos(lat*Math.PI/180);let best=-1,bd=1e9;
+  for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const a=grid.get((bx+dx)+','+(by+dy));if(!a)continue;
+    for(const i of a){const d=Math.hypot((D.cells.lo[i]-lon)*kc,D.cells.la[i]-lat)*111;if(d<bd){bd=d;best=i;}}}
+  return bd<=maxKm?best:-1;}
+// ---------------------------------------------------------------- map
+function draw(){
+  if(!D)return;
+  const W=fig.clientWidth,H=fig.clientHeight,dpr=window.devicePixelRatio||1;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const k=Math.cos(37*Math.PI/180),x0=-124.6,x1=-113.9,y0=32.4,y1=42.1;
+  const s=Math.min((W-24)/((x1-x0)*k),(H-24)/(y1-y0)),ox=(W-(x1-x0)*k*s)/2,oy=(H-(y1-y0)*s)/2;
+  const z=view.z;proj={k,x0,y1,s,ox,oy,z};
+  const px=lon=>(ox+(lon-x0)*k*s)*z+view.x,py=lat=>(oy+(y1-lat)*s)*z+view.y;
+  const side=Math.max(1.6,0.045*s*z);   // 5 km cell ≈ 0.045° of latitude
+  const o=mod(model),b=day*D.n,cols=LVC.map(c=>css('--r'+c)),nd=css('--nodata'),dot=css('--bg');
+  for(let i=0;i<D.n;i++){const l=lvl(o,b+i);ctx.fillStyle=l<0?nd:cols[l];const x=px(D.cells.lo[i])-side/2,y=py(D.cells.la[i])-side/2;
+    ctx.fillRect(x,y,side+0.5,side+0.5);
+    if(l===3&&side>=6){ctx.fillStyle=dot;ctx.beginPath();ctx.arc(x+side/2,y+side/2,Math.min(2.5,side/5),0,7);ctx.fill();}}  // Very high: dot, so the level is not colour-only
+  if(sel>=0){ctx.strokeStyle=css('--ink');ctx.lineWidth=2;ctx.strokeRect(px(D.cells.lo[sel])-side/2-3,py(D.cells.la[sel])-side/2-3,side+6,side+6);}
+  const fc=css('--fire'),rc=css('--ring');
+  for(const f of D.fires){if(f[0]!==day)continue;ctx.beginPath();ctx.arc(px(f[2]),py(f[1]),Math.min(5+view.z*0.4,9),0,7);ctx.fillStyle=fc;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=rc;ctx.stroke();}
+  if($('cities').checked){
+    const fs=W<560?11:13;ctx.font=`600 ${fs}px "Red Hat Text",system-ui,sans-serif`;ctx.textBaseline='middle';ctx.lineJoin='round';
+    const ink=css('--ink'),halo=css('--bg');
+    for(const [n,la,lo,sd,minor,dy=0] of CITIES){if(minor&&W<560)continue;const x=px(lo),y=py(la);
+      ctx.fillStyle=ink;ctx.fillRect(x-3,y-3,6,6);ctx.lineWidth=2;ctx.strokeStyle=halo;ctx.strokeRect(x-3,y-3,6,6);
+      const tw=ctx.measureText(n).width;let L=sd==='L';if(L&&x-8-tw<4)L=false;if(!L&&x+8+tw>W-4)L=true;
+      ctx.textAlign=L?'right':'left';const tx=L?x-8:x+8;
+      ctx.lineWidth=4;ctx.strokeStyle=halo;ctx.strokeText(n,tx,y+dy);ctx.fillText(n,tx,y+dy);}
+  }
+}
+function cellAt(mx,my){if(!proj)return -1;const {k,x0,y1,s,ox,oy,z}=proj;const bx=(mx-view.x)/z,by=(my-view.y)/z;
+  return nearestCell(x0+(bx-ox)/(k*s),y1-(by-oy)/s);}
+// ---------------------------------------------------------------- day statistics
+function dayStats(o,d){const n=D.n,b=d*n;let cd=0,nf=0,c10=0,c20=0,e=0;
+  for(let i=0;i<n;i++){const f=FC[b+i],r=o.rank[b+i];if(o.p)e+=o.p[b+i];if(!f)continue;cd++;nf+=f;if(r!==255&&r>=90)c10++;if(r!==255&&r>=80)c20++;}
+  return {cd,nf,c10,c20,e:o.p?e:null};}
+function monthStats(o){let cd=0,c10=0,c20=0,e=0;for(const d of OCT){const x=dayStats(o,d);cd+=x.cd;c10+=x.c10;c20+=x.c20;if(x.e!==null)e+=x.e;}return {cd,c10,c20,e};}
+// ---------------------------------------------------------------- panels
+function legend(){
+  const o=mod(model);
+  const rows=LVN.map((n,l)=>{const lo=o.p?o.s.lv[l]:null;
+    const rule=o.p?(l===0?'below 0.5×':l===3?'3× or more':`${o.s.lv[l].lo}–${o.s.lv[l].hi}×`)+' the average predicted rate':
+      (l===0?'rank 0–49':l===1?'rank 50–79':l===2?'rank 80–94':'rank 95–99');
+    return `<tr><td><i class="sw${l===3?' vh':''}" style="background-color:var(--r${LVC[l]})"></i>${n}</td><td>${rule}</td><td>${mult(o,l).toFixed(1)}×</td>${o.p?`<td>${pct(lo.share)}</td>`:''}</tr>`;}).join('');
+  $('legend').innerHTML=LVN.map((n,l)=>`<span title="${n}: observed fire rate ${mult(o,l).toFixed(1)}× the October 2019 average"><i class="${l===3?'vh':''}" style="background-color:var(--r${LVC[l]})"></i>${n} <span aria-hidden="true">(${mult(o,l).toFixed(1)}×)</span></span>`).join('')+
+    `<span><i class="f"></i>real fire start</span><span><i style="background:var(--ink);width:8px;height:8px;margin:0 6px 0 3px;border:0"></i>city</span>`+
+    (o.p?'':`<span><i class="nd"></i>no data</span>`)+
+    `<span class="info"><button type="button" id="lvBtn" aria-expanded="false" aria-controls="lvPop">What do the levels mean?</button><div class="pop" id="lvPop" hidden role="dialog" aria-label="Risk levels">
+     ${o.p?`Levels compare the calibrated probability with the October 2012–2018 average of ${(1000*D.pi).toFixed(1)} fire starts per 1,000 cell-days. The last columns show what was then observed in October 2019: the fire rate at each level as a multiple of the month's average, and the share of cell-days at that level.`:
+       'Prototype levels are ranks among the WUI cells of the same day. The last column is the observed fire rate at each level in October 2019 as a multiple of the average.'}
+     <table><tr><th>Level</th><th>Rule</th><th>Observed</th>${o.p?'<th>Share</th>':''}</tr>${rows}</table></div></span>`;
+  const btn=$('lvBtn'),pop=$('lvPop');
+  btn.addEventListener('click',e=>{e.stopPropagation();pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',!pop.hidden);});
+}
+document.addEventListener('click',e=>{const p=$('lvPop');if(p&&!p.hidden&&!e.target.closest('.info')){p.hidden=true;$('lvBtn').setAttribute('aria-expanded','false');}});
+function good(){
+  const o=mod(model),ms=monthStats(o),m=o.s.met;
+  const t10=m?m.t10:ms.c10/ms.cd,t20=m?m.t20:ms.c20/ms.cd;
+  $('good').innerHTML=`<div class="stat"><b>${pct(t10)}</b><span>of fire cells were in the riskiest 10% of their day (chance 10%)</span></div>
+    <div class="stat"><b>${pct(t20)}</b><span>were in the riskiest 20% (chance 20%)</span></div>
+    <div class="stat"><b>${m?m.auroc.toFixed(3):'–'}</b><span>AUROC over all cell-days (0.5 = chance)</span></div>
+    <div class="stat"><b>${m?Math.round(m.exp):'–'}</b><span>fire starts expected, against ${m?m.obsf:ms.cd} observed${m?` in ${m.obs} cells`:''}</span></div>`;
+  const ref=model==='rf'?'lgb':'rf',r=D.m[ref];
+  $('cmp').textContent=`${model==='rf'?'For comparison, ':''}${r.name} (${r.tag}): ${pct(r.met.t10)} and ${pct(r.met.t20)}, AUROC ${r.met.auroc.toFixed(3)}.`+
+    (model==='lgb'||model==='rf'?' On the real October 2019 map the random forest ranks cells significantly better (bootstrap over days), although LightGBM scores higher on the matched 2019 samples.':'');
+  $('caveat').textContent='Honest caveat: October 2019 is a validation month that helped choose this model, and it was 1.6× busier than an average October (335 WUI fire starts), so the model expects fewer fires than happened. The locked 2020 test is still to come.';
+}
+function update(){
+  const o=mod(model),dd=D.days[day];
+  $('dayLabel').textContent=fmtDay(dd);
+  const x=dayStats(o,day);
+  $('sFires').textContent=x.nf;$('sFiresL').textContent=`fire starts (${x.cd} cell${x.cd===1?'':'s'})`;
+  $('sExp').textContent=x.e===null?'–':x.e.toFixed(1);
+  $('s10').textContent=x.c10;$('s20').textContent=x.c20;
+  const w=D.wxd[day];
+  $('wxLine').textContent=w?`Average over the WUI cells: max temperature ${w.tx} °C and humidity ${w.rh}% the day before, ${w.rn} mm of rain in the 10 days before (${pct(w.wet)} of cells had 1 mm or more), wind ${w.ws} m/s, topsoil moisture ${w.sm}%.`:'';
+  // month strip (October)
+  let cd=0,t10=0,t20=0;const per=OCT.map(d=>{const s=dayStats(o,d);cd+=s.cd;t10+=s.c10;t20+=s.c20;return [d,s];});
+  const mx=Math.max(...per.map(p=>p[1].cd),1);
+  $('bars').innerHTML=per.map(([d,s])=>`<button class="bar" role="listitem" data-d="${d}" aria-current="${d===day}" aria-label="${esc(fmtShort(D.days[d]))}: ${s.cd} cells with a fire, ${s.c20} in the riskiest 20%"><span class="t" style="height:${100*s.cd/mx}%"></span><span class="c" style="height:${100*s.c20/mx}%"></span></button>`).join('');
+  $('monthTitle').textContent=`October 2019: the riskiest 10% of cells each day held ${Math.round(100*t10/Math.max(cd,1))}% of the ${cd} cells with a fire start, the riskiest 20% held ${Math.round(100*t20/Math.max(cd,1))}%`;
+  draw();showCell();
+}
+// ---------------------------------------------------------------- the selected cell
+const kmTo=(i,c)=>{const k=Math.cos(D.cells.la[i]*Math.PI/180);return Math.hypot((D.cells.lo[i]-c[2])*k,D.cells.la[i]-c[1])*111;};
+function nearestCity(i){let best=null,bd=1e9;for(const c of CITIES){const d=kmTo(i,c);if(d<bd){bd=d;best=c[0];}}return {city:best,km:Math.round(bd)};}
+function pctDay(k,row){const b=day*D.n,v=wx(k,row);if(v===null)return null;let n=0,lo=0;for(let i=0;i<D.n;i++){const x=wx(k,b+i);if(x===null)continue;n++;if(x<v)lo++;else if(x===v)lo+=0.5;}return n?Math.round(100*lo/n):null;}
+function pctStatic(k,i){const a=D.st[k],v=a[i];let lo=0;for(const x of a){if(x<v)lo++;else if(x===v)lo+=0.5;}return Math.round(100*lo/a.length);}
+const WUI=["not WUI","intermix","interface"];
+function cellFacts(i){
+  const o=mod(model),row=day*D.n+i,l=lvl(o,row),nc=nearestCity(i),st=D.st;
+  const v=(x,u)=>x===null?null:{value:x,unit:u};
+  const F={place:`about ${nc.km} km from ${nc.city}`,date:fmtDay(D.days[day]),model:o.s.name+(o.s.tag?` (${o.s.tag})`:''),
+    risk_level:l<0?'no data':LVN[l],rank_that_day:o.rank[row]===255?null:o.rank[row],rank_scale:`0 to 99 among all ${D.n.toLocaleString('en-GB')} WUI cells that day`,
+    observed_rate_at_this_level_vs_october_2019_average:l<0?null:+mult(o,l).toFixed(1),fire_recorded_in_this_cell_that_day:FC[row]>0,fire_starts_in_cell_that_day:FC[row]};
+  if(o.p){F.expected_fire_starts_per_1000_cell_days=+f1(1000*o.p[row]);F.october_2012_2018_average_per_1000=+(1000*D.pi).toFixed(1);
+    F.times_average_predicted=+(o.p[row]/D.pi).toFixed(1);
+    F.drivers=[];for(let r=0;r<5;r++){const g=o.g[row*5+r];if(g===255)continue;F.drivers.push({group:GNAME[D.groups[g]],contribution:+cfmt(o,o.c[row*5+r]).replace('−','-'),unit:o.s.cu==='prob'?'score points':'log-odds',direction:o.c[row*5+r]>0?'raises':'lowers'});}}
+  F.inputs={max_temperature_day_before_C:{...v(wx('tx',row),'°C'),percentile_among_cells_that_day:pctDay('tx',row)},
+    humidity_at_max_temperature_day_before_pct:{...v(wx('rh',row),'%'),percentile_among_cells_that_day:pctDay('rh',row)},
+    rain_10_days_before_mm:{...v(wx('rn',row),'mm'),percentile_among_cells_that_day:pctDay('rn',row)},
+    dry_days_of_10:v(wx('dr',row),'days'),
+    wind_day_before_m_s:{...v(wx('ws',row),'m/s'),percentile_among_cells_that_day:pctDay('ws',row)},
+    topsoil_moisture_day_before_pct:{...v(wx('sm',row),'%'),percentile_among_cells_that_day:pctDay('sm',row)},
+    past_fires_within_5km_1992_2011:{value:st.f5[i],percentile_among_cells:pctStatic('f5',i)},
+    past_fires_within_1km_1992_2011:{value:st.f1[i]},nearest_past_fire_km:{value:st.nr[i]},
+    housing_density_units_per_km2:{value:st.hd[i],percentile_among_cells:pctStatic('hd',i)},wui_type:WUI[st.wui[i]],
+    wildland_vegetation_in_block_pct:{value:st.veg[i]},population_per_km2:{value:st.pop[i],percentile_among_cells:pctStatic('pop',i)},
+    elevation_m:{value:st.el[i]},slope_deg:{value:st.sl[i]}};
+  return F;
+}
+function cfmt(o,c){const v=o.s.cu==='prob'?100*c:c,a=Math.abs(v);const t=a>=10?a.toFixed(0):a>=1?a.toFixed(1):a.toFixed(2);return (v>0?'+':v<0?'−':'')+t;}
+function showCell(){
+  const body=$('cellBody'),em=$('cellEmpty');
+  if(sel<0){body.hidden=true;em.hidden=false;$('ask').hidden=true;return;}
+  const o=mod(model),row=day*D.n+sel,l=lvl(o,row),st=D.st,i=sel,nc=nearestCity(i);
+  $('cellHead').innerHTML=l<0?'<span class="badge">No data</span>':`<span class="badge"><i class="sw${l===3?' vh':''}" style="background-color:var(--r${LVC[l]});margin:0"></i>${LVN[l]}</span><span>rank ${o.rank[row]} of 100 that day</span><span class="small" style="margin:0;flex-basis:100%">About ${nc.km} km from ${esc(nc.city)}</span>`;
+  if(o.p){const e=1000*o.p[row];
+    $('cellBig').innerHTML=`${f1(e)} <small>expected fire starts per 1,000 cell-days</small>`;
+    $('cellSmall').textContent=`${(o.p[row]/D.pi).toFixed(1)}× the October 2012–2018 average (${(1000*D.pi).toFixed(1)}). Cells at this level had ${mult(o,l).toFixed(1)}× the average fire rate in October 2019. `+(FC[row]?`A fire started here that day (${FC[row]}).`:'No fire was recorded here that day.');}
+  else{$('cellBig').innerHTML=l<0?'–':`rank ${o.rank[row]} <small>of 100 (prototype: ranks only)</small>`;
+    $('cellSmall').textContent=l<0?'This prototype has no data for this day.':`Cells at this level had ${mult(o,l).toFixed(1)}× the average fire rate in October 2019. `+(FC[row]?`A fire started here that day (${FC[row]}).`:'No fire was recorded here that day.');}
+  // explanation bars
+  let xh='';
+  if(o.p&&o.g[row*5]!==255){
+    const sc=o.s.cmax,unit=o.s.cu==='prob'?'score points (0–100)':'log-odds';
+    xh=`<h3>What drives this score</h3><div class="xb" role="list">`;
+    for(let r=0;r<5;r++){const g=o.g[row*5+r];if(g===255)continue;const c=o.c[row*5+r],w=Math.min(50,50*Math.abs(c)/sc);
+      xh+=`<div class="nm" role="listitem">${esc(GNAME[D.groups[g]])}</div><div class="tr" aria-hidden="true"><span class="bar ${c>0?'u':'d'}" style="width:${w}%"></span></div><div class="v">${cfmt(o,c)} <span class="sr">${c>0?'raises':'lowers'} the risk</span></div>`;}
+    xh+=`</div><div class="xkey"><span>◀ lowers risk</span><span>raises risk ▶</span></div><p class="small">Top 5 input groups by exact TreeSHAP, in ${unit} of the model's raw score${o.s.cu==='prob'?` (average ${Math.round(100*(o.s.base??0.33))})`:''}. They show what the model reacts to, not proven causes.</p>`;
+  }else if(o.p){xh='<p class="small">No explanation for this cell-day.</p>';}
+  $('xpl').innerHTML=xh;
+  const val=(x,u,dp)=>x===null?'no data':(dp!==undefined?x.toFixed(dp):x)+u;
+  const rows=[["sec","Weather before this day"],["Max temperature, day before",val(wx('tx',row),' °C')],["Humidity at max temperature, day before",val(wx('rh',row),'%')],
+    ["Rain over the 10 days before",val(wx('rn',row),' mm',1)],["Dry days (under 1 mm), of 10",val(wx('dr',row),'')],["Wind, day before (daily mean)",val(wx('ws',row),' m/s',1)],
+    ["Topsoil moisture, day before",val(wx('sm',row),'%')],["sec","Place"],["Past fires within 1 / 5 / 10 km (1992–2011)",`${st.f1[i]} / ${st.f5[i]} / ${st.f10[i]}`],
+    ["Nearest past fire",st.nr[i].toFixed(1)+' km'],["Housing density (census block)",Math.round(st.hd[i]).toLocaleString('en-GB')+' per km²'],["WUI type",WUI[st.wui[i]]],
+    ["Wildland vegetation in the block",st.veg[i]+'%'],["Block area",st.ar[i]+' km²'],["Population",st.pop[i].toLocaleString('en-GB')+' per km²'],["Elevation",st.el[i]+' m'],["Slope",st.sl[i]+'°'],
+    ["Location",D.cells.la[i].toFixed(2)+'°N, '+(-D.cells.lo[i]).toFixed(2)+'°W']];
+  $('cellDl').innerHTML=rows.map(([a,b])=>a==='sec'?`<div class="sec">${esc(b)}</div>`:`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+  body.hidden=false;em.hidden=true;$('ask').hidden=false;
+  if(askFor!==sel+'|'+day+'|'+model){$('askOut').textContent='';const n=$('askNote');n.textContent='';n.className='askNote';}
+}
+// ---------------------------------------------------------------- "Explain this cell": template from the panel's numbers
+const HI={max_temperature_day_before_C:'hotter',humidity_at_max_temperature_day_before_pct:'more humid',rain_10_days_before_mm:'wetter',wind_day_before_m_s:'windier',topsoil_moisture_day_before_pct:'wetter in the topsoil'};
+const LO={max_temperature_day_before_C:'cooler',humidity_at_max_temperature_day_before_pct:'drier',rain_10_days_before_mm:'drier',wind_day_before_m_s:'calmer',topsoil_moisture_day_before_pct:'drier in the topsoil'};
+function groupDetail(g,F){const I=F.inputs,q=(k)=>{const x=I[k];if(!x||x.value===undefined||x.value===null)return '';const p=x.percentile_among_cells_that_day;
+    if(p===null||p===undefined)return '';return p>=50?`, ${HI[k]} than ${Math.min(99,p)}% of WUI cells that day`:`, ${LO[k]} than ${Math.min(99,100-p)}% of WUI cells that day`;};
+  const has=k=>I[k]&&I[k].value!==undefined&&I[k].value!==null;
+  switch(g){
+    case 'Past fires nearby':return `${I.past_fires_within_5km_1992_2011.value} recorded fires within 5 km in 1992–2011 (more than ${Math.min(99,I.past_fires_within_5km_1992_2011.percentile_among_cells)}% of WUI cells), the nearest ${I.nearest_past_fire_km.value} km away`;
+    case 'Housing and WUI block':return `${Math.round(I.housing_density_units_per_km2.value)} homes per km² in a WUI ${I.wui_type} block with ${I.wildland_vegetation_in_block_pct.value}% wildland vegetation`;
+    case 'Rain':return has('rain_10_days_before_mm')?`${I.rain_10_days_before_mm.value} mm of rain in the 10 days before${q('rain_10_days_before_mm')}`:'';
+    case 'Temperature':return has('max_temperature_day_before_C')?`a maximum of ${I.max_temperature_day_before_C.value} °C the day before${q('max_temperature_day_before_C')}`:'';
+    case 'Humidity':return has('humidity_at_max_temperature_day_before_pct')?`humidity of ${I.humidity_at_max_temperature_day_before_pct.value}% at the day's highest temperature${q('humidity_at_max_temperature_day_before_pct')}`:'';
+    case 'Wind':return has('wind_day_before_m_s')?`wind of ${I.wind_day_before_m_s.value} m/s the day before${q('wind_day_before_m_s')}`:'';
+    case 'Soil moisture':return has('topsoil_moisture_day_before_pct')?`topsoil moisture of ${I.topsoil_moisture_day_before_pct.value}%${q('topsoil_moisture_day_before_pct')}`:'';
+    case 'Terrain':return `elevation ${I.elevation_m.value} m and a ${I.slope_deg.value}° slope`;
+    case 'Population':return `${I.population_per_km2.value} people per km²`;
+    default:return '';}}
+function templateExplain(F){
+  let t;
+  if(F.risk_level==='no data')return `This model has no value for this cell on ${F.date}.`;
+  if(F.expected_fire_starts_per_1000_cell_days!==undefined){
+    t=`On ${F.date}, this cell ${F.place} is at ${F.risk_level} risk under the ${F.model}: ${F.expected_fire_starts_per_1000_cell_days} expected fire starts per 1,000 cell-days, ${F.times_average_predicted}× the October 2012–2018 average of ${F.october_2012_2018_average_per_1000}. It ranks ${F.rank_that_day} of 100 among the WUI cells that day, and cells at this level had ${F.observed_rate_at_this_level_vs_october_2019_average}× the average fire rate in October 2019. `;
+    const up=F.drivers.filter(d=>d.direction==='raises'),dn=F.drivers.filter(d=>d.direction==='lowers');
+    const say=d=>{const x=groupDetail(d.group,F);return `${d.group.toLowerCase()} (${d.contribution>0?'+':''}${d.contribution}${x?': '+x:''})`;};
+    if(up.length)t+=`What raises the score most: ${up.slice(0,2).map(say).join('; ')}. `;
+    if(dn.length)t+=`What lowers it most: ${dn.slice(0,2).map(say).join('; ')}. `;
+    if(F.drivers.length)t+=`(Contributions in ${F.drivers[0].unit} of the model's raw score.) `;
+  }else{
+    t=`On ${F.date}, this cell ${F.place} is ${F.risk_level} under the ${F.model}, rank ${F.rank_that_day} of 100 among the WUI cells that day; cells at this level had ${F.observed_rate_at_this_level_vs_october_2019_average}× the average fire rate in October 2019. This prototype has no per-cell explanations. `;
+  }
+  t+=F.fire_recorded_in_this_cell_that_day?`A fire did start in this cell that day. `:`No fire was recorded in this cell that day. `;
+  return t+`These are the model's reasons, not proven causes.`;
+}
+function numbersIn(obj,out=new Set()){if(typeof obj==='number'){out.add(+obj.toFixed(2));out.add(+obj.toFixed(1));out.add(Math.round(obj));out.add(Math.abs(obj));}
+  else if(typeof obj==='string'){for(const m of obj.match(/\d+(\.\d+)?/g)||[])out.add(+m);}
+  else if(obj&&typeof obj==='object')for(const v of Object.values(obj))numbersIn(v,out);return out;}
+function checkNumbers(text,F){
+  const ok=numbersIn(F);[0,1,2,3,4,5,10,100,1000,2012,2018,2019,1992,2011].forEach(n=>ok.add(n));
+  const bad=[];for(const m of text.replace(/\d{4}-\d{2}-\d{2}/g,'').replace(/(\d),(\d{3})/g,'$1$2').match(/\d+(\.\d+)?/g)||[]){const n=+m;
+    if(!ok.has(n)&&!ok.has(Math.round(n))&&!bad.includes(m))bad.push(m);}
+  return bad;
+}
+let sampleNS;
+async function getSample(){if(sampleNS!==undefined)return sampleNS;
+  try{sampleNS=(window.claude&&window.claude.use)?await window.claude.use("sample"):null;}catch(e){sampleNS=null;}return sampleNS;}
+async function explain(){
+  if(sel<0)return;
+  const i=sel,F=cellFacts(i),btn=$('askBtn'),out=$('askOut'),note=$('askNote');
+  askFor=i+'|'+day+'|'+model;btn.disabled=true;note.className='askNote';
+  const s=await getSample();
+  if(!s){out.textContent=templateExplain(F);
+    note.textContent="Written by a fixed template from the numbers in this panel only.";btn.disabled=false;return;}
+  try{
+    // agent 1, the analyst: reads the cell through a tool and picks the drivers
+    note.textContent="Analyst agent is reading the cell's values…";out.textContent='';
+    const tools=[{name:"get_cell_facts",description:"Returns the wildfire map's own values for the selected cell and day: calibrated probability, risk level, rank, the top-5 explanation groups (TreeSHAP) and the inputs with their percentiles among WUI cells.",
+      inputSchema:{type:"object",properties:{}},execute:()=>F}];
+    const a=await s(`You are the ANALYST agent of a wildfire ignition-risk map for California's wildland-urban interface.
+Call get_cell_facts once. Then choose the 2 to 4 drivers that best explain this cell's risk, starting from the model's own explanation groups ("drivers", if present) and linking each to the matching input values.
+Reply with JSON only, no prose: {"drivers":[{"group":"...","contribution":number,"effect":"raises"|"lowers","evidence":"input name and value from the facts"}]}.
+Use only values returned by the tool.`,{tools,modelTier:"quick",cache:false});
+    const m=a.text.match(/\{[\s\S]*\}/);const analyst=m?JSON.parse(m[0]):{drivers:[]};
+    // agent 2, the explainer: writes for a resident or fire officer, from the facts and the analyst's choice only
+    note.textContent="Explainer agent is writing…";
+    const b=await s(`You are the EXPLAINER agent of a wildfire ignition-risk map. Write 3 or 4 plain sentences for a resident or fire officer about why this cell has its risk today.
+Rules: use only the facts and the analyst's drivers below; every number you write must appear in them; give the place and date; say the explanation shows what the model reacts to, not proven causes; no advice beyond the data; no lists or headings.
+FACTS: ${JSON.stringify(F)}
+ANALYST: ${JSON.stringify(analyst)}`,{modelTier:"quick",cache:false,onText:({text})=>{out.textContent=text;}});
+    out.textContent=b.text;
+    const bad=checkNumbers(b.text,F);
+    if(bad.length){note.textContent=`Check failed: ${bad.join(', ')} ${bad.length>1?'are':'is'} not in the map's data for this cell. Treat this answer with care.`;note.className='askNote bad';}
+    else note.textContent="Two AI agents (analyst, then explainer). Checked: every number above comes from the map's data for this cell.";
+  }catch(e){
+    if(e&&e.code==='not_granted'){sampleNS=null;out.textContent=templateExplain(F);note.textContent="Written by a fixed template from the numbers in this panel only (AI access not granted).";}
+    else if(e&&e.code==='rate_limited'){note.textContent="The assistant is busy; try again in a minute.";}
+    else{out.textContent=templateExplain(F);note.textContent="The AI assistant failed, so this was written by a fixed template from the numbers in this panel only.";}
+  }finally{btn.disabled=false;}
+}
+$('askBtn').addEventListener('click',explain);
+// ---------------------------------------------------------------- controls
+function setPos(p){pos=Math.max(0,Math.min(ORDER.length-1,p));day=ORDER[pos];slider.value=pos;update();}
+function setModel(k){model=k;for(const b of document.querySelectorAll('#seg button,#seg2 button'))b.setAttribute('aria-pressed',b.dataset.m===k);
+  $('about').textContent=D.m[k].about;legend();good();update();}
+function modelButtons(){
+  const btn=k=>`<button type="button" data-m="${k}" aria-pressed="${k===model}">${esc(D.m[k].name)}${D.m[k].tag&&MAIN.includes(k)?`<small>${esc(D.m[k].tag)}</small>`:''}</button>`;
+  $('seg').innerHTML=MAIN.filter(k=>D.m[k]).map(btn).join('');
+  const rest=Object.keys(D.m).filter(k=>!MAIN.includes(k));
+  if(rest.length)$('seg2').innerHTML=rest.map(k=>btn(k).replace('Prototype: ','')).join('');else $('moreModels').hidden=true;
+  for(const id of ['seg','seg2'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)setModel(b.dataset.m);});
+}
+slider.addEventListener('input',()=>setPos(+slider.value));
+$('prev').addEventListener('click',()=>setPos(pos-1));$('next').addEventListener('click',()=>setPos(pos+1));
+$('cities').addEventListener('change',draw);
+$('bars').addEventListener('click',e=>{const b=e.target.closest('.bar');if(!b)return;setPos(ORDER.indexOf(+b.dataset.d));});
+const ZMIN=1,ZMAX=10,pts=new Map();let moved=0,pinch=null;
+function zoomAt(f,mx,my){const z=Math.min(ZMAX,Math.max(ZMIN,view.z*f));view.x=mx-(mx-view.x)*z/view.z;view.y=my-(my-view.y)*z/view.z;view.z=z;
+  if(z===1){view.x=0;view.y=0;}$('hint').style.display=z>1?'none':'';draw();}
+const local=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+cv.addEventListener('wheel',e=>{e.preventDefault();const [mx,my]=local(e);zoomAt(Math.exp(-e.deltaY*0.0015),mx,my);},{passive:false});
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,local(e));moved=0;
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])};}});
+cv.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId)){const [mx,my]=local(e),i=cellAt(mx,my);
+    if(i<0){tip.style.display='none';return;}const o=mod(model),row=day*D.n+i,l=lvl(o,row);
+    tip.textContent=l<0?'no data':LVN[l]+' · rank '+o.rank[row]+(o.p?' · '+f1(1000*o.p[row])+' per 1,000':'');
+    tip.style.display='block';tip.style.left=Math.min(mx+12,fig.clientWidth-200)+'px';tip.style.top=(my+12)+'px';return;}
+  const p=local(e),q=pts.get(e.pointerId);pts.set(e.pointerId,p);tip.style.display='none';
+  if(pts.size===2&&pinch){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+    zoomAt(d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch.d=d;moved+=99;return;}
+  const dx=p[0]-q[0],dy=p[1]-q[1];moved+=Math.abs(dx)+Math.abs(dy);
+  if(view.z>1&&moved>4){view.x+=dx;view.y+=dy;cv.classList.add('drag');draw();}});
+const end=e=>{const was=pts.has(e.pointerId);pts.delete(e.pointerId);if(pts.size<2)pinch=null;cv.classList.remove('drag');
+  if(was&&moved<=4&&e.type==='pointerup'){const [mx,my]=local(e);sel=cellAt(mx,my);draw();showCell();}};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+$('zin').addEventListener('click',()=>zoomAt(1.6,fig.clientWidth/2,fig.clientHeight/2));
+$('zout').addEventListener('click',()=>zoomAt(1/1.6,fig.clientWidth/2,fig.clientHeight/2));
+$('zreset').addEventListener('click',()=>{view={z:1,x:0,y:0};$('hint').style.display='';draw();});
+cv.addEventListener('mouseleave',()=>tip.style.display='none');
+document.addEventListener('keydown',e=>{if(e.target===slider||e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='+'||e.key==='='){zoomAt(1.6,fig.clientWidth/2,fig.clientHeight/2);return;}if(e.key==='-'){zoomAt(1/1.6,fig.clientWidth/2,fig.clientHeight/2);return;}
+  if(e.key==='Escape'){const p=$('lvPop');if(p&&!p.hidden){p.hidden=true;$('lvBtn').setAttribute('aria-expanded','false');$('lvBtn').focus();}return;}
+  if(e.key==='ArrowRight'){setPos(pos+1);e.preventDefault();}else if(e.key==='ArrowLeft'){setPos(pos-1);e.preventDefault();}
+  else if(e.key==='Home'){setPos(0);e.preventDefault();}else if(e.key==='End'){setPos(ORDER.length-1);e.preventDefault();}});
+const ro=new ResizeObserver(draw);ro.observe(fig);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{
+  D=JSON.parse($('appdata').textContent);
+  FC=u8(D.fc);for(const k in WXDEF)WX[k]=WXDEF[k][0](D.wx[k]);buildGrid();
+  ORDER=D.days.map((d,i)=>i).sort((a,b)=>D.days[a]<D.days[b]?-1:1);OCT=ORDER.filter(i=>D.days[i].slice(0,7)==='2019-10');
+  slider.max=ORDER.length-1;
+  $('axis').innerHTML=OCT.map(d=>`<span>${+D.days[d].slice(8)}</span>`).join('');
+  modelButtons();
+  const start=D.days.indexOf('2019-10-24');pos=ORDER.indexOf(start>=0?start:ORDER[0]);day=ORDER[pos];slider.value=pos;
+  setModel('rf');
+}catch(err){console.error(err);$('dayLabel').textContent='Could not load the map data';}
+window.__app={get proj(){return proj;},checkNumbers,get model(){return model;},get pos(){return pos;},get D(){return D;},mod,setModel,setPos,get day(){return day;},get sel(){return sel;},get view(){return view;},cellFacts,templateExplain};
+}
+</script>
+</body>
+</html>
