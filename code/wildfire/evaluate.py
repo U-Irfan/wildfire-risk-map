@@ -68,3 +68,44 @@ def cluster_bootstrap_diff(y, p_a, p_b, groups, n_boot=2000, seed=0, metric=fast
     return {"observed_diff": float(obs), "boot_mean_diff": float(diffs.mean()),
             "ci95": [float(lo), float(hi)], "share_a_better": float((diffs > 0).mean()),
             "n_boot": n_boot, "n_groups": int(G)}
+
+
+def _members(groups):
+    g_codes, g_inv = np.unique(groups, return_inverse=True)
+    order = np.argsort(g_inv, kind="stable")
+    starts = np.searchsorted(g_inv[order], np.arange(len(g_codes)))
+    ends = np.r_[starts[1:], len(order)]
+    return [order[s:e] for s, e in zip(starts, ends)]
+
+
+def boot_auprc(y, preds, groups, n_boot=2000, seed=0):
+    """AUPRC of every prediction vector in preds (name -> scores) on the same
+    2,000 cluster-bootstrap resamples of pair_id groups (same resampling
+    scheme and seed as cluster_bootstrap_diff). Returns name -> array of
+    n_boot AUPRCs; paired differences are differences of these arrays."""
+    y = np.asarray(y)
+    members = _members(groups)
+    G = len(members)
+    rng = np.random.default_rng(seed)
+    out = {k: np.empty(n_boot) for k in preds}
+    P = {k: np.asarray(v) for k, v in preds.items()}
+    for b in range(n_boot):
+        pick = rng.integers(0, G, G)
+        idx = np.concatenate([members[i] for i in pick])
+        yb = y[idx]
+        for k, p in P.items():
+            out[k][b] = fast_ap(yb, p[idx])
+    return out
+
+
+def ci(a):
+    lo, hi = np.percentile(a, [2.5, 97.5])
+    return [float(lo), float(hi)]
+
+
+def diff_summary(y, p_a, p_b, boot_a, boot_b):
+    """Paired difference a - b from precomputed bootstrap AUPRC arrays."""
+    d = boot_a - boot_b
+    return {"observed_diff": float(fast_ap(np.asarray(y), np.asarray(p_a)) - fast_ap(np.asarray(y), np.asarray(p_b))),
+            "boot_mean_diff": float(d.mean()), "ci95": ci(d), "share_a_better": float((d > 0).mean()),
+            "n_boot": int(len(d))}
