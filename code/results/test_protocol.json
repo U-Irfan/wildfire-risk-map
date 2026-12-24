@@ -1,0 +1,226 @@
+{
+  "written": "2026-12-24 15:46 UTC",
+  "status": "FROZEN before any 2020 scoring. Run once; do not change after looking at 2020 output.",
+  "data": {
+    "test_rows": "split == 'test' (fire year 2020) of samples_all.csv (where tasks) and samples_xover.csv (when)",
+    "inputs": "as in validation: ERA5-Land daily bands temperature_2m_max, temperature_2m_min, dewpoint_temperature_2m, total_precipitation_sum, u_component_of_wind_10m, v_component_of_wind_10m, volumetric_soil_water_layer_1; fixed NDVI, EVI, elevation, slope, aspect_sin, aspect_cos, population_density; where_hist adds past_fires_1km, past_fires_5km, past_fires_10km, nearest_past_fire_km, housing_density, block_area, vegetation_pc",
+    "block_values_2020": "keep data/history_features.csv as is: 2020 samples_all rows carry the original pipeline's 2010-map block values (HUDEN2010 / VEG2011PC), the same map as every training row; do NOT switch to HUDEN2020 / VEG2019PC. 'when' uses no block inputs.",
+    "fire_history": "FOD 1992-2011 only (unchanged); rolling history is not used",
+    "summary_features": "longhist.summary after the v4 fix (rain_days_since_wet: 0 = wet on d-1)"
+  },
+  "training": {
+    "rows": "2012-2018 (split == 'train') only, exactly the rows used for the 2019 validation; 2019 is not added (so the test measures the validated models, not a refit)",
+    "procedure": "experiments/e17_map_oct2019.fit_fixed: LightGBM with n_estimators = best_iteration and no early stopping; RF with the stated depth, 300 trees, min_samples_leaf 5; seed 0; scaling statistics from the training rows"
+  },
+  "frozen_models": {
+    "where_hist": {
+      "model": "LightGBM",
+      "history_length_days": 30,
+      "channels": "raw",
+      "anomalies": false,
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 295,
+      "best_epoch": null,
+      "unit_key": "LightGBM|W=30|ch=raw|rep=summary|seed=0",
+      "members": null,
+      "AUPRC_2019": 0.6595678822049253,
+      "AUPRC_2019_ci95": [
+        0.6431855901382972,
+        0.6762575223390258
+      ],
+      "AUROC_2019": 0.7682081350760944,
+      "inputs": {
+        "daily_weather": "ERA5-Land: temperature_2m_max, temperature_2m_min, dewpoint_temperature_2m, total_precipitation_sum, u/v_component_of_wind_10m, volumetric_soil_water_layer_1",
+        "weather_representation": "summary",
+        "fixed": [
+          "NDVI",
+          "EVI",
+          "elevation",
+          "slope",
+          "aspect_sin",
+          "aspect_cos",
+          "population_density",
+          "housing_density",
+          "block_area",
+          "vegetation_pc",
+          "past_fires_1km",
+          "past_fires_5km",
+          "past_fires_10km",
+          "nearest_past_fire_km"
+        ]
+      }
+    },
+    "where": {
+      "model": "LightGBM",
+      "history_length_days": 60,
+      "channels": "raw",
+      "anomalies": false,
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 136,
+      "best_epoch": null,
+      "unit_key": "LightGBM|W=60|ch=raw|rep=summary|seed=0",
+      "members": null,
+      "AUPRC_2019": 0.5679953514618685,
+      "AUPRC_2019_ci95": [
+        0.5494988487774883,
+        0.5873054347229644
+      ],
+      "AUROC_2019": 0.7084047924201307,
+      "inputs": {
+        "daily_weather": "ERA5-Land: temperature_2m_max, temperature_2m_min, dewpoint_temperature_2m, total_precipitation_sum, u/v_component_of_wind_10m, volumetric_soil_water_layer_1",
+        "weather_representation": "summary",
+        "fixed": [
+          "NDVI",
+          "EVI",
+          "elevation",
+          "slope",
+          "aspect_sin",
+          "aspect_cos",
+          "population_density"
+        ]
+      }
+    },
+    "when": {
+      "model": "LightGBM",
+      "history_length_days": 10,
+      "channels": "raw",
+      "anomalies": false,
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 154,
+      "best_epoch": null,
+      "unit_key": "LightGBM|W=10|ch=raw|rep=summary|seed=0",
+      "members": null,
+      "AUPRC_2019": 0.486538524257926,
+      "AUPRC_2019_ci95": [
+        0.4708565502364534,
+        0.5038500497731166
+      ],
+      "AUROC_2019": 0.5840155082285295,
+      "inputs": {
+        "daily_weather": "ERA5-Land: temperature_2m_max, temperature_2m_min, dewpoint_temperature_2m, total_precipitation_sum, u/v_component_of_wind_10m, volumetric_soil_water_layer_1",
+        "weather_representation": "summary",
+        "fixed": [
+          "NDVI",
+          "EVI",
+          "elevation",
+          "slope",
+          "aspect_sin",
+          "aspect_cos",
+          "population_density"
+        ]
+      }
+    }
+  },
+  "map_model": {
+    "model": "RF",
+    "key": "RF|W=10|ch=raw|rep=summary|seed=0",
+    "desc": "10 d, no anomalies, summary",
+    "rf_config": {
+      "max_depth": 15
+    },
+    "n_trees": 300,
+    "min_samples_leaf": 5,
+    "n_inputs": 83,
+    "selection": "E16 rule restricted to RF (simplest within the noise of the highest-AUPRC RF, chosen on 2019 only)",
+    "note": "October 2019 map metrics are selection-optimistic (the map RF was compared with other map models on the same month). A 2020 map, if built, uses this RF unchanged."
+  },
+  "metrics": {
+    "where, where_hist": {
+      "primary": "AUPRC and AUROC on all 2020 rows of the task, with chance (= fire share); 95% interval from a cluster bootstrap over pair_id (2,000 resamples, seed 0) AND a fire-week block bootstrap (ISO week of the fire date); report both",
+      "secondary_strict": {
+        "rule": "symmetric de-duplication at 100 m: drop every 2020 fire (with its whole pair_id group) and every 2020 no-fire sample that lies within 100 m (haversine) of an earlier fire, where earlier fire = any California FPA FOD fire of 1992-2011 (the fire-history source) OR any 2012-2018 training fire sample (samples_all, split train, label 1). Score the same metrics on what is left; report chance (it moves slightly from 1/3).",
+        "why": "On 2019 (E21), fires within 100 m of an earlier fire are 28.0% of fires but 5.4% of no-fire samples: near-exact recurrence or repeat geocoding that the fire-history inputs, and the fixed inputs fingerprinting training points, can recognise. Removing only the fires selects fires that the history inputs mark as 'no past fire', which inverts that input (history gain < 0 at 250 m), so the rule is symmetric. At 100 m most of the recurrence is gone (fires-only gain falls from +0.106 to +0.013 for RF) while 1580 of 2195 2019 fires remain; at 250 m the no-fire share near earlier fires reaches 25%, i.e. it measures fire density, not repeats. 2019 strict values for reference: RF where_hist gain +0.0525 [+0.0334, +0.0717], LightGBM +0.0510."
+      },
+      "diagnostic": "fires-only removal (pair groups) at 1/50/100/250 m, as in E21, reported as a diagnostic only"
+    },
+    "when": {
+      "primary": "within-pair concordance (share of (fire, own control) pairs where the fire scores higher, ties 0.5; chance 0.5) with pair_id and fire-week bootstrap intervals; AUPRC / AUROC restricted to fires with exactly 2 controls (chance 1/3, 0.5)",
+      "secondary": "pooled AUPRC / AUROC (comparable with earlier tables; mixes in a place signal, E20)",
+      "strict": "the same within-pair metrics after dropping pairs whose fire is within 100 m of an earlier fire (controls are the same point, so this is symmetric by construction)",
+      "case_crossover": "ConditionalLogit (strata = pair_id) on the same 5 exposures (10-day means and day before), standardised with the 2012-2018 mean / sd stored in results/when_within_pair.json; report odds ratios per sd with 95% CI",
+      "2019_reference": {
+        "Logistic regression (10 d raw)": {
+          "concordance": 0.5636505460218408,
+          "ci95": [
+            0.5451024896939419,
+            0.5827092007895159
+          ]
+        },
+        "Random forest (10 d raw)": {
+          "concordance": 0.5577223088923557,
+          "ci95": [
+            0.5384824813343195,
+            0.5767539306410449
+          ]
+        },
+        "LightGBM (10 d raw)": {
+          "concordance": 0.5686427457098284,
+          "ci95": [
+            0.5500125413950901,
+            0.5869929111995675
+          ]
+        },
+        "LSTM (10 d)": {
+          "concordance": 0.575195007800312,
+          "ci95": [
+            0.5552450510855683,
+            0.5934391441842922
+          ]
+        },
+        "GRU (10 d)": {
+          "concordance": 0.5624024960998439,
+          "ci95": [
+            0.5432271706009582,
+            0.581215950645062
+          ]
+        },
+        "Temporal CNN (10 d)": {
+          "concordance": 0.5717628705148206,
+          "ci95": [
+            0.5524531359385261,
+            0.5909264574424915
+          ]
+        },
+        "Transformer (10 d)": {
+          "concordance": 0.5611544461778472,
+          "ci95": [
+            0.5412658638911213,
+            0.5799727133435287
+          ]
+        },
+        "Random forest (10 d summary)": {
+          "concordance": 0.5624024960998439,
+          "ci95": [
+            0.5431986140479046,
+            0.5818408679571924
+          ]
+        },
+        "LightGBM (10 d summary, E16 choice)": {
+          "concordance": 0.5583463338533541,
+          "ci95": [
+            0.5390704624137643,
+            0.5776778007297129
+          ]
+        }
+      }
+    }
+  },
+  "comparisons_prespecified": [
+    "where_hist: frozen LightGBM - RF (10 d raw) and frozen LightGBM - map RF, AUPRC difference (paired pair_id and fire-week bootstrap)",
+    "where_hist: LSTM (best 2019 config) - frozen LightGBM",
+    "where_hist minus where (fire-history + block gain), on all rows and on the strict subset",
+    "when: LSTM - RF within-pair concordance"
+  ],
+  "multiplicity": "Only the comparisons listed above are tested on 2020; all other 2020 numbers are descriptive. Intervals are 95% per comparison, no correction; say so in the report.",
+  "reporting": "Report every number above once, whatever its direction; no re-tuning, no feature or threshold changes, no second run. If a bug is found after the run, report the original numbers and the corrected ones side by side.",
+  "sha256_of_content": "a0471af1685bbc2fd0ecaba762790d8bbb0094d824230c82e6ce77879f08f04f"
+}

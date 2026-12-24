@@ -1,0 +1,2660 @@
+{
+  "n_fires": 2195,
+  "n_rows": 6585,
+  "share_within": {
+    "fod|1": {
+      "fires": 0.020956719817767654,
+      "no_fire": 0.0
+    },
+    "fod|50": {
+      "fires": 0.09931662870159454,
+      "no_fire": 0.01184510250569476
+    },
+    "fod|100": {
+      "fires": 0.18359908883826878,
+      "no_fire": 0.0407744874715262
+    },
+    "fod|250": {
+      "fires": 0.42596810933940776,
+      "no_fire": 0.2009111617312073
+    },
+    "train|1": {
+      "fires": 0.05375854214123007,
+      "no_fire": 0.0
+    },
+    "train|50": {
+      "fires": 0.11571753986332574,
+      "no_fire": 0.004783599088838269
+    },
+    "train|100": {
+      "fires": 0.16446469248291573,
+      "no_fire": 0.01571753986332574
+    },
+    "train|250": {
+      "fires": 0.31799544419134396,
+      "no_fire": 0.08838268792710706
+    },
+    "either|1": {
+      "fires": 0.06651480637813212,
+      "no_fire": 0.0
+    },
+    "either|50": {
+      "fires": 0.1763097949886105,
+      "no_fire": 0.016173120728929385
+    },
+    "either|100": {
+      "fires": 0.28018223234624146,
+      "no_fire": 0.05398633257403189
+    },
+    "either|250": {
+      "fires": 0.5585421412300683,
+      "no_fire": 0.2530751708428246
+    }
+  },
+  "subsets": {
+    "all": {
+      "n_fires": 2195,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.43070434480782627,
+          "AUROC": 0.6236393542997389
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.610168901497251,
+          "AUROC": 0.7418323898277821
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5385427497272455,
+          "AUROC": 0.690982923500812
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6441441527173397,
+          "AUROC": 0.7590945460017331
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5501059346446003,
+          "AUROC": 0.6956404335801495
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6527666422021485,
+          "AUROC": 0.7633212779095169
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5612071989333911,
+          "AUROC": 0.7056715147804339
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.567610810156743,
+          "AUROC": 0.7148284826251421
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5679953514618685,
+          "AUROC": 0.7084047924201307
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6595678822049253,
+          "AUROC": 0.7682081350760944
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5569206859478054,
+          "AUROC": 0.6989463524992088
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6483671969093381,
+          "AUROC": 0.7610049761053542
+        }
+      }
+    },
+    "fod|1": {
+      "source": "1992-2011 FOD fire",
+      "threshold_m": 1,
+      "n_fire_groups_dropped": 46,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 2149,
+      "n_rows": 6447,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.43052834981809074,
+          "AUROC": 0.624802709972996,
+          "random_removal_AUPRC_mean": 0.4305884511837753,
+          "random_removal_AUPRC_sd": 0.0015237799211738497
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.6032877898585759,
+          "AUROC": 0.7376386389418738,
+          "random_removal_AUPRC_mean": 0.6100446457251485,
+          "random_removal_AUPRC_sd": 0.0014428248301029468
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5365074706012425,
+          "AUROC": 0.6900972911313301,
+          "random_removal_AUPRC_mean": 0.5383464953675421,
+          "random_removal_AUPRC_sd": 0.0013344214080647737
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6337920485655271,
+          "AUROC": 0.7538189654369742,
+          "random_removal_AUPRC_mean": 0.6439402685346289,
+          "random_removal_AUPRC_sd": 0.0012135868972475126
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5487858394215852,
+          "AUROC": 0.6950472705713762,
+          "random_removal_AUPRC_mean": 0.5502501884421218,
+          "random_removal_AUPRC_sd": 0.001279337700682108
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6402592588957831,
+          "AUROC": 0.7579846567960121,
+          "random_removal_AUPRC_mean": 0.6524488625208867,
+          "random_removal_AUPRC_sd": 0.0012289594436827845
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5596109401927574,
+          "AUROC": 0.7049464715806003,
+          "random_removal_AUPRC_mean": 0.5608792114757069,
+          "random_removal_AUPRC_sd": 0.0013294068756994652
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5667444414491195,
+          "AUROC": 0.7147232223110255,
+          "random_removal_AUPRC_mean": 0.5675862116123092,
+          "random_removal_AUPRC_sd": 0.0015272205947403038
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5657358591706492,
+          "AUROC": 0.707374906375881,
+          "random_removal_AUPRC_mean": 0.5677410375089599,
+          "random_removal_AUPRC_sd": 0.0014762750191040688
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6470192272944548,
+          "AUROC": 0.7629128745154228,
+          "random_removal_AUPRC_mean": 0.6593868619452767,
+          "random_removal_AUPRC_sd": 0.001251446739696252
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5558417677916336,
+          "AUROC": 0.6980431341121791,
+          "random_removal_AUPRC_mean": 0.5564901745878347,
+          "random_removal_AUPRC_sd": 0.0014015333092456017
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6382274811410036,
+          "AUROC": 0.7558472444140045,
+          "random_removal_AUPRC_mean": 0.6481864872156365,
+          "random_removal_AUPRC_sd": 0.0013145008653494873
+        }
+      }
+    },
+    "fod|50": {
+      "source": "1992-2011 FOD fire",
+      "threshold_m": 50,
+      "n_fire_groups_dropped": 218,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 1977,
+      "n_rows": 5931,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.42940971114613097,
+          "AUROC": 0.622854020016226,
+          "random_removal_AUPRC_mean": 0.4295126411840703,
+          "random_removal_AUPRC_sd": 0.002113081261754039
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.569183781238174,
+          "AUROC": 0.7202086769728459,
+          "random_removal_AUPRC_mean": 0.6093163509244612,
+          "random_removal_AUPRC_sd": 0.0028939747432016037
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5252278815625337,
+          "AUROC": 0.6836556668762084,
+          "random_removal_AUPRC_mean": 0.5377361715655878,
+          "random_removal_AUPRC_sd": 0.002506202095097426
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.5849854047991763,
+          "AUROC": 0.7328145703920836,
+          "random_removal_AUPRC_mean": 0.642930834861356,
+          "random_removal_AUPRC_sd": 0.0030099075714451577
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5389961384971231,
+          "AUROC": 0.6896809515805051,
+          "random_removal_AUPRC_mean": 0.5492850774767333,
+          "random_removal_AUPRC_sd": 0.003016369574657571
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.5897734679458854,
+          "AUROC": 0.7376317279467544,
+          "random_removal_AUPRC_mean": 0.651529890001786,
+          "random_removal_AUPRC_sd": 0.0033715743967146555
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5500770885051585,
+          "AUROC": 0.6990916531513518,
+          "random_removal_AUPRC_mean": 0.5599654113120942,
+          "random_removal_AUPRC_sd": 0.002852530932289353
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5590626101532191,
+          "AUROC": 0.709629760966338,
+          "random_removal_AUPRC_mean": 0.5666331664507687,
+          "random_removal_AUPRC_sd": 0.0029967764909766916
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5503498456704237,
+          "AUROC": 0.6997465030961776,
+          "random_removal_AUPRC_mean": 0.5667934105661405,
+          "random_removal_AUPRC_sd": 0.0028825576553043073
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.5958110264808982,
+          "AUROC": 0.7424060305040592,
+          "random_removal_AUPRC_mean": 0.6582156053360894,
+          "random_removal_AUPRC_sd": 0.0032119249644150627
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5401115529640147,
+          "AUROC": 0.6904493992496922,
+          "random_removal_AUPRC_mean": 0.5550082379771587,
+          "random_removal_AUPRC_sd": 0.0029225165016977463
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.5904244556620319,
+          "AUROC": 0.7348191608658909,
+          "random_removal_AUPRC_mean": 0.6470171421480757,
+          "random_removal_AUPRC_sd": 0.0027689507975416252
+        }
+      }
+    },
+    "fod|100": {
+      "source": "1992-2011 FOD fire",
+      "threshold_m": 100,
+      "n_fire_groups_dropped": 403,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 1792,
+      "n_rows": 5376,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.42606967190783246,
+          "AUROC": 0.6203708259426818,
+          "random_removal_AUPRC_mean": 0.4301107020726718,
+          "random_removal_AUPRC_sd": 0.0030747566222532907
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5319370545764648,
+          "AUROC": 0.6995616056481185,
+          "random_removal_AUPRC_mean": 0.6102765452543998,
+          "random_removal_AUPRC_sd": 0.0029549322140067632
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5137389923224474,
+          "AUROC": 0.6777701864437181,
+          "random_removal_AUPRC_mean": 0.5376316443449343,
+          "random_removal_AUPRC_sd": 0.00431343705962519
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.5404520982626932,
+          "AUROC": 0.7100039112324618,
+          "random_removal_AUPRC_mean": 0.644604832321312,
+          "random_removal_AUPRC_sd": 0.0030172424728604893
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5237183154052006,
+          "AUROC": 0.6826917687240912,
+          "random_removal_AUPRC_mean": 0.5491496113747266,
+          "random_removal_AUPRC_sd": 0.004019140517906253
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.550361219056175,
+          "AUROC": 0.7165387212013712,
+          "random_removal_AUPRC_mean": 0.6533009530672441,
+          "random_removal_AUPRC_sd": 0.003001067571682861
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5354606391099208,
+          "AUROC": 0.6913925482302297,
+          "random_removal_AUPRC_mean": 0.5604966329163568,
+          "random_removal_AUPRC_sd": 0.00415259296729313
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5429380360972947,
+          "AUROC": 0.7025417405731824,
+          "random_removal_AUPRC_mean": 0.5668004864477825,
+          "random_removal_AUPRC_sd": 0.0033819888842525642
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5333232665821612,
+          "AUROC": 0.6919929348692603,
+          "random_removal_AUPRC_mean": 0.5664096215205754,
+          "random_removal_AUPRC_sd": 0.004261487458466652
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.5568246122582385,
+          "AUROC": 0.7219063895089286,
+          "random_removal_AUPRC_mean": 0.6600129308974283,
+          "random_removal_AUPRC_sd": 0.0029091297302140866
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5265114307203783,
+          "AUROC": 0.6841813690808354,
+          "random_removal_AUPRC_mean": 0.5559505337885919,
+          "random_removal_AUPRC_sd": 0.0038199348569717567
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.546288243455291,
+          "AUROC": 0.7125153833506058,
+          "random_removal_AUPRC_mean": 0.6488958188914267,
+          "random_removal_AUPRC_sd": 0.0029340216908022737
+        }
+      }
+    },
+    "fod|250": {
+      "source": "1992-2011 FOD fire",
+      "threshold_m": 250,
+      "n_fire_groups_dropped": 935,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 1260,
+      "n_rows": 3780,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.42718741861627885,
+          "AUROC": 0.6201193625598388,
+          "random_removal_AUPRC_mean": 0.4317797952389986,
+          "random_removal_AUPRC_sd": 0.0068059050150807935
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.4375095786975792,
+          "AUROC": 0.633482457797934,
+          "random_removal_AUPRC_mean": 0.6097494529883906,
+          "random_removal_AUPRC_sd": 0.005295360153238017
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.48694532043321914,
+          "AUROC": 0.6594507432602671,
+          "random_removal_AUPRC_mean": 0.5408150714009559,
+          "random_removal_AUPRC_sd": 0.007175638396554297
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.46585004224287047,
+          "AUROC": 0.6575673973293021,
+          "random_removal_AUPRC_mean": 0.6455589471137697,
+          "random_removal_AUPRC_sd": 0.00688698879752556
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.49395028862927404,
+          "AUROC": 0.6638110985134794,
+          "random_removal_AUPRC_mean": 0.5527613889267649,
+          "random_removal_AUPRC_sd": 0.007120903882991201
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.4730518159291729,
+          "AUROC": 0.6645927815570674,
+          "random_removal_AUPRC_mean": 0.6535100496918016,
+          "random_removal_AUPRC_sd": 0.007135778970115028
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.51400427176286,
+          "AUROC": 0.6738022801713278,
+          "random_removal_AUPRC_mean": 0.5643484119002146,
+          "random_removal_AUPRC_sd": 0.00718697009186791
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5204592909008471,
+          "AUROC": 0.6853502141597381,
+          "random_removal_AUPRC_mean": 0.5706738349812737,
+          "random_removal_AUPRC_sd": 0.0067739485438982425
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.49410800239901126,
+          "AUROC": 0.6693061854371378,
+          "random_removal_AUPRC_mean": 0.571718034240358,
+          "random_removal_AUPRC_sd": 0.006177583669788202
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.4766411228487258,
+          "AUROC": 0.6703694255479969,
+          "random_removal_AUPRC_mean": 0.6610531872758829,
+          "random_removal_AUPRC_sd": 0.006477638139314097
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.49192298673133383,
+          "AUROC": 0.6605536659108088,
+          "random_removal_AUPRC_mean": 0.5588319693646382,
+          "random_removal_AUPRC_sd": 0.006924508943452107
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.47090609483745666,
+          "AUROC": 0.6620112118921643,
+          "random_removal_AUPRC_mean": 0.650294422597043,
+          "random_removal_AUPRC_sd": 0.006671742017825662
+        }
+      }
+    },
+    "train|1": {
+      "source": "2012-2018 training fire",
+      "threshold_m": 1,
+      "n_fire_groups_dropped": 118,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 2077,
+      "n_rows": 6231,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.42976035812842334,
+          "AUROC": 0.6233379130718193,
+          "random_removal_AUPRC_mean": 0.4309681921411359,
+          "random_removal_AUPRC_sd": 0.0011265734151073784
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.6007584169291927,
+          "AUROC": 0.7386804465256613,
+          "random_removal_AUPRC_mean": 0.6102586693681521,
+          "random_removal_AUPRC_sd": 0.0023762375603065635
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5331696002103447,
+          "AUROC": 0.6889590672447321,
+          "random_removal_AUPRC_mean": 0.5386619395676251,
+          "random_removal_AUPRC_sd": 0.0023072400088240733
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6322012606375849,
+          "AUROC": 0.7534514360342972,
+          "random_removal_AUPRC_mean": 0.6444581059934713,
+          "random_removal_AUPRC_sd": 0.002303130512594765
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5450460565540801,
+          "AUROC": 0.6939960068883841,
+          "random_removal_AUPRC_mean": 0.5497130972257622,
+          "random_removal_AUPRC_sd": 0.0022833761468540456
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6394007121386664,
+          "AUROC": 0.7572855278795733,
+          "random_removal_AUPRC_mean": 0.6527226238088265,
+          "random_removal_AUPRC_sd": 0.0021845051256084037
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5548062920815517,
+          "AUROC": 0.7037484854294078,
+          "random_removal_AUPRC_mean": 0.5608566258547781,
+          "random_removal_AUPRC_sd": 0.0019355745719156269
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5609754612210629,
+          "AUROC": 0.7124766077513097,
+          "random_removal_AUPRC_mean": 0.5669317213822666,
+          "random_removal_AUPRC_sd": 0.0018743832455897663
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5613215559742011,
+          "AUROC": 0.7061041106610703,
+          "random_removal_AUPRC_mean": 0.5683013301118764,
+          "random_removal_AUPRC_sd": 0.0025678586167007457
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6466485659719038,
+          "AUROC": 0.7622714699291528,
+          "random_removal_AUPRC_mean": 0.6595919481211298,
+          "random_removal_AUPRC_sd": 0.0021779732633109877
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5499683580380027,
+          "AUROC": 0.6960878354743437,
+          "random_removal_AUPRC_mean": 0.5571676353819568,
+          "random_removal_AUPRC_sd": 0.0024135854030078855
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6368228046576174,
+          "AUROC": 0.7557648723472268,
+          "random_removal_AUPRC_mean": 0.6486402099275843,
+          "random_removal_AUPRC_sd": 0.00226453254205789
+        }
+      }
+    },
+    "train|50": {
+      "source": "2012-2018 training fire",
+      "threshold_m": 50,
+      "n_fire_groups_dropped": 254,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 1941,
+      "n_rows": 5823,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.42515061081156375,
+          "AUROC": 0.6185354352152009,
+          "random_removal_AUPRC_mean": 0.43104192800496544,
+          "random_removal_AUPRC_sd": 0.003419089249664618
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5837988404774282,
+          "AUROC": 0.7307342757667523,
+          "random_removal_AUPRC_mean": 0.6101603535780924,
+          "random_removal_AUPRC_sd": 0.003644142096715229
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5239062864662489,
+          "AUROC": 0.6836571969440589,
+          "random_removal_AUPRC_mean": 0.540007662181311,
+          "random_removal_AUPRC_sd": 0.003985004495921654
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6132337532376575,
+          "AUROC": 0.7447892902445957,
+          "random_removal_AUPRC_mean": 0.64454836550635,
+          "random_removal_AUPRC_sd": 0.0035464231591114397
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5334604032511365,
+          "AUROC": 0.6881714864653597,
+          "random_removal_AUPRC_mean": 0.5511249529427535,
+          "random_removal_AUPRC_sd": 0.0038680529288794368
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6223653751581739,
+          "AUROC": 0.7485751089388374,
+          "random_removal_AUPRC_mean": 0.6532453665023604,
+          "random_removal_AUPRC_sd": 0.0030440404361275096
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5451547288073926,
+          "AUROC": 0.6981131424418597,
+          "random_removal_AUPRC_mean": 0.5626288916508722,
+          "random_removal_AUPRC_sd": 0.00402954181293612
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5517566229452018,
+          "AUROC": 0.7073090746841192,
+          "random_removal_AUPRC_mean": 0.5683157411964805,
+          "random_removal_AUPRC_sd": 0.003599758933800416
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.548269706905607,
+          "AUROC": 0.7000827608686017,
+          "random_removal_AUPRC_mean": 0.5693257392226136,
+          "random_removal_AUPRC_sd": 0.003791283764292412
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6295104787358732,
+          "AUROC": 0.7537483267997901,
+          "random_removal_AUPRC_mean": 0.6597442573618262,
+          "random_removal_AUPRC_sd": 0.0031825189810927162
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5390230805267278,
+          "AUROC": 0.6907778698817592,
+          "random_removal_AUPRC_mean": 0.5580038619462951,
+          "random_removal_AUPRC_sd": 0.003959658629842856
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6187546758299696,
+          "AUROC": 0.7474216857364376,
+          "random_removal_AUPRC_mean": 0.648777198953266,
+          "random_removal_AUPRC_sd": 0.0033267598697565588
+        }
+      }
+    },
+    "train|100": {
+      "source": "2012-2018 training fire",
+      "threshold_m": 100,
+      "n_fire_groups_dropped": 361,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 1834,
+      "n_rows": 5502,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.42148454831459337,
+          "AUROC": 0.6155127192768606,
+          "random_removal_AUPRC_mean": 0.4306310764728479,
+          "random_removal_AUPRC_sd": 0.00225637407296701
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5628453956700978,
+          "AUROC": 0.720898507412988,
+          "random_removal_AUPRC_mean": 0.6086431419172935,
+          "random_removal_AUPRC_sd": 0.0035466206039239316
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5137274542225312,
+          "AUROC": 0.6775924051807074,
+          "random_removal_AUPRC_mean": 0.5379704418400298,
+          "random_removal_AUPRC_sd": 0.0026633270417036436
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.5929501564314013,
+          "AUROC": 0.7349831547326698,
+          "random_removal_AUPRC_mean": 0.6420937774310762,
+          "random_removal_AUPRC_sd": 0.003395260726953031
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5204842626837027,
+          "AUROC": 0.6815630541010763,
+          "random_removal_AUPRC_mean": 0.5489493716030205,
+          "random_removal_AUPRC_sd": 0.0024298133639400273
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6044482904269096,
+          "AUROC": 0.7388559905052867,
+          "random_removal_AUPRC_mean": 0.6511263482685521,
+          "random_removal_AUPRC_sd": 0.0030805883672827506
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5364906723442772,
+          "AUROC": 0.6927049824649864,
+          "random_removal_AUPRC_mean": 0.5603903907905019,
+          "random_removal_AUPRC_sd": 0.0033048196625934134
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5413205866865988,
+          "AUROC": 0.7014432047511621,
+          "random_removal_AUPRC_mean": 0.5661299844741821,
+          "random_removal_AUPRC_sd": 0.0029985078317481518
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5320741077077502,
+          "AUROC": 0.6923473252712308,
+          "random_removal_AUPRC_mean": 0.5666356264796505,
+          "random_removal_AUPRC_sd": 0.003110089052577277
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6128767575965182,
+          "AUROC": 0.7448130787773416,
+          "random_removal_AUPRC_mean": 0.65760819728146,
+          "random_removal_AUPRC_sd": 0.003116765580811209
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5252724082172389,
+          "AUROC": 0.68363154946729,
+          "random_removal_AUPRC_mean": 0.5554586751632077,
+          "random_removal_AUPRC_sd": 0.0030962474964694037
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.5998649023456732,
+          "AUROC": 0.7382885850570051,
+          "random_removal_AUPRC_mean": 0.6465129733363637,
+          "random_removal_AUPRC_sd": 0.0032366628012383217
+        }
+      }
+    },
+    "train|250": {
+      "source": "2012-2018 training fire",
+      "threshold_m": 250,
+      "n_fire_groups_dropped": 698,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 1497,
+      "n_rows": 4491,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.4114896343303117,
+          "AUROC": 0.6053770868390087,
+          "random_removal_AUPRC_mean": 0.43107954608079824,
+          "random_removal_AUPRC_sd": 0.0074300314390109085
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5194295457105221,
+          "AUROC": 0.6956094330723348,
+          "random_removal_AUPRC_mean": 0.6096668162241328,
+          "random_removal_AUPRC_sd": 0.005771755831831256
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.48098138864486556,
+          "AUROC": 0.6540395420098715,
+          "random_removal_AUPRC_mean": 0.5367650969492122,
+          "random_removal_AUPRC_sd": 0.007141416733585277
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.545680195803217,
+          "AUROC": 0.7065578496114919,
+          "random_removal_AUPRC_mean": 0.6430921619998411,
+          "random_removal_AUPRC_sd": 0.005326137141317266
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.48605175846280346,
+          "AUROC": 0.6566932573675518,
+          "random_removal_AUPRC_mean": 0.5486674968232566,
+          "random_removal_AUPRC_sd": 0.007333571161848252
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.5599746294739795,
+          "AUROC": 0.711367290358941,
+          "random_removal_AUPRC_mean": 0.6518759650542789,
+          "random_removal_AUPRC_sd": 0.005287098607963105
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5058001603321634,
+          "AUROC": 0.6687764306167445,
+          "random_removal_AUPRC_mean": 0.5596145564500238,
+          "random_removal_AUPRC_sd": 0.00742360413780741
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5025078048078916,
+          "AUROC": 0.6754589115884854,
+          "random_removal_AUPRC_mean": 0.5660441325341732,
+          "random_removal_AUPRC_sd": 0.008095646363981794
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.4960414682925728,
+          "AUROC": 0.6675122679114631,
+          "random_removal_AUPRC_mean": 0.5653821320912396,
+          "random_removal_AUPRC_sd": 0.007069221279260496
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.5669484602991961,
+          "AUROC": 0.7164852974709159,
+          "random_removal_AUPRC_mean": 0.658697108534218,
+          "random_removal_AUPRC_sd": 0.00546797393550139
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.49140724887240905,
+          "AUROC": 0.6590859295968914,
+          "random_removal_AUPRC_mean": 0.5548745962589459,
+          "random_removal_AUPRC_sd": 0.007242620282237948
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.5525207200158117,
+          "AUROC": 0.7101957198743959,
+          "random_removal_AUPRC_mean": 0.6473797232689181,
+          "random_removal_AUPRC_sd": 0.0057182620802111355
+        }
+      }
+    },
+    "either|1": {
+      "source": "either",
+      "threshold_m": 1,
+      "n_fire_groups_dropped": 146,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 2049,
+      "n_rows": 6147,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.42993834338705034,
+          "AUROC": 0.6243964071083253,
+          "random_removal_AUPRC_mean": 0.4301813084978624,
+          "random_removal_AUPRC_sd": 0.002226971641928353
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5976291775237279,
+          "AUROC": 0.7361478810623379,
+          "random_removal_AUPRC_mean": 0.6106753158081527,
+          "random_removal_AUPRC_sd": 0.00214964569285747
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5338777226108676,
+          "AUROC": 0.6895930141022737,
+          "random_removal_AUPRC_mean": 0.5384946505878699,
+          "random_removal_AUPRC_sd": 0.0025734439993567626
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6264192099031918,
+          "AUROC": 0.7499188381481425,
+          "random_removal_AUPRC_mean": 0.6443246307074133,
+          "random_removal_AUPRC_sd": 0.0019552968174517903
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5461996747101027,
+          "AUROC": 0.6945084569101426,
+          "random_removal_AUPRC_mean": 0.5500702709263906,
+          "random_removal_AUPRC_sd": 0.002425098176137752
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6309451363847409,
+          "AUROC": 0.7535278311909701,
+          "random_removal_AUPRC_mean": 0.652885477131948,
+          "random_removal_AUPRC_sd": 0.0019710223951800282
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5554734633070519,
+          "AUROC": 0.7042363271159664,
+          "random_removal_AUPRC_mean": 0.5611385038596903,
+          "random_removal_AUPRC_sd": 0.002288208399903983
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5622552907029178,
+          "AUROC": 0.7132222481844874,
+          "random_removal_AUPRC_mean": 0.5674273354312896,
+          "random_removal_AUPRC_sd": 0.0020708475833513557
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5616307426525108,
+          "AUROC": 0.7063982216086553,
+          "random_removal_AUPRC_mean": 0.5679294985523392,
+          "random_removal_AUPRC_sd": 0.0026688012555777497
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.638096975158631,
+          "AUROC": 0.7586158396970656,
+          "random_removal_AUPRC_mean": 0.6596782882031669,
+          "random_removal_AUPRC_sd": 0.0020427093395799837
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.550950228433963,
+          "AUROC": 0.6964182316077002,
+          "random_removal_AUPRC_mean": 0.5569818044751145,
+          "random_removal_AUPRC_sd": 0.0030623847170210845
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6311419747574731,
+          "AUROC": 0.7522326952570751,
+          "random_removal_AUPRC_mean": 0.6486234026483827,
+          "random_removal_AUPRC_sd": 0.002165259684197929
+        }
+      }
+    },
+    "either|50": {
+      "source": "either",
+      "threshold_m": 50,
+      "n_fire_groups_dropped": 387,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 1808,
+      "n_rows": 5424,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.4274448691985526,
+          "AUROC": 0.6205750682806015,
+          "random_removal_AUPRC_mean": 0.43080351958152113,
+          "random_removal_AUPRC_sd": 0.0041821937633583104
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5613173422384837,
+          "AUROC": 0.7175352048907512,
+          "random_removal_AUPRC_mean": 0.6108918241153203,
+          "random_removal_AUPRC_sd": 0.004235990253535545
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5214300850342974,
+          "AUROC": 0.6809533831936723,
+          "random_removal_AUPRC_mean": 0.5388767540957649,
+          "random_removal_AUPRC_sd": 0.003680900038254306
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.5725031356146072,
+          "AUROC": 0.7270712394275198,
+          "random_removal_AUPRC_mean": 0.6440438116858316,
+          "random_removal_AUPRC_sd": 0.0036236134511958627
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5324163417909266,
+          "AUROC": 0.6863237503915733,
+          "random_removal_AUPRC_mean": 0.5503873847979277,
+          "random_removal_AUPRC_sd": 0.004764812957481914
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.5768245008011502,
+          "AUROC": 0.7306706550043074,
+          "random_removal_AUPRC_mean": 0.6529688147780051,
+          "random_removal_AUPRC_sd": 0.003338344282926627
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.543315202550247,
+          "AUROC": 0.6955140990876341,
+          "random_removal_AUPRC_mean": 0.5620461690565501,
+          "random_removal_AUPRC_sd": 0.003946724671466552
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5524769471788429,
+          "AUROC": 0.7062993443593861,
+          "random_removal_AUPRC_mean": 0.5686219367328308,
+          "random_removal_AUPRC_sd": 0.004207662791203649
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5421857255214243,
+          "AUROC": 0.6969551195767092,
+          "random_removal_AUPRC_mean": 0.5682214969124276,
+          "random_removal_AUPRC_sd": 0.004199503335433151
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.5830771024315587,
+          "AUROC": 0.7358501301981362,
+          "random_removal_AUPRC_mean": 0.6598124579615983,
+          "random_removal_AUPRC_sd": 0.0033268953234708346
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5332088644408286,
+          "AUROC": 0.6874195439149502,
+          "random_removal_AUPRC_mean": 0.5568456726132035,
+          "random_removal_AUPRC_sd": 0.004157439296334322
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.5787559501201824,
+          "AUROC": 0.7296782613164696,
+          "random_removal_AUPRC_mean": 0.6481755556362443,
+          "random_removal_AUPRC_sd": 0.0034205511369954167
+        }
+      }
+    },
+    "either|100": {
+      "source": "either",
+      "threshold_m": 100,
+      "n_fire_groups_dropped": 615,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 1580,
+      "n_rows": 4740,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.4225856534538632,
+          "AUROC": 0.6166914356673611,
+          "random_removal_AUPRC_mean": 0.4305881356263158,
+          "random_removal_AUPRC_sd": 0.004702396394306351
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5154749875575154,
+          "AUROC": 0.6915828793462587,
+          "random_removal_AUPRC_mean": 0.611529129994986,
+          "random_removal_AUPRC_sd": 0.006140353602781046
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5049962307030134,
+          "AUROC": 0.671346939593014,
+          "random_removal_AUPRC_mean": 0.539702891027348,
+          "random_removal_AUPRC_sd": 0.0069894531795084746
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.5179266482114996,
+          "AUROC": 0.6989793302355392,
+          "random_removal_AUPRC_mean": 0.6460437046774123,
+          "random_removal_AUPRC_sd": 0.0047068417676444955
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5117200038678489,
+          "AUROC": 0.6747756769748438,
+          "random_removal_AUPRC_mean": 0.5509582360308614,
+          "random_removal_AUPRC_sd": 0.0064019797921245096
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.5278872668738749,
+          "AUROC": 0.7040235939753244,
+          "random_removal_AUPRC_mean": 0.6547934915930357,
+          "random_removal_AUPRC_sd": 0.004653666910924465
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5250375017438822,
+          "AUROC": 0.6845325268386477,
+          "random_removal_AUPRC_mean": 0.5630347518946345,
+          "random_removal_AUPRC_sd": 0.005540293692798183
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.531809299797636,
+          "AUROC": 0.6949202852107034,
+          "random_removal_AUPRC_mean": 0.569045754714926,
+          "random_removal_AUPRC_sd": 0.007275030193266155
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5200454689429993,
+          "AUROC": 0.6845936148053197,
+          "random_removal_AUPRC_mean": 0.5681283399239458,
+          "random_removal_AUPRC_sd": 0.005968291347927435
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.5355362194774028,
+          "AUROC": 0.7104434385515143,
+          "random_removal_AUPRC_mean": 0.6613259761662528,
+          "random_removal_AUPRC_sd": 0.005041547740304782
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5150246920639916,
+          "AUROC": 0.6774098702131068,
+          "random_removal_AUPRC_mean": 0.5566082601101872,
+          "random_removal_AUPRC_sd": 0.005384783184406938
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.525590747491163,
+          "AUROC": 0.7026233776638359,
+          "random_removal_AUPRC_mean": 0.6498582654460343,
+          "random_removal_AUPRC_sd": 0.004443925598980318
+        }
+      }
+    },
+    "either|250": {
+      "source": "either",
+      "threshold_m": 250,
+      "n_fire_groups_dropped": 1226,
+      "mode": "pair",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 969,
+      "n_rows": 2907,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.4152461007613293,
+          "AUROC": 0.6033354952974618,
+          "random_removal_AUPRC_mean": 0.4310932395880869,
+          "random_removal_AUPRC_sd": 0.009036757266794532
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.4126041880942519,
+          "AUROC": 0.6104675806556397,
+          "random_removal_AUPRC_mean": 0.6095236502391399,
+          "random_removal_AUPRC_sd": 0.013963583830787682
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.45309985558136534,
+          "AUROC": 0.6298988988893042,
+          "random_removal_AUPRC_mean": 0.5396642748419374,
+          "random_removal_AUPRC_sd": 0.009142140947387408
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.4265101137422615,
+          "AUROC": 0.6252325708948507,
+          "random_removal_AUPRC_mean": 0.6423677666486876,
+          "random_removal_AUPRC_sd": 0.012609463169306251
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.45667903146742017,
+          "AUROC": 0.630986270995281,
+          "random_removal_AUPRC_mean": 0.5522402186966993,
+          "random_removal_AUPRC_sd": 0.010797610252115059
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.4314540686206333,
+          "AUROC": 0.6310837191321046,
+          "random_removal_AUPRC_mean": 0.6509485682013928,
+          "random_removal_AUPRC_sd": 0.012328772853969508
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.477861721935834,
+          "AUROC": 0.6424095356463155,
+          "random_removal_AUPRC_mean": 0.5622039061594168,
+          "random_removal_AUPRC_sd": 0.009481866107009913
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.48194448584049354,
+          "AUROC": 0.6530367075948842,
+          "random_removal_AUPRC_mean": 0.5684477773252015,
+          "random_removal_AUPRC_sd": 0.009545264825238334
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.4585571296913951,
+          "AUROC": 0.639452011318894,
+          "random_removal_AUPRC_mean": 0.567626899523918,
+          "random_removal_AUPRC_sd": 0.009179552305843922
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.43614652828508876,
+          "AUROC": 0.6368448742812535,
+          "random_removal_AUPRC_mean": 0.6570969948059489,
+          "random_removal_AUPRC_sd": 0.012443075505709077
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.4586716866288701,
+          "AUROC": 0.6312115199672831,
+          "random_removal_AUPRC_mean": 0.5566776751779066,
+          "random_removal_AUPRC_sd": 0.010793136409179508
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.4320881216562196,
+          "AUROC": 0.630647598782058,
+          "random_removal_AUPRC_mean": 0.6470296435555281,
+          "random_removal_AUPRC_sd": 0.012087848819022497
+        }
+      }
+    },
+    "sym:fod|1": {
+      "source": "1992-2011 FOD fire",
+      "threshold_m": 1,
+      "n_fire_groups_dropped": 46,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 2149,
+      "n_rows": 6447,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.43052834981809074,
+          "AUROC": 0.624802709972996,
+          "random_removal_AUPRC_mean": 0.4305944155071832,
+          "random_removal_AUPRC_sd": 0.0007149732534170568
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.6032877898585759,
+          "AUROC": 0.7376386389418738,
+          "random_removal_AUPRC_mean": 0.6104274880200478,
+          "random_removal_AUPRC_sd": 0.000998626741837649
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5365074706012425,
+          "AUROC": 0.6900972911313301,
+          "random_removal_AUPRC_mean": 0.5385522667967447,
+          "random_removal_AUPRC_sd": 0.0012515516561458133
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6337920485655271,
+          "AUROC": 0.7538189654369742,
+          "random_removal_AUPRC_mean": 0.6443271479207989,
+          "random_removal_AUPRC_sd": 0.0010077862545491475
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5487858394215852,
+          "AUROC": 0.6950472705713762,
+          "random_removal_AUPRC_mean": 0.5501139047829208,
+          "random_removal_AUPRC_sd": 0.0013577204323531487
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6402592588957831,
+          "AUROC": 0.7579846567960121,
+          "random_removal_AUPRC_mean": 0.6530831945498615,
+          "random_removal_AUPRC_sd": 0.0009338727417612649
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5596109401927574,
+          "AUROC": 0.7049464715806003,
+          "random_removal_AUPRC_mean": 0.5612457378917651,
+          "random_removal_AUPRC_sd": 0.0013794851093205873
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5667444414491195,
+          "AUROC": 0.7147232223110255,
+          "random_removal_AUPRC_mean": 0.567917622479954,
+          "random_removal_AUPRC_sd": 0.001456397249638847
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5657358591706492,
+          "AUROC": 0.707374906375881,
+          "random_removal_AUPRC_mean": 0.5677508296862397,
+          "random_removal_AUPRC_sd": 0.0011248201504940845
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6470192272944548,
+          "AUROC": 0.7629128745154228,
+          "random_removal_AUPRC_mean": 0.6598662819926588,
+          "random_removal_AUPRC_sd": 0.0009061419905002022
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5558417677916336,
+          "AUROC": 0.6980431341121791,
+          "random_removal_AUPRC_mean": 0.5568294198448301,
+          "random_removal_AUPRC_sd": 0.0012415086156607423
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6382274811410036,
+          "AUROC": 0.7558472444140045,
+          "random_removal_AUPRC_mean": 0.6485577071380145,
+          "random_removal_AUPRC_sd": 0.0010121129445361595
+        }
+      }
+    },
+    "sym:fod|50": {
+      "source": "1992-2011 FOD fire",
+      "threshold_m": 50,
+      "n_fire_groups_dropped": 218,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 45,
+      "n_fires": 1977,
+      "n_rows": 5886,
+      "chance": 0.33588175331294595,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.43264087485959013,
+          "AUROC": 0.6232419822069946,
+          "random_removal_AUPRC_mean": 0.4341501892678855,
+          "random_removal_AUPRC_sd": 0.0025093725313840116
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5780083032333894,
+          "AUROC": 0.7239505269928818,
+          "random_removal_AUPRC_mean": 0.6122499508587764,
+          "random_removal_AUPRC_sd": 0.002137356616392166
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5291648754465379,
+          "AUROC": 0.6845132427883567,
+          "random_removal_AUPRC_mean": 0.5406809087065938,
+          "random_removal_AUPRC_sd": 0.003186494805873775
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6039302325953956,
+          "AUROC": 0.738961862907188,
+          "random_removal_AUPRC_mean": 0.6454722380322866,
+          "random_removal_AUPRC_sd": 0.002351822767119964
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5425924715214525,
+          "AUROC": 0.6905624712332008,
+          "random_removal_AUPRC_mean": 0.552459640397196,
+          "random_removal_AUPRC_sd": 0.002893541040786569
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6100378587427637,
+          "AUROC": 0.7435474702491287,
+          "random_removal_AUPRC_mean": 0.6543484333015556,
+          "random_removal_AUPRC_sd": 0.00247696148983804
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5548277152313387,
+          "AUROC": 0.7004013797453007,
+          "random_removal_AUPRC_mean": 0.5634714369106154,
+          "random_removal_AUPRC_sd": 0.0026059950026131986
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5634887239120214,
+          "AUROC": 0.710861657591336,
+          "random_removal_AUPRC_mean": 0.570001675441045,
+          "random_removal_AUPRC_sd": 0.00267493137414356
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5538534897635752,
+          "AUROC": 0.7006471066018486,
+          "random_removal_AUPRC_mean": 0.570325314060226,
+          "random_removal_AUPRC_sd": 0.0030825616281819576
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6168833244441835,
+          "AUROC": 0.7484397509191465,
+          "random_removal_AUPRC_mean": 0.6609968299918727,
+          "random_removal_AUPRC_sd": 0.002139570415453704
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5445051622736704,
+          "AUROC": 0.6913876424623772,
+          "random_removal_AUPRC_mean": 0.5594746012758598,
+          "random_removal_AUPRC_sd": 0.0033634085659593406
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6089495370904745,
+          "AUROC": 0.7407373332593176,
+          "random_removal_AUPRC_mean": 0.6498390180009844,
+          "random_removal_AUPRC_sd": 0.002457407165053045
+        }
+      }
+    },
+    "sym:fod|100": {
+      "source": "1992-2011 FOD fire",
+      "threshold_m": 100,
+      "n_fire_groups_dropped": 403,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 140,
+      "n_fires": 1792,
+      "n_rows": 5236,
+      "chance": 0.3422459893048128,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.43746147304580724,
+          "AUROC": 0.622059456404513,
+          "random_removal_AUPRC_mean": 0.4408254400915094,
+          "random_removal_AUPRC_sd": 0.0039721175543186195
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5634530101601647,
+          "AUROC": 0.7124286738323378,
+          "random_removal_AUPRC_mean": 0.6172899896032157,
+          "random_removal_AUPRC_sd": 0.004493046421582823
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5254178133415414,
+          "AUROC": 0.6798884187821469,
+          "random_removal_AUPRC_mean": 0.5463612198748383,
+          "random_removal_AUPRC_sd": 0.004285019788502088
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.5868179703084191,
+          "AUROC": 0.72700743788369,
+          "random_removal_AUPRC_mean": 0.6503866914890717,
+          "random_removal_AUPRC_sd": 0.0043986699631270955
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5353257164403162,
+          "AUROC": 0.6847548661232787,
+          "random_removal_AUPRC_mean": 0.5577067720437705,
+          "random_removal_AUPRC_sd": 0.0043550600942954855
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.5945858808233515,
+          "AUROC": 0.7315504707980752,
+          "random_removal_AUPRC_mean": 0.6594251052229272,
+          "random_removal_AUPRC_sd": 0.004339499546747864
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5492028597130431,
+          "AUROC": 0.6944751223660196,
+          "random_removal_AUPRC_mean": 0.5684662644212137,
+          "random_removal_AUPRC_sd": 0.0045210149197946565
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5574068347084697,
+          "AUROC": 0.7058093721482495,
+          "random_removal_AUPRC_mean": 0.5759533543727877,
+          "random_removal_AUPRC_sd": 0.004198261242390756
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5447923222877173,
+          "AUROC": 0.6941082835573253,
+          "random_removal_AUPRC_mean": 0.5762592775515689,
+          "random_removal_AUPRC_sd": 0.004161637818985851
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6037019219951854,
+          "AUROC": 0.737084649027294,
+          "random_removal_AUPRC_mean": 0.6659396621260405,
+          "random_removal_AUPRC_sd": 0.004477557071666859
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5392490060365599,
+          "AUROC": 0.6864921654637465,
+          "random_removal_AUPRC_mean": 0.5650545530796925,
+          "random_removal_AUPRC_sd": 0.00404347416403322
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.5919316980100702,
+          "AUROC": 0.7286980722166916,
+          "random_removal_AUPRC_mean": 0.6548453536349648,
+          "random_removal_AUPRC_sd": 0.004569550177667979
+        }
+      }
+    },
+    "sym:fod|250": {
+      "source": "1992-2011 FOD fire",
+      "threshold_m": 250,
+      "n_fire_groups_dropped": 935,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 499,
+      "n_fires": 1260,
+      "n_rows": 3281,
+      "chance": 0.38402925937214266,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.48520418561345524,
+          "AUROC": 0.6259112650503051,
+          "random_removal_AUPRC_mean": 0.4872928343037354,
+          "random_removal_AUPRC_sd": 0.005436363761864773
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5834971628607059,
+          "AUROC": 0.6985100885150366,
+          "random_removal_AUPRC_mean": 0.6564966476638742,
+          "random_removal_AUPRC_sd": 0.007705031489698066
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5552965680816836,
+          "AUROC": 0.6709816765234875,
+          "random_removal_AUPRC_mean": 0.5885318559745177,
+          "random_removal_AUPRC_sd": 0.006189222541951049
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6020163886004521,
+          "AUROC": 0.7115120598792049,
+          "random_removal_AUPRC_mean": 0.6865510629762999,
+          "random_removal_AUPRC_sd": 0.006986721421495837
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5623384037238912,
+          "AUROC": 0.6773772217117096,
+          "random_removal_AUPRC_mean": 0.6002807468871878,
+          "random_removal_AUPRC_sd": 0.006521549911351448
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.612996973571228,
+          "AUROC": 0.7178341697886478,
+          "random_removal_AUPRC_mean": 0.6948606872347067,
+          "random_removal_AUPRC_sd": 0.00648667466874187
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5832304452366326,
+          "AUROC": 0.6870325864140807,
+          "random_removal_AUPRC_mean": 0.608931409559772,
+          "random_removal_AUPRC_sd": 0.004492860934815707
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.594361191997185,
+          "AUROC": 0.7014997290356024,
+          "random_removal_AUPRC_mean": 0.6175891974743417,
+          "random_removal_AUPRC_sd": 0.005216994593040165
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5669512442038037,
+          "AUROC": 0.6826080126921295,
+          "random_removal_AUPRC_mean": 0.6167137628908688,
+          "random_removal_AUPRC_sd": 0.006915112347793235
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6172892515434726,
+          "AUROC": 0.7218880327984732,
+          "random_removal_AUPRC_mean": 0.7011621532004467,
+          "random_removal_AUPRC_sd": 0.006326440798723237
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5591468770868839,
+          "AUROC": 0.6719653950975077,
+          "random_removal_AUPRC_mean": 0.6047187742755272,
+          "random_removal_AUPRC_sd": 0.005896602514220877
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6058334130693463,
+          "AUROC": 0.7126049496163303,
+          "random_removal_AUPRC_mean": 0.6907135091332053,
+          "random_removal_AUPRC_sd": 0.006957530470298024
+        }
+      }
+    },
+    "sym:train|1": {
+      "source": "2012-2018 training fire",
+      "threshold_m": 1,
+      "n_fire_groups_dropped": 118,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 2077,
+      "n_rows": 6231,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.42976035812842334,
+          "AUROC": 0.6233379130718193,
+          "random_removal_AUPRC_mean": 0.4315426840702985,
+          "random_removal_AUPRC_sd": 0.001789713413050815
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.6007584169291927,
+          "AUROC": 0.7386804465256613,
+          "random_removal_AUPRC_mean": 0.6106904099324864,
+          "random_removal_AUPRC_sd": 0.0022935244520834045
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5331696002103447,
+          "AUROC": 0.6889590672447321,
+          "random_removal_AUPRC_mean": 0.5393658642041296,
+          "random_removal_AUPRC_sd": 0.0022007197780525944
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6322012606375849,
+          "AUROC": 0.7534514360342972,
+          "random_removal_AUPRC_mean": 0.6447712597764707,
+          "random_removal_AUPRC_sd": 0.001796782690409964
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5450460565540801,
+          "AUROC": 0.6939960068883841,
+          "random_removal_AUPRC_mean": 0.5511392571314483,
+          "random_removal_AUPRC_sd": 0.002791045026727528
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6394007121386664,
+          "AUROC": 0.7572855278795733,
+          "random_removal_AUPRC_mean": 0.6532948557470664,
+          "random_removal_AUPRC_sd": 0.0019985034350048286
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5548062920815517,
+          "AUROC": 0.7037484854294078,
+          "random_removal_AUPRC_mean": 0.5622479206106671,
+          "random_removal_AUPRC_sd": 0.002218092053836087
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5609754612210629,
+          "AUROC": 0.7124766077513097,
+          "random_removal_AUPRC_mean": 0.5684051163923347,
+          "random_removal_AUPRC_sd": 0.002595219001504121
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5613215559742011,
+          "AUROC": 0.7061041106610703,
+          "random_removal_AUPRC_mean": 0.5689856361339248,
+          "random_removal_AUPRC_sd": 0.0022871974868763
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6466485659719038,
+          "AUROC": 0.7622714699291528,
+          "random_removal_AUPRC_mean": 0.6601804836443942,
+          "random_removal_AUPRC_sd": 0.0018506930700721272
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5499683580380027,
+          "AUROC": 0.6960878354743437,
+          "random_removal_AUPRC_mean": 0.5574868922727456,
+          "random_removal_AUPRC_sd": 0.0019733209939694503
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6368228046576174,
+          "AUROC": 0.7557648723472268,
+          "random_removal_AUPRC_mean": 0.6489008723934504,
+          "random_removal_AUPRC_sd": 0.0017526042606005215
+        }
+      }
+    },
+    "sym:train|50": {
+      "source": "2012-2018 training fire",
+      "threshold_m": 50,
+      "n_fire_groups_dropped": 254,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 15,
+      "n_fires": 1941,
+      "n_rows": 5808,
+      "chance": 0.33419421487603307,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.42612319377327035,
+          "AUROC": 0.6187772012938713,
+          "random_removal_AUPRC_mean": 0.4308430269816029,
+          "random_removal_AUPRC_sd": 0.0027999023034863315
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5863600197876406,
+          "AUROC": 0.7315916511487645,
+          "random_removal_AUPRC_mean": 0.6111416607911605,
+          "random_removal_AUPRC_sd": 0.0030469390958620677
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5250083822310536,
+          "AUROC": 0.6840969446885874,
+          "random_removal_AUPRC_mean": 0.5400506015173157,
+          "random_removal_AUPRC_sd": 0.00375483233605268
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6163961462544919,
+          "AUROC": 0.7457570078366904,
+          "random_removal_AUPRC_mean": 0.6449213734467656,
+          "random_removal_AUPRC_sd": 0.002742191868725532
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5349111674396917,
+          "AUROC": 0.6887406577831923,
+          "random_removal_AUPRC_mean": 0.5503433670368989,
+          "random_removal_AUPRC_sd": 0.0033777215456150885
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6253050079134688,
+          "AUROC": 0.7495200741501925,
+          "random_removal_AUPRC_mean": 0.6533670361822772,
+          "random_removal_AUPRC_sd": 0.002991625098402829
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5462114748512661,
+          "AUROC": 0.6984830626043936,
+          "random_removal_AUPRC_mean": 0.5618477656044643,
+          "random_removal_AUPRC_sd": 0.0033927571529025853
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5539933991730381,
+          "AUROC": 0.7080330840743224,
+          "random_removal_AUPRC_mean": 0.5678965793690612,
+          "random_removal_AUPRC_sd": 0.003270277644170634
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5495654572463995,
+          "AUROC": 0.700550783942172,
+          "random_removal_AUPRC_mean": 0.5689606298587924,
+          "random_removal_AUPRC_sd": 0.0031050039476685455
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6323635735583376,
+          "AUROC": 0.7547474655425297,
+          "random_removal_AUPRC_mean": 0.6602503768294401,
+          "random_removal_AUPRC_sd": 0.002973918179441445
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5403236084222308,
+          "AUROC": 0.6912445723980252,
+          "random_removal_AUPRC_mean": 0.5580013012158259,
+          "random_removal_AUPRC_sd": 0.003284332069862134
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6221306768768974,
+          "AUROC": 0.748398948179999,
+          "random_removal_AUPRC_mean": 0.6493851041541393,
+          "random_removal_AUPRC_sd": 0.0028591783748325135
+        }
+      }
+    },
+    "sym:train|100": {
+      "source": "2012-2018 training fire",
+      "threshold_m": 100,
+      "n_fire_groups_dropped": 361,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 56,
+      "n_fires": 1834,
+      "n_rows": 5446,
+      "chance": 0.33676092544987146,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.42669709173062753,
+          "AUROC": 0.6171125027323197,
+          "random_removal_AUPRC_mean": 0.4342098129257338,
+          "random_removal_AUPRC_sd": 0.0041180495929940605
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5754168722963429,
+          "AUROC": 0.7246774353270511,
+          "random_removal_AUPRC_mean": 0.6142930846291936,
+          "random_removal_AUPRC_sd": 0.003662551754324075
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5213871826370029,
+          "AUROC": 0.6803140748577081,
+          "random_removal_AUPRC_mean": 0.5430679454425954,
+          "random_removal_AUPRC_sd": 0.004055992768085465
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6059939120387547,
+          "AUROC": 0.7394185261535823,
+          "random_removal_AUPRC_mean": 0.6488324299749009,
+          "random_removal_AUPRC_sd": 0.0035404333174341765
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5298809606417937,
+          "AUROC": 0.6845106762747706,
+          "random_removal_AUPRC_mean": 0.5549560905789777,
+          "random_removal_AUPRC_sd": 0.003688401316815633
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6167428741819466,
+          "AUROC": 0.7432504157352626,
+          "random_removal_AUPRC_mean": 0.6570320935308354,
+          "random_removal_AUPRC_sd": 0.0034863605932313646
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5449529209716675,
+          "AUROC": 0.6954544466464022,
+          "random_removal_AUPRC_mean": 0.5657982533724717,
+          "random_removal_AUPRC_sd": 0.003975943747348982
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5536363889442752,
+          "AUROC": 0.7048300768913992,
+          "random_removal_AUPRC_mean": 0.5723979678032639,
+          "random_removal_AUPRC_sd": 0.004107961670076015
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5421037717290341,
+          "AUROC": 0.6953170758805919,
+          "random_removal_AUPRC_mean": 0.5721341944771481,
+          "random_removal_AUPRC_sd": 0.003646508753146698
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6250107011481136,
+          "AUROC": 0.7492779732166256,
+          "random_removal_AUPRC_mean": 0.6637686823054547,
+          "random_removal_AUPRC_sd": 0.003418062052320663
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5327265733119708,
+          "AUROC": 0.686086817116337,
+          "random_removal_AUPRC_mean": 0.5612623810948468,
+          "random_removal_AUPRC_sd": 0.0041461040720835495
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6129454539080773,
+          "AUROC": 0.7425191805818725,
+          "random_removal_AUPRC_mean": 0.6528626285241328,
+          "random_removal_AUPRC_sd": 0.003773922767697278
+        }
+      }
+    },
+    "sym:train|250": {
+      "source": "2012-2018 training fire",
+      "threshold_m": 250,
+      "n_fire_groups_dropped": 698,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 249,
+      "n_fires": 1497,
+      "n_rows": 4242,
+      "chance": 0.35289957567185287,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.43786383113431865,
+          "AUROC": 0.6118142782225046,
+          "random_removal_AUPRC_mean": 0.45209593481957794,
+          "random_removal_AUPRC_sd": 0.007196042145631589
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5747066561871605,
+          "AUROC": 0.7144248423988231,
+          "random_removal_AUPRC_mean": 0.6272723910009502,
+          "random_removal_AUPRC_sd": 0.006863108011101946
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5267235021832078,
+          "AUROC": 0.6690454375660855,
+          "random_removal_AUPRC_mean": 0.5572110909734945,
+          "random_removal_AUPRC_sd": 0.006168043203863434
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.606042503108231,
+          "AUROC": 0.7277883027743404,
+          "random_removal_AUPRC_mean": 0.658960993619034,
+          "random_removal_AUPRC_sd": 0.0071301956829174125
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5322699477875228,
+          "AUROC": 0.6726772305996328,
+          "random_removal_AUPRC_mean": 0.5674824276171351,
+          "random_removal_AUPRC_sd": 0.00597551381305394
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6143929738057916,
+          "AUROC": 0.7314831241110028,
+          "random_removal_AUPRC_mean": 0.6679318965612019,
+          "random_removal_AUPRC_sd": 0.006185429591357508
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5530533167750334,
+          "AUROC": 0.684348174186868,
+          "random_removal_AUPRC_mean": 0.5783877158403187,
+          "random_removal_AUPRC_sd": 0.005623541935869113
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5512459810263611,
+          "AUROC": 0.6908522570338005,
+          "random_removal_AUPRC_mean": 0.5845884085506255,
+          "random_removal_AUPRC_sd": 0.004818331854049212
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5454758183233467,
+          "AUROC": 0.6832433537384424,
+          "random_removal_AUPRC_mean": 0.5846271685452433,
+          "random_removal_AUPRC_sd": 0.0065318893509045
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6212451704641344,
+          "AUROC": 0.7368249553143932,
+          "random_removal_AUPRC_mean": 0.6749312883020185,
+          "random_removal_AUPRC_sd": 0.006250592230292352
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5333409726896516,
+          "AUROC": 0.6730446929073691,
+          "random_removal_AUPRC_mean": 0.5750757728697093,
+          "random_removal_AUPRC_sd": 0.006008168950191669
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6130815695634597,
+          "AUROC": 0.7305700654496607,
+          "random_removal_AUPRC_mean": 0.6631048208504338,
+          "random_removal_AUPRC_sd": 0.006622258811566203
+        }
+      }
+    },
+    "sym:either|1": {
+      "source": "either",
+      "threshold_m": 1,
+      "n_fire_groups_dropped": 146,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 0,
+      "n_fires": 2049,
+      "n_rows": 6147,
+      "chance": 0.3333333333333333,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.42993834338705034,
+          "AUROC": 0.6243964071083253,
+          "random_removal_AUPRC_mean": 0.43049250243106457,
+          "random_removal_AUPRC_sd": 0.0016701596784197811
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5976291775237279,
+          "AUROC": 0.7361478810623379,
+          "random_removal_AUPRC_mean": 0.6098623388580353,
+          "random_removal_AUPRC_sd": 0.0021287182469503798
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5338777226108676,
+          "AUROC": 0.6895930141022737,
+          "random_removal_AUPRC_mean": 0.5384619756383626,
+          "random_removal_AUPRC_sd": 0.0026744599412011163
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6264192099031918,
+          "AUROC": 0.7499188381481425,
+          "random_removal_AUPRC_mean": 0.6445788343101048,
+          "random_removal_AUPRC_sd": 0.0020821974296942295
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5461996747101027,
+          "AUROC": 0.6945084569101426,
+          "random_removal_AUPRC_mean": 0.5502649713079315,
+          "random_removal_AUPRC_sd": 0.0025229420769018332
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6309451363847409,
+          "AUROC": 0.7535278311909701,
+          "random_removal_AUPRC_mean": 0.6531496242732076,
+          "random_removal_AUPRC_sd": 0.002103591537328627
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5554734633070519,
+          "AUROC": 0.7042363271159664,
+          "random_removal_AUPRC_mean": 0.5612202073653778,
+          "random_removal_AUPRC_sd": 0.0026081060365378862
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5622552907029178,
+          "AUROC": 0.7132222481844874,
+          "random_removal_AUPRC_mean": 0.5672409749364579,
+          "random_removal_AUPRC_sd": 0.002510226834925446
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5616307426525108,
+          "AUROC": 0.7063982216086553,
+          "random_removal_AUPRC_mean": 0.5681350277246531,
+          "random_removal_AUPRC_sd": 0.002189753586624094
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.638096975158631,
+          "AUROC": 0.7586158396970656,
+          "random_removal_AUPRC_mean": 0.6599221498288335,
+          "random_removal_AUPRC_sd": 0.0018546610099775844
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.550950228433963,
+          "AUROC": 0.6964182316077002,
+          "random_removal_AUPRC_mean": 0.5567683713826738,
+          "random_removal_AUPRC_sd": 0.002043774017640799
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6311419747574731,
+          "AUROC": 0.7522326952570751,
+          "random_removal_AUPRC_mean": 0.6489177557351455,
+          "random_removal_AUPRC_sd": 0.002001843180958638
+        }
+      }
+    },
+    "sym:either|50": {
+      "source": "either",
+      "threshold_m": 50,
+      "n_fire_groups_dropped": 387,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 54,
+      "n_fires": 1808,
+      "n_rows": 5370,
+      "chance": 0.3366852886405959,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.4317762315471809,
+          "AUROC": 0.6212854590987463,
+          "random_removal_AUPRC_mean": 0.4344817879630541,
+          "random_removal_AUPRC_sd": 0.004119918918135135
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5732307099475552,
+          "AUROC": 0.7222552272512708,
+          "random_removal_AUPRC_mean": 0.612260116836816,
+          "random_removal_AUPRC_sd": 0.002530718859989996
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5265572101269882,
+          "AUROC": 0.6823384309799109,
+          "random_removal_AUPRC_mean": 0.5426936235661048,
+          "random_removal_AUPRC_sd": 0.0037293165746899097
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.5951476514599631,
+          "AUROC": 0.7340294306171833,
+          "random_removal_AUPRC_mean": 0.6461931021612515,
+          "random_removal_AUPRC_sd": 0.002958933311140489
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5375919914257861,
+          "AUROC": 0.6877903683423353,
+          "random_removal_AUPRC_mean": 0.5549243586337405,
+          "random_removal_AUPRC_sd": 0.0034561589197067005
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6004495143364545,
+          "AUROC": 0.737407641128331,
+          "random_removal_AUPRC_mean": 0.65432137010549,
+          "random_removal_AUPRC_sd": 0.0032771665584592382
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5492350028180739,
+          "AUROC": 0.6972483018886675,
+          "random_removal_AUPRC_mean": 0.5653667951135628,
+          "random_removal_AUPRC_sd": 0.0037983933380042927
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5592053794063934,
+          "AUROC": 0.7082242252289408,
+          "random_removal_AUPRC_mean": 0.5715942203416364,
+          "random_removal_AUPRC_sd": 0.004489891209832577
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5471521584096435,
+          "AUROC": 0.6983978189145007,
+          "random_removal_AUPRC_mean": 0.5715268918338603,
+          "random_removal_AUPRC_sd": 0.003306255759097274
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6078469530598912,
+          "AUROC": 0.7427561638832713,
+          "random_removal_AUPRC_mean": 0.6611208802962527,
+          "random_removal_AUPRC_sd": 0.0032060843443116474
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5388962140203475,
+          "AUROC": 0.6887864715060148,
+          "random_removal_AUPRC_mean": 0.5606421969151272,
+          "random_removal_AUPRC_sd": 0.002859485379414883
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.6012050448833925,
+          "AUROC": 0.736377687537577,
+          "random_removal_AUPRC_mean": 0.6504965894386807,
+          "random_removal_AUPRC_sd": 0.002732338197249778
+        }
+      }
+    },
+    "sym:either|100": {
+      "source": "either",
+      "threshold_m": 100,
+      "n_fire_groups_dropped": 615,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 160,
+      "n_fires": 1580,
+      "n_rows": 4580,
+      "chance": 0.34497816593886466,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.4380938371666647,
+          "AUROC": 0.619393670886076,
+          "random_removal_AUPRC_mean": 0.44291868311956994,
+          "random_removal_AUPRC_sd": 0.005489310376626455
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5574687670363717,
+          "AUROC": 0.7072871308016877,
+          "random_removal_AUPRC_mean": 0.6182396027006505,
+          "random_removal_AUPRC_sd": 0.005348750457798547
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.523699431086472,
+          "AUROC": 0.6758913502109706,
+          "random_removal_AUPRC_mean": 0.547645068285458,
+          "random_removal_AUPRC_sd": 0.006701385806943376
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.5762387349660155,
+          "AUROC": 0.7192934599156118,
+          "random_removal_AUPRC_mean": 0.6515425337581922,
+          "random_removal_AUPRC_sd": 0.005989984779580117
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.5324544535075859,
+          "AUROC": 0.6793962025316456,
+          "random_removal_AUPRC_mean": 0.5585368927850072,
+          "random_removal_AUPRC_sd": 0.0064614498271352025
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.5834361256162367,
+          "AUROC": 0.7223303797468354,
+          "random_removal_AUPRC_mean": 0.6599832009520391,
+          "random_removal_AUPRC_sd": 0.005471580616920469
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5469150137086076,
+          "AUROC": 0.6899364978902953,
+          "random_removal_AUPRC_mean": 0.5702494380110551,
+          "random_removal_AUPRC_sd": 0.0075544992977620365
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5582186504603629,
+          "AUROC": 0.7010881856540084,
+          "random_removal_AUPRC_mean": 0.5766506180881743,
+          "random_removal_AUPRC_sd": 0.006779901172793974
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5408041447036818,
+          "AUROC": 0.6893487341772153,
+          "random_removal_AUPRC_mean": 0.5768742865391073,
+          "random_removal_AUPRC_sd": 0.006586485478883942
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.5946977114783851,
+          "AUROC": 0.7289400843881857,
+          "random_removal_AUPRC_mean": 0.666888427550363,
+          "random_removal_AUPRC_sd": 0.005827460410309108
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5344148030602438,
+          "AUROC": 0.6819713080168777,
+          "random_removal_AUPRC_mean": 0.5656043603692711,
+          "random_removal_AUPRC_sd": 0.006739371143462305
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.5837908534745541,
+          "AUROC": 0.7219333333333333,
+          "random_removal_AUPRC_mean": 0.6557796382165094,
+          "random_removal_AUPRC_sd": 0.0061490435295176804
+        }
+      }
+    },
+    "sym:either|250": {
+      "source": "either",
+      "threshold_m": 250,
+      "n_fire_groups_dropped": 1226,
+      "mode": "sym",
+      "n_nofire_dropped_extra": 476,
+      "n_fires": 969,
+      "n_rows": 2431,
+      "chance": 0.3986013986013986,
+      "models": {
+        "Logistic regression where (10 d raw)": {
+          "AUPRC": 0.49571616610765945,
+          "AUROC": 0.6157891913335282,
+          "random_removal_AUPRC_mean": 0.5030104957611123,
+          "random_removal_AUPRC_sd": 0.008480018077858984
+        },
+        "Logistic regression where + history + block (10 d raw)": {
+          "AUPRC": 0.5917359442237895,
+          "AUROC": 0.6911937645675306,
+          "random_removal_AUPRC_mean": 0.6701653232199797,
+          "random_removal_AUPRC_sd": 0.009231496564302501
+        },
+        "Random forest where (10 d raw)": {
+          "AUPRC": 0.5574334328998817,
+          "AUROC": 0.6544027647778818,
+          "random_removal_AUPRC_mean": 0.6059365269125335,
+          "random_removal_AUPRC_sd": 0.007993442154608604
+        },
+        "Random forest where + history + block (10 d raw)": {
+          "AUPRC": 0.6025920535740523,
+          "AUROC": 0.6963558409179785,
+          "random_removal_AUPRC_mean": 0.6996617504446723,
+          "random_removal_AUPRC_sd": 0.010249944384806179
+        },
+        "LightGBM where (10 d raw)": {
+          "AUPRC": 0.557950219826477,
+          "AUROC": 0.6579780302934047,
+          "random_removal_AUPRC_mean": 0.6176759979501555,
+          "random_removal_AUPRC_sd": 0.007566435564252333
+        },
+        "LightGBM where + history + block (10 d raw)": {
+          "AUPRC": 0.6131848482574861,
+          "AUROC": 0.7015348583093688,
+          "random_removal_AUPRC_mean": 0.7067055029125404,
+          "random_removal_AUPRC_sd": 0.010005118246669976
+        },
+        "Random forest where + block, no history (10 d raw)": {
+          "AUPRC": 0.5830824304329959,
+          "AUROC": 0.6682492422413562,
+          "random_removal_AUPRC_mean": 0.6274407301105335,
+          "random_removal_AUPRC_sd": 0.008535384097817603
+        },
+        "LightGBM where + block, no history (10 d raw)": {
+          "AUPRC": 0.5945549905333763,
+          "AUROC": 0.6820583082394165,
+          "random_removal_AUPRC_mean": 0.63437556271739,
+          "random_removal_AUPRC_sd": 0.008499225566393044
+        },
+        "E16 choice where (LightGBM, 60 d summary)": {
+          "AUPRC": 0.5679939123623414,
+          "AUROC": 0.6661238474798084,
+          "random_removal_AUPRC_mean": 0.6316550727464781,
+          "random_removal_AUPRC_sd": 0.008504835182966158
+        },
+        "E16 choice where_hist (LightGBM, 30 d summary)": {
+          "AUPRC": 0.6175502850607644,
+          "AUROC": 0.7048630669778171,
+          "random_removal_AUPRC_mean": 0.7127805793618579,
+          "random_removal_AUPRC_sd": 0.010471606818361257
+        },
+        "best v4 RF where (60 d, no anomalies, summary)": {
+          "AUPRC": 0.5605917448724672,
+          "AUROC": 0.6553267573859409,
+          "random_removal_AUPRC_mean": 0.6216250192173284,
+          "random_removal_AUPRC_sd": 0.008916417059835303
+        },
+        "best v4 RF where_hist (30 d, no anomalies, summary)": {
+          "AUPRC": 0.60536901771191,
+          "AUROC": 0.696945247967428,
+          "random_removal_AUPRC_mean": 0.7037658350264107,
+          "random_removal_AUPRC_sd": 0.0098115879992158
+        }
+      }
+    }
+  },
+  "gains": {
+    "RF": {
+      "fod|1": {
+        "hist_block_minus_where": 0.09728457796428458,
+        "random_removal_hist_block_minus_where": 0.10559377316708685,
+        "hist_minus_block_only": 0.0741811083727697
+      },
+      "fod|50": {
+        "hist_block_minus_where": 0.05975752323664252,
+        "random_removal_hist_block_minus_where": 0.10519466329576821,
+        "hist_minus_block_only": 0.034908316294017805
+      },
+      "fod|100": {
+        "hist_block_minus_where": 0.026713105940245896,
+        "random_removal_hist_block_minus_where": 0.10697318797637778,
+        "hist_minus_block_only": 0.004991459152772437
+      },
+      "fod|250": {
+        "hist_block_minus_where": -0.021095278190348676,
+        "random_removal_hist_block_minus_where": 0.10474387571281385,
+        "hist_minus_block_only": -0.048154229519989544
+      },
+      "train|1": {
+        "hist_block_minus_where": 0.09903166042724021,
+        "random_removal_hist_block_minus_where": 0.10579616642584622,
+        "hist_minus_block_only": 0.07739496855603312
+      },
+      "train|50": {
+        "hist_block_minus_where": 0.08932746677140857,
+        "random_removal_hist_block_minus_where": 0.10454070332503895,
+        "hist_minus_block_only": 0.06807902443026492
+      },
+      "train|100": {
+        "hist_block_minus_where": 0.07922270220887007,
+        "random_removal_hist_block_minus_where": 0.10412333559104636,
+        "hist_minus_block_only": 0.05645948408712409
+      },
+      "train|250": {
+        "hist_block_minus_where": 0.06469880715835147,
+        "random_removal_hist_block_minus_where": 0.10632706505062894,
+        "hist_minus_block_only": 0.039880035471053676
+      },
+      "either|1": {
+        "hist_block_minus_where": 0.09254148729232414,
+        "random_removal_hist_block_minus_where": 0.10582998011954337,
+        "hist_minus_block_only": 0.07094574659613984,
+        "hist_block_minus_where_ci95": [
+          0.07476184237725463,
+          0.10980979029733652
+        ],
+        "hist_minus_block_only_ci95": [
+          0.053354197201626694,
+          0.08755889337132698
+        ]
+      },
+      "either|50": {
+        "hist_block_minus_where": 0.05107305058030975,
+        "random_removal_hist_block_minus_where": 0.10516705759006673,
+        "hist_minus_block_only": 0.029187933064360183,
+        "hist_block_minus_where_ci95": [
+          0.031390381684052525,
+          0.06935194529768524
+        ],
+        "hist_minus_block_only_ci95": [
+          0.01018070312675264,
+          0.04685150965194393
+        ]
+      },
+      "either|100": {
+        "hist_block_minus_where": 0.012930417508486225,
+        "random_removal_hist_block_minus_where": 0.10634081365006431,
+        "hist_minus_block_only": -0.0071108535323826105,
+        "hist_block_minus_where_ci95": [
+          -0.007067070832906805,
+          0.03299217986011813
+        ],
+        "hist_minus_block_only_ci95": [
+          -0.026754112957987873,
+          0.01218066315564216
+        ]
+      },
+      "either|250": {
+        "hist_block_minus_where": -0.026589741839103842,
+        "random_removal_hist_block_minus_where": 0.1027034918067502,
+        "hist_minus_block_only": -0.051351608193572484,
+        "hist_block_minus_where_ci95": [
+          -0.047645577364280184,
+          -0.004598268195941936
+        ],
+        "hist_minus_block_only_ci95": [
+          -0.07361636162224183,
+          -0.029537144101647345
+        ]
+      },
+      "sym:fod|1": {
+        "hist_block_minus_where": 0.09728457796428458,
+        "random_removal_hist_block_minus_where": 0.1057748811240542,
+        "hist_minus_block_only": 0.0741811083727697
+      },
+      "sym:fod|50": {
+        "hist_block_minus_where": 0.07476535714885768,
+        "random_removal_hist_block_minus_where": 0.1047913293256928,
+        "hist_minus_block_only": 0.04910251736405691
+      },
+      "sym:fod|100": {
+        "hist_block_minus_where": 0.06140015696687773,
+        "random_removal_hist_block_minus_where": 0.10402547161423337,
+        "hist_minus_block_only": 0.03761511059537603
+      },
+      "sym:fod|250": {
+        "hist_block_minus_where": 0.04671982051876855,
+        "random_removal_hist_block_minus_where": 0.09801920700178213,
+        "hist_minus_block_only": 0.018785943363819557
+      },
+      "sym:train|1": {
+        "hist_block_minus_where": 0.09903166042724021,
+        "random_removal_hist_block_minus_where": 0.10540539557234108,
+        "hist_minus_block_only": 0.07739496855603312
+      },
+      "sym:train|50": {
+        "hist_block_minus_where": 0.09138776402343829,
+        "random_removal_hist_block_minus_where": 0.10487077192944994,
+        "hist_minus_block_only": 0.07018467140322582
+      },
+      "sym:train|100": {
+        "hist_block_minus_where": 0.08460672940175185,
+        "random_removal_hist_block_minus_where": 0.10576448453230547,
+        "hist_minus_block_only": 0.06104099106708727
+      },
+      "sym:train|250": {
+        "hist_block_minus_where": 0.0793190009250232,
+        "random_removal_hist_block_minus_where": 0.10174990264553951,
+        "hist_minus_block_only": 0.0529891863331976
+      },
+      "sym:either|1": {
+        "hist_block_minus_where": 0.09254148729232414,
+        "random_removal_hist_block_minus_where": 0.10611685867174214,
+        "hist_minus_block_only": 0.07094574659613984,
+        "hist_block_minus_where_ci95": [
+          0.07476184237725463,
+          0.10980979029733652
+        ],
+        "hist_minus_block_only_ci95": [
+          0.053354197201626694,
+          0.08755889337132698
+        ]
+      },
+      "sym:either|50": {
+        "hist_block_minus_where": 0.06859044133297487,
+        "random_removal_hist_block_minus_where": 0.10349947859514663,
+        "hist_minus_block_only": 0.04591264864188915,
+        "hist_block_minus_where_ci95": [
+          0.05013199012961461,
+          0.08662161433212257
+        ],
+        "hist_minus_block_only_ci95": [
+          0.027003641831482534,
+          0.06294425503589693
+        ]
+      },
+      "sym:either|100": {
+        "hist_block_minus_where": 0.05253930387954353,
+        "random_removal_hist_block_minus_where": 0.10389746547273415,
+        "hist_minus_block_only": 0.029323721257407898,
+        "hist_block_minus_where_ci95": [
+          0.033414014840590034,
+          0.07165890617209354
+        ],
+        "hist_minus_block_only_ci95": [
+          0.009629171433605662,
+          0.048527642489602583
+        ]
+      },
+      "sym:either|250": {
+        "hist_block_minus_where": 0.045158620674170646,
+        "random_removal_hist_block_minus_where": 0.09372522353213875,
+        "hist_minus_block_only": 0.01950962314105642,
+        "hist_block_minus_where_ci95": [
+          0.021725776992861188,
+          0.06935707291578082
+        ],
+        "hist_minus_block_only_ci95": [
+          -0.0031785981230485314,
+          0.04137435508320651
+        ]
+      },
+      "all": {
+        "hist_block_minus_where": 0.10560140299009424,
+        "hist_block_minus_where_ci95": [
+          0.08786396979853026,
+          0.12303301244193028
+        ],
+        "hist_minus_block_only": 0.08293695378394861,
+        "hist_minus_block_only_ci95": [
+          0.0656318948138734,
+          0.09985710007894866
+        ]
+      }
+    },
+    "LightGBM": {
+      "fod|1": {
+        "hist_block_minus_where": 0.09147341947419785,
+        "random_removal_hist_block_minus_where": 0.10219867407876493,
+        "hist_minus_block_only": 0.07351481744666355
+      },
+      "fod|50": {
+        "hist_block_minus_where": 0.05077732944876223,
+        "random_removal_hist_block_minus_where": 0.10224481252505269,
+        "hist_minus_block_only": 0.030710857792666246
+      },
+      "fod|100": {
+        "hist_block_minus_where": 0.026642903650974326,
+        "random_removal_hist_block_minus_where": 0.1041513416925175,
+        "hist_minus_block_only": 0.007423182958880226
+      },
+      "fod|250": {
+        "hist_block_minus_where": -0.020898472700101145,
+        "random_removal_hist_block_minus_where": 0.10074866076503675,
+        "hist_minus_block_only": -0.04740747497167419
+      },
+      "train|1": {
+        "hist_block_minus_where": 0.09435465558458633,
+        "random_removal_hist_block_minus_where": 0.10300952658306428,
+        "hist_minus_block_only": 0.07842525091760355
+      },
+      "train|50": {
+        "hist_block_minus_where": 0.08890497190703739,
+        "random_removal_hist_block_minus_where": 0.10212041355960688,
+        "hist_minus_block_only": 0.07060875221297214
+      },
+      "train|100": {
+        "hist_block_minus_where": 0.08396402774320688,
+        "random_removal_hist_block_minus_where": 0.1021769766655316,
+        "hist_minus_block_only": 0.06312770374031085
+      },
+      "train|250": {
+        "hist_block_minus_where": 0.073922871011176,
+        "random_removal_hist_block_minus_where": 0.10320846823102237,
+        "hist_minus_block_only": 0.05746682466608788
+      },
+      "either|1": {
+        "hist_block_minus_where": 0.08474546167463826,
+        "random_removal_hist_block_minus_where": 0.1028152062055574,
+        "hist_minus_block_only": 0.06868984568182313,
+        "hist_block_minus_where_ci95": [
+          0.06704785376716287,
+          0.1021034585078329
+        ],
+        "hist_minus_block_only_ci95": [
+          0.0509626735228027,
+          0.0866203121752929
+        ]
+      },
+      "either|50": {
+        "hist_block_minus_where": 0.04440815901022366,
+        "random_removal_hist_block_minus_where": 0.10258142998007735,
+        "hist_minus_block_only": 0.02434755362230734,
+        "hist_block_minus_where_ci95": [
+          0.026047405738139302,
+          0.06496618888278617
+        ],
+        "hist_minus_block_only_ci95": [
+          0.004448576267733512,
+          0.04301618186123854
+        ]
+      },
+      "either|100": {
+        "hist_block_minus_where": 0.016167263006026,
+        "random_removal_hist_block_minus_where": 0.10383525556217432,
+        "hist_minus_block_only": -0.003922032923761143,
+        "hist_block_minus_where_ci95": [
+          -0.005564091612257771,
+          0.03712949145019918
+        ],
+        "hist_minus_block_only_ci95": [
+          -0.024956398872323662,
+          0.014818851017836827
+        ]
+      },
+      "either|250": {
+        "hist_block_minus_where": -0.02522496284678688,
+        "random_removal_hist_block_minus_where": 0.09870834950469354,
+        "hist_minus_block_only": -0.05049041721986025,
+        "hist_block_minus_where_ci95": [
+          -0.04809724046678621,
+          -0.002651589848974591
+        ],
+        "hist_minus_block_only_ci95": [
+          -0.07329409877094366,
+          -0.029435409860679627
+        ]
+      },
+      "sym:fod|1": {
+        "hist_block_minus_where": 0.09147341947419785,
+        "random_removal_hist_block_minus_where": 0.10296928976694075,
+        "hist_minus_block_only": 0.07351481744666355
+      },
+      "sym:fod|50": {
+        "hist_block_minus_where": 0.06744538722131121,
+        "random_removal_hist_block_minus_where": 0.10188879290435959,
+        "hist_minus_block_only": 0.0465491348307423
+      },
+      "sym:fod|100": {
+        "hist_block_minus_where": 0.059260164383035274,
+        "random_removal_hist_block_minus_where": 0.10171833317915668,
+        "hist_minus_block_only": 0.037179046114881764
+      },
+      "sym:fod|250": {
+        "hist_block_minus_where": 0.05065856984733674,
+        "random_removal_hist_block_minus_where": 0.09457994034751893,
+        "hist_minus_block_only": 0.018635781574042998
+      },
+      "sym:train|1": {
+        "hist_block_minus_where": 0.09435465558458633,
+        "random_removal_hist_block_minus_where": 0.10215559861561807,
+        "hist_minus_block_only": 0.07842525091760355
+      },
+      "sym:train|50": {
+        "hist_block_minus_where": 0.09039384047377708,
+        "random_removal_hist_block_minus_where": 0.1030236691453783,
+        "hist_minus_block_only": 0.07131160874043063
+      },
+      "sym:train|100": {
+        "hist_block_minus_where": 0.08686191354015294,
+        "random_removal_hist_block_minus_where": 0.1020760029518577,
+        "hist_minus_block_only": 0.06310648523767137
+      },
+      "sym:train|250": {
+        "hist_block_minus_where": 0.08212302601826882,
+        "random_removal_hist_block_minus_where": 0.10044946894406681,
+        "hist_minus_block_only": 0.06314699277943048
+      },
+      "sym:either|1": {
+        "hist_block_minus_where": 0.08474546167463826,
+        "random_removal_hist_block_minus_where": 0.10288465296527605,
+        "hist_minus_block_only": 0.06868984568182313,
+        "hist_block_minus_where_ci95": [
+          0.06704785376716287,
+          0.1021034585078329
+        ],
+        "hist_minus_block_only_ci95": [
+          0.0509626735228027,
+          0.0866203121752929
+        ]
+      },
+      "sym:either|50": {
+        "hist_block_minus_where": 0.06285752291066848,
+        "random_removal_hist_block_minus_where": 0.09939701147174951,
+        "hist_minus_block_only": 0.04124413493006118,
+        "hist_block_minus_where_ci95": [
+          0.04431936816670964,
+          0.08238627441514677
+        ],
+        "hist_minus_block_only_ci95": [
+          0.022297051735181365,
+          0.059499562746188
+        ]
+      },
+      "sym:either|100": {
+        "hist_block_minus_where": 0.05098167210865079,
+        "random_removal_hist_block_minus_where": 0.10144630816703193,
+        "hist_minus_block_only": 0.025217475155873803,
+        "hist_block_minus_where_ci95": [
+          0.029674495836971317,
+          0.07122376912043397
+        ],
+        "hist_minus_block_only_ci95": [
+          0.005348805645056007,
+          0.0444090743925196
+        ]
+      },
+      "sym:either|250": {
+        "hist_block_minus_where": 0.055234628431009125,
+        "random_removal_hist_block_minus_where": 0.08902950496238493,
+        "hist_minus_block_only": 0.018629857724109744,
+        "hist_block_minus_where_ci95": [
+          0.030414796516727297,
+          0.07980149792904719
+        ],
+        "hist_minus_block_only_ci95": [
+          -0.004538780834093125,
+          0.04081608807810161
+        ]
+      },
+      "all": {
+        "hist_block_minus_where": 0.10266070755754819,
+        "hist_block_minus_where_ci95": [
+          0.08534202387336551,
+          0.12051841812703742
+        ],
+        "hist_minus_block_only": 0.08515583204540556,
+        "hist_minus_block_only_ci95": [
+          0.06882612430883317,
+          0.10189658815330009
+        ]
+      }
+    },
+    "LR": {
+      "fod|1": {
+        "hist_block_minus_where": 0.17275944004048516,
+        "random_removal_hist_block_minus_where": 0.17945619454137318
+      },
+      "fod|50": {
+        "hist_block_minus_where": 0.13977407009204307,
+        "random_removal_hist_block_minus_where": 0.17980370974039095
+      },
+      "fod|100": {
+        "hist_block_minus_where": 0.10586738266863233,
+        "random_removal_hist_block_minus_where": 0.18016584318172796
+      },
+      "fod|250": {
+        "hist_block_minus_where": 0.01032216008130038,
+        "random_removal_hist_block_minus_where": 0.17796965774939194
+      },
+      "train|1": {
+        "hist_block_minus_where": 0.1709980588007694,
+        "random_removal_hist_block_minus_where": 0.1792904772270162
+      },
+      "train|50": {
+        "hist_block_minus_where": 0.1586482296658645,
+        "random_removal_hist_block_minus_where": 0.17911842557312696
+      },
+      "train|100": {
+        "hist_block_minus_where": 0.14136084735550447,
+        "random_removal_hist_block_minus_where": 0.17801206544444564
+      },
+      "train|250": {
+        "hist_block_minus_where": 0.10793991138021042,
+        "random_removal_hist_block_minus_where": 0.17858727014333453
+      },
+      "either|1": {
+        "hist_block_minus_where": 0.16769083413667757,
+        "random_removal_hist_block_minus_where": 0.1804940073102903,
+        "hist_block_minus_where_ci95": [
+          0.1488646034793713,
+          0.1856422243471285
+        ]
+      },
+      "either|50": {
+        "hist_block_minus_where": 0.1338724730399311,
+        "random_removal_hist_block_minus_where": 0.18008830453379915,
+        "hist_block_minus_where_ci95": [
+          0.11276421700418286,
+          0.15330722932782778
+        ]
+      },
+      "either|100": {
+        "hist_block_minus_where": 0.09288933410365224,
+        "random_removal_hist_block_minus_where": 0.18094099436867017,
+        "hist_block_minus_where_ci95": [
+          0.07035352820216968,
+          0.11560323642437997
+        ]
+      },
+      "either|250": {
+        "hist_block_minus_where": -0.002641912667077362,
+        "random_removal_hist_block_minus_where": 0.17843041065105303,
+        "hist_block_minus_where_ci95": [
+          -0.02533710457100357,
+          0.020351766352056936
+        ]
+      },
+      "sym:fod|1": {
+        "hist_block_minus_where": 0.17275944004048516,
+        "random_removal_hist_block_minus_where": 0.17983307251286457
+      },
+      "sym:fod|50": {
+        "hist_block_minus_where": 0.14536742837379923,
+        "random_removal_hist_block_minus_where": 0.17809976159089091
+      },
+      "sym:fod|100": {
+        "hist_block_minus_where": 0.12599153711435745,
+        "random_removal_hist_block_minus_where": 0.17646454951170626
+      },
+      "sym:fod|250": {
+        "hist_block_minus_where": 0.09829297724725061,
+        "random_removal_hist_block_minus_where": 0.1692038133601388
+      },
+      "sym:train|1": {
+        "hist_block_minus_where": 0.1709980588007694,
+        "random_removal_hist_block_minus_where": 0.17914772586218786
+      },
+      "sym:train|50": {
+        "hist_block_minus_where": 0.16023682601437028,
+        "random_removal_hist_block_minus_where": 0.18029863380955763
+      },
+      "sym:train|100": {
+        "hist_block_minus_where": 0.14871978056571533,
+        "random_removal_hist_block_minus_where": 0.18008327170345984
+      },
+      "sym:train|250": {
+        "hist_block_minus_where": 0.1368428250528419,
+        "random_removal_hist_block_minus_where": 0.1751764561813723
+      },
+      "sym:either|1": {
+        "hist_block_minus_where": 0.16769083413667757,
+        "random_removal_hist_block_minus_where": 0.17936983642697074,
+        "hist_block_minus_where_ci95": [
+          0.1488646034793713,
+          0.1856422243471285
+        ]
+      },
+      "sym:either|50": {
+        "hist_block_minus_where": 0.14145447840037428,
+        "random_removal_hist_block_minus_where": 0.17777832887376194,
+        "hist_block_minus_where_ci95": [
+          0.12064762991610635,
+          0.16117106089046693
+        ]
+      },
+      "sym:either|100": {
+        "hist_block_minus_where": 0.11937492986970699,
+        "random_removal_hist_block_minus_where": 0.17532091958108054,
+        "hist_block_minus_where_ci95": [
+          0.09687264649092449,
+          0.14066497309377457
+        ]
+      },
+      "sym:either|250": {
+        "hist_block_minus_where": 0.09601977811613005,
+        "random_removal_hist_block_minus_where": 0.16715482745886734,
+        "hist_block_minus_where_ci95": [
+          0.06896838039912485,
+          0.12157046294173356
+        ]
+      },
+      "all": {
+        "hist_block_minus_where": 0.17946455668942474,
+        "hist_block_minus_where_ci95": [
+          0.16007085024234807,
+          0.19749019931347017
+        ]
+      }
+    }
+  }
+}

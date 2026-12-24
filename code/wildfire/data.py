@@ -6,6 +6,14 @@ One sample = one place on one day. Inputs = the 10 days before the day
 Test year 2020 is locked: rows with split == 'test' are dropped as soon as
 the files are read, so no experiment can score, tune on, or see them.
 
+Sampling rules behind the two tasks (see README "Protocol notes"): the
+where task's no-fire places avoid WUI fires in the round(lat, 1),
+round(lon, 1) box +-3 days; the when task's same-place controls are dropped
+if any California fire is in the floor(lat / 0.1), floor(lon / 0.1) box
++-3 days (so fires in busy boxes have fewer controls). Housing-density
+bands were cut on all 2012-2020 fires (design only). 2020 rows of
+samples_all carry 2010-map block values (history.py).
+
 Scaling (reproduces the original): each input is clipped to its 0.1-99.9
 percentiles and standardised (mean 0, sd 1). Statistics come from training
 rows only. A daily variable uses one set of statistics pooled over all 10

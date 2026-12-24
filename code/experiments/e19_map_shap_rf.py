@@ -115,6 +115,10 @@ def step_fit():
     cached forest no longer matches the map predictions (the map RF was
     refit), the stale forest and all SHAP chunks are deleted and it is refit."""
     import joblib
+    mk = load_json("map_oct2019").get("models", {}).get("RF_best_v3", {}).get("config", {}).get("key")
+    want = f"RF|W={CFG['history_length_days']}|ch={CFG['channels']}|rep={CFG['inputs']['weather_representation']}|seed=0"
+    if mk is not None and mk != want:
+        raise SystemExit(f"map RF in map_oct2019.json is {mk}, but CFG here is {want}: update CFG first")
     A, M = arrays()
     for attempt in range(2):
         f = forest_file()

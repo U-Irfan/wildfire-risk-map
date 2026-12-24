@@ -334,6 +334,33 @@ def main():
                                              for d, v in out["figure_days"].items()))
 
 
+def rf_map_choice():
+    """Random forest for the map, chosen on 2019 only with the E16 rule
+    restricted to RF: the RF E13/E14 unit (where + history + block, seed 0)
+    with the highest 2019 AUPRC is the reference; among the RF units whose
+    paired cluster-bootstrap difference to it includes 0, the simplest
+    (shorter history, fewer channels, fewer inputs) is chosen. (v3 took the
+    highest-AUPRC RF; after the v4 summary-feature fix the highest is 30 d,
+    +0.0014 over 10 d, so the rule now matters and is stated explicitly.)
+    Returns (chosen key, its result, top key, info)."""
+    from wildfire.evaluate import boot_auprc, diff_summary
+    from wildfire.preds import val_frame
+    from e15_significance_v3 import all_units, get_pred
+    from e16_model_choice import NCH, n_inputs
+    va = val_frame("where_hist")
+    U = {k: r for k, r in all_units("where_hist").items() if r["model"] == "RF"}
+    P = {k: get_pred("where_hist", "RF", k, va) for k in U}
+    Bt = boot_auprc(va.label.values, P, va.pair_id.values)
+    top = max(U, key=lambda k: U[k]["AUPRC"])
+    info = {}
+    for k in U:
+        d = diff_summary(va.label.values, P[top], P[k], Bt[top], Bt[k]) if k != top else None
+        info[k] = {"AUPRC": U[k]["AUPRC"], "top_minus": d, "within_noise": d is None or d["ci95"][0] <= 0}
+    eq = [k for k in U if info[k]["within_noise"]]
+    ch = min(eq, key=lambda k: (U[k]["W"], NCH[U[k]["chans"]], n_inputs(U[k]), -U[k]["AUPRC"]))
+    return ch, U[ch], top, info
+
+
 def sensitivity():
     """The chosen (2019 matched-sample) model ranks map cell-days worse than
     the E10 RF. Check: the best E13/E14 RF configuration for where + history
@@ -351,14 +378,21 @@ def sensitivity():
     m = m.merge(obs, on=["cell", "date"], how="left")
     m["n_obs"] = m.n_obs.fillna(0).astype(int)
     m["fire"] = (m.n_obs > 0).astype(int)
-    k, r = best_unit("where_hist", "RF")
+    k, r, ktop, rf_info = rf_map_choice()
+    rtop = load_json("history_length").get("where_hist", {}).get(ktop) or load_json("anomalies")["where_hist"][ktop]
     tag = "v3_rf_best_where_hist"
-    if load_preds("mapmonth", tag) is None:
-        c = {"model": "RF", "config": r["config"], "history_length_days": r["W"], "channels": r["chans"],
-             "inputs": {"weather_representation": r["rep"]}}
-        A, M = map_arrays(c, "where_hist")
-        p = fit_fixed(c, A).predict(M)
-        save_preds("mapmonth", tag, M.meta.sample_id.to_numpy(), p)
+    tag_top = "v4_rf_top_where_hist"
+    for kk, rr, tt in ((k, r, tag), (ktop, rtop, tag_top)):
+        if kk == k and tt == tag_top:
+            continue
+        if tt == tag_top and ktop == k:
+            continue
+        if load_preds("mapmonth", tt) is None:
+            c = {"model": "RF", "config": rr["config"], "history_length_days": rr["W"], "channels": rr["chans"],
+                 "inputs": {"weather_representation": rr["rep"]}}
+            A, M = map_arrays(c, "where_hist")
+            p = fit_fixed(c, A).predict(M)
+            save_preds("mapmonth", tt, M.meta.sample_id.to_numpy(), p)
 
     def align(t):
         z = load_preds("mapmonth", t)
@@ -366,11 +400,28 @@ def sensitivity():
         return np.array([d[i] for i in m.sample_id])
     P = {"chosen": align("v3_chosen_where_hist"), "RF_best_v3": align(tag), "E10_RF": align("RF"),
          "conditions_only": align("v3_chosen_where"), "history_only": align("v3_history_only")}
+    if ktop != k:
+        P["RF_top_2019"] = align(tag_top)
     res, pcs = {}, {}
     for name, p in P.items():
         res[name], pcs[name], _ = evaluate_map(m, p, pi)
     out["models"]["RF_best_v3"] = res["RF_best_v3"]
-    out["models"]["RF_best_v3"]["config"] = {"key": k, "desc": desc(r), "2019_AUPRC": r["AUPRC"]}
+    out["models"]["RF_best_v3"]["config"] = {"key": k, "desc": desc(r), "2019_AUPRC": r["AUPRC"],
+                                             "n_inputs": r["n_inputs"], "rf_config": r["config"],
+                                             "selection": "E16 rule restricted to RF (simplest within the noise "
+                                                          "of the highest-AUPRC RF, chosen on 2019 only)"}
+    out["rf_map_choice"] = {"chosen": k, "top_2019": ktop,
+                            "candidates": {kk: {"AUPRC": v["AUPRC"], "within_noise": v["within_noise"],
+                                                "top_minus": (None if v["top_minus"] is None else
+                                                              {"diff": v["top_minus"]["observed_diff"],
+                                                               "ci95": v["top_minus"]["ci95"]})}
+                                           for kk, v in rf_info.items()}}
+    if ktop != k:
+        out["models"]["RF_top_2019"] = res["RF_top_2019"]
+        out["models"]["RF_top_2019"]["config"] = {"key": ktop, "desc": desc(rtop), "2019_AUPRC": rtop["AUPRC"],
+                                                  "n_inputs": rtop["n_inputs"]}
+    else:
+        out["models"].pop("RF_top_2019", None)
     y = m.fire.values
     days = m.date.values
     ud = np.unique(days)
@@ -387,8 +438,11 @@ def sensitivity():
             stats[n]["top20"][b] = (ranks[n][idx] >= 80)[yb == 1].mean()
     comp = {}
     rows = []
-    for a, bname in [("chosen", "E10_RF"), ("RF_best_v3", "E10_RF"), ("chosen", "RF_best_v3"),
-                     ("conditions_only", "E10_RF"), ("history_only", "E10_RF")]:
+    pairs = [("chosen", "E10_RF"), ("RF_best_v3", "E10_RF"), ("chosen", "RF_best_v3"),
+             ("conditions_only", "E10_RF"), ("history_only", "E10_RF")]
+    if "RF_top_2019" in P:
+        pairs.append(("RF_top_2019", "RF_best_v3"))
+    for a, bname in pairs:
         for met in ("AUROC", "top20"):
             d = stats[a][met] - stats[bname][met]
             obs_ = (res[a]["AUROC_cellday"] - res[bname]["AUROC_cellday"]) if met == "AUROC" else \
@@ -403,9 +457,16 @@ def sensitivity():
                           "comparisons": comp}
     save_json("map_oct2019", out)
     rr = res["RF_best_v3"]
+    note = ""
+    if "RF_top_2019" in res:
+        rt = res["RF_top_2019"]
+        note = (f" The highest-AUPRC RF on 2019 is {desc(rtop)} ({rtop['AUPRC']:.4f}); it is within the noise of the "
+                f"chosen one, so the E16 rule keeps the simpler {desc(r)}. Top RF on the map: AUROC "
+                f"{rt['AUROC_cellday']:.4f}, top 20%/day {rt['capture']['top20_per_day']:.4f} (sensitivity only).")
     log_md(f"## E17b Map sensitivity: chosen LightGBM vs random forests on the October 2019 map ({stamp()}) "
            "-> results/map_oct2019.json (models.RF_best_v3, sensitivity)\n\n"
-           f"Best E13/E14 RF for where + history ({desc(r)}, 2019 AUPRC {r['AUPRC']:.4f}) on the map: AUROC "
+           f"Map RF = E16 rule restricted to RF (simplest within the noise of the best 2019 RF).{note}\n\n"
+           f"Map RF for where + history ({desc(r)}, 2019 AUPRC {r['AUPRC']:.4f}) on the map: AUROC "
            f"{rr['AUROC_cellday']:.4f}, AUPRC {rr['AUPRC_cellday']:.5f}, top 10%/day {rr['capture']['top10_per_day']:.4f}, "
            f"top 20%/day {rr['capture']['top20_per_day']:.4f}, expected fires {rr['expected_fires']:.1f} vs "
            f"{rr['observed_fire_celldays']} observed fire cell-days, ECE {rr['ECE_corrected']:.6f}.\n\n"
@@ -436,9 +497,12 @@ def write_rf_csv():
                  ).to_csv(RESULTS / "map_oct2019_predictions_rf.csv.gz", index=False, compression="gzip")
     out["recommendation"] = (
         "The E16 rule (2019 matched-sample AUPRC) picks LightGBM, but on the October 2019 map (all cell-days) the "
-        "random forest ranks cell-days significantly better (E17b: AUROC +0.05, top-20%/day capture +0.13 for the "
-        "best v3 RF vs the chosen LightGBM; day-cluster bootstrap). For the web map, "
-        "map_oct2019_predictions_rf.csv.gz (best v3 RF: 10 days, summary features) is the better-performing file; "
+        "random forest ranks cell-days significantly better (E17b: AUROC "
+        f"{-out['sensitivity']['comparisons']['chosen - RF_best_v3 | AUROC']['observed_diff']:+.3f}, top-20%/day capture "
+        f"{-out['sensitivity']['comparisons']['chosen - RF_best_v3 | top20']['observed_diff']:+.3f} for the "
+        "map RF vs the chosen LightGBM; day-cluster bootstrap). For the web map, "
+        f"map_oct2019_predictions_rf.csv.gz (map RF: {out['models']['RF_best_v3']['config']['desc']}) is the "
+        "better-performing file; "
         "map_oct2019_predictions.csv.gz (chosen LightGBM) is the one with SHAP explanations.")
     save_json("map_oct2019", out)
 

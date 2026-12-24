@@ -1,68 +1,5 @@
 {
   "where_hist": {
-    "LightGBM|W=30|ch=raw|rep=summary|seed=0|bag": {
-      "variant": "where_hist",
-      "model": "LightGBM",
-      "W": 30,
-      "chans": "raw",
-      "rep": "summary",
-      "seed": 0,
-      "n_inputs": 113,
-      "config": {
-        "num_leaves": 31,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 443,
-      "AUPRC": 0.6589363842325862,
-      "AUROC": 0.7671950643676609,
-      "F1": 0.6112266112266113,
-      "F1@0.5": 0.5217883418222977,
-      "chance": 0.3333333333333333,
-      "n": 6585,
-      "seconds": 7.0
-    },
-    "LightGBM|W=30|ch=raw|rep=summary|seed=1|bag": {
-      "variant": "where_hist",
-      "model": "LightGBM",
-      "W": 30,
-      "chans": "raw",
-      "rep": "summary",
-      "seed": 1,
-      "n_inputs": 113,
-      "config": {
-        "num_leaves": 31,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 424,
-      "AUPRC": 0.6578493851202262,
-      "AUROC": 0.766245816491197,
-      "F1": 0.6104328523862376,
-      "F1@0.5": 0.5171339563862928,
-      "chance": 0.3333333333333333,
-      "n": 6585,
-      "seconds": 6.8
-    },
-    "LightGBM|W=30|ch=raw|rep=summary|seed=2|bag": {
-      "variant": "where_hist",
-      "model": "LightGBM",
-      "W": 30,
-      "chans": "raw",
-      "rep": "summary",
-      "seed": 2,
-      "n_inputs": 113,
-      "config": {
-        "num_leaves": 31,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 396,
-      "AUPRC": 0.6584593735285074,
-      "AUROC": 0.7668680631586594,
-      "F1": 0.6084583901773534,
-      "F1@0.5": 0.5164027149321267,
-      "chance": 0.3333333333333333,
-      "n": 6585,
-      "seconds": 6.5
-    },
     "LSTM|W=60|ch=raw|rep=raw|seed=1": {
       "variant": "where_hist",
       "model": "LSTM",
@@ -154,72 +91,72 @@
       "chance": 0.3333333333333333,
       "n": 6585,
       "seconds": 242.3
-    }
-  },
-  "where": {
-    "LightGBM|W=60|ch=raw|rep=summary|seed=0|bag": {
-      "variant": "where",
+    },
+    "LightGBM|W=30|ch=raw|rep=summary|seed=0|bag": {
+      "variant": "where_hist",
       "model": "LightGBM",
-      "W": 60,
+      "W": 30,
       "chans": "raw",
       "rep": "summary",
       "seed": 0,
-      "n_inputs": 136,
+      "n_inputs": 113,
       "config": {
         "num_leaves": 63,
         "learning_rate": 0.03
       },
-      "best_iteration": 359,
-      "AUPRC": 0.5683853728856885,
-      "AUROC": 0.7110773605367344,
-      "F1": 0.5667693422721508,
-      "F1@0.5": 0.3885028427037271,
+      "best_iteration": 438,
+      "AUPRC": 0.6614130549125036,
+      "AUROC": 0.7680524696322664,
+      "F1": 0.612406015037594,
+      "F1@0.5": 0.5288839035333707,
       "chance": 0.3333333333333333,
       "n": 6585,
-      "seconds": 9.9
+      "seconds": 11.7
     },
-    "LightGBM|W=60|ch=raw|rep=summary|seed=1|bag": {
-      "variant": "where",
+    "LightGBM|W=30|ch=raw|rep=summary|seed=1|bag": {
+      "variant": "where_hist",
       "model": "LightGBM",
-      "W": 60,
+      "W": 30,
       "chans": "raw",
       "rep": "summary",
       "seed": 1,
-      "n_inputs": 136,
+      "n_inputs": 113,
       "config": {
         "num_leaves": 63,
         "learning_rate": 0.03
       },
-      "best_iteration": 271,
-      "AUPRC": 0.568127118155029,
-      "AUROC": 0.709765412176151,
-      "F1": 0.5645560665015918,
-      "F1@0.5": 0.3860435339308579,
+      "best_iteration": 257,
+      "AUPRC": 0.6604594384739357,
+      "AUROC": 0.7675951245582993,
+      "F1": 0.6083958629081323,
+      "F1@0.5": 0.5202377582790829,
       "chance": 0.3333333333333333,
       "n": 6585,
-      "seconds": 8.3
+      "seconds": 9.6
     },
-    "LightGBM|W=60|ch=raw|rep=summary|seed=2|bag": {
-      "variant": "where",
+    "LightGBM|W=30|ch=raw|rep=summary|seed=2|bag": {
+      "variant": "where_hist",
       "model": "LightGBM",
-      "W": 60,
+      "W": 30,
       "chans": "raw",
       "rep": "summary",
       "seed": 2,
-      "n_inputs": 136,
+      "n_inputs": 113,
       "config": {
         "num_leaves": 63,
         "learning_rate": 0.03
       },
-      "best_iteration": 271,
-      "AUPRC": 0.5704573370170427,
-      "AUROC": 0.7113638887303407,
-      "F1": 0.5644295302013423,
-      "F1@0.5": 0.389278876834716,
+      "best_iteration": 377,
+      "AUPRC": 0.6591912118359525,
+      "AUROC": 0.7682522402851791,
+      "F1": 0.6135228582404918,
+      "F1@0.5": 0.512514220705347,
       "chance": 0.3333333333333333,
       "n": 6585,
-      "seconds": 8.3
-    },
+      "seconds": 11.8
+    }
+  },
+  "where": {
     "LSTM|W=60|ch=raw|rep=raw|seed=1": {
       "variant": "where",
       "model": "LSTM",
@@ -307,72 +244,72 @@
       "chance": 0.3333333333333333,
       "n": 6585,
       "seconds": 283.1
-    }
-  },
-  "when": {
-    "LightGBM|W=10|ch=raw|rep=summary|seed=0|bag": {
-      "variant": "when",
+    },
+    "LightGBM|W=60|ch=raw|rep=summary|seed=0|bag": {
+      "variant": "where",
       "model": "LightGBM",
-      "W": 10,
+      "W": 60,
       "chans": "raw",
       "rep": "summary",
       "seed": 0,
-      "n_inputs": 76,
+      "n_inputs": 136,
       "config": {
-        "num_leaves": 31,
+        "num_leaves": 63,
         "learning_rate": 0.03
       },
-      "best_iteration": 195,
-      "AUPRC": 0.4848422562560699,
-      "AUROC": 0.583035334169631,
-      "F1": 0.58719646799117,
-      "F1@0.5": 0.23600713012477717,
-      "chance": 0.4064814814814815,
-      "n": 5400,
-      "seconds": 2.5
+      "best_iteration": 199,
+      "AUPRC": 0.5691725785299957,
+      "AUROC": 0.7112740178807706,
+      "F1": 0.5659959387114639,
+      "F1@0.5": 0.3780290791599354,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 9.3
     },
-    "LightGBM|W=10|ch=raw|rep=summary|seed=1|bag": {
-      "variant": "when",
+    "LightGBM|W=60|ch=raw|rep=summary|seed=1|bag": {
+      "variant": "where",
       "model": "LightGBM",
-      "W": 10,
+      "W": 60,
       "chans": "raw",
       "rep": "summary",
       "seed": 1,
-      "n_inputs": 76,
+      "n_inputs": 136,
       "config": {
-        "num_leaves": 31,
+        "num_leaves": 63,
         "learning_rate": 0.03
       },
-      "best_iteration": 47,
-      "AUPRC": 0.4869178644213691,
-      "AUROC": 0.5827501163827874,
-      "F1": 0.5865332612222823,
-      "F1@0.5": 0.07945322511747116,
-      "chance": 0.4064814814814815,
-      "n": 5400,
-      "seconds": 1.5
+      "best_iteration": 210,
+      "AUPRC": 0.5674015364131886,
+      "AUROC": 0.7110145754743905,
+      "F1": 0.5669378698224852,
+      "F1@0.5": 0.3761348897535668,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 9.4
     },
-    "LightGBM|W=10|ch=raw|rep=summary|seed=2|bag": {
-      "variant": "when",
+    "LightGBM|W=60|ch=raw|rep=summary|seed=2|bag": {
+      "variant": "where",
       "model": "LightGBM",
-      "W": 10,
+      "W": 60,
       "chans": "raw",
       "rep": "summary",
       "seed": 2,
-      "n_inputs": 76,
+      "n_inputs": 136,
       "config": {
-        "num_leaves": 31,
+        "num_leaves": 63,
         "learning_rate": 0.03
       },
-      "best_iteration": 105,
-      "AUPRC": 0.48447695670804064,
-      "AUROC": 0.5824725745294048,
-      "F1": 0.5875354107648725,
-      "F1@0.5": 0.19007951533510034,
-      "chance": 0.4064814814814815,
-      "n": 5400,
-      "seconds": 1.9
-    },
+      "best_iteration": 267,
+      "AUPRC": 0.5713374586712461,
+      "AUROC": 0.7132506576865002,
+      "F1": 0.5674776824785577,
+      "F1@0.5": 0.39454487789406917,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 10.3
+    }
+  },
+  "when": {
     "LSTM|W=10|ch=raw|rep=raw|seed=1": {
       "variant": "when",
       "model": "LSTM",
@@ -469,6 +406,69 @@
       "chance": 0.4064814814814815,
       "n": 5400,
       "seconds": 40.7
+    },
+    "LightGBM|W=60|ch=raw|rep=summary|seed=0|bag": {
+      "variant": "when",
+      "model": "LightGBM",
+      "W": 60,
+      "chans": "raw",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 136,
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 87,
+      "AUPRC": 0.48648330556659103,
+      "AUROC": 0.580172992796705,
+      "F1": 0.5866485013623978,
+      "F1@0.5": 0.1793790724415485,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "seconds": 5.6
+    },
+    "LightGBM|W=60|ch=raw|rep=summary|seed=1|bag": {
+      "variant": "when",
+      "model": "LightGBM",
+      "W": 60,
+      "chans": "raw",
+      "rep": "summary",
+      "seed": 1,
+      "n_inputs": 136,
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 129,
+      "AUPRC": 0.4851223489093119,
+      "AUROC": 0.5797134318174549,
+      "F1": 0.58743961352657,
+      "F1@0.5": 0.19047619047619047,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "seconds": 5.1
+    },
+    "LightGBM|W=60|ch=raw|rep=summary|seed=2|bag": {
+      "variant": "when",
+      "model": "LightGBM",
+      "W": 60,
+      "chans": "raw",
+      "rep": "summary",
+      "seed": 2,
+      "n_inputs": 136,
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 92,
+      "AUPRC": 0.48670093164157546,
+      "AUROC": 0.5824029936140498,
+      "F1": 0.5855398545753876,
+      "F1@0.5": 0.18780764861794774,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "seconds": 5.0
     }
   }
 }

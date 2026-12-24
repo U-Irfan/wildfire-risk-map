@@ -3,10 +3,10 @@
   "model": {
     "model": "LightGBM",
     "config": {
-      "num_leaves": 31,
+      "num_leaves": 63,
       "learning_rate": 0.03
     },
-    "best_iteration": 595,
+    "best_iteration": 295,
     "history_length_days": 30,
     "channels": "raw"
   },
@@ -23,42 +23,42 @@
     "wind"
   ],
   "n_inputs": 113,
-  "max_abs_additivity_error": 2.3607043431184138e-07,
+  "max_abs_additivity_error": 2.3601331822220573e-07,
   "mean_abs_contribution": {
-    "WUI block": 0.30484065413475037,
-    "fire history": 0.8718550205230713,
-    "humidity": 0.09222839772701263,
-    "population": 0.06159241124987602,
-    "rain": 0.0817975401878357,
-    "soil moisture": 0.22317032516002655,
-    "temperature": 0.06868625432252884,
-    "terrain": 0.200023353099823,
-    "vegetation": 0.06617357581853867,
-    "wind": 0.14041094481945038
+    "WUI block": 0.281330406665802,
+    "fire history": 0.8539608120918274,
+    "humidity": 0.08981364220380783,
+    "population": 0.05616694316267967,
+    "rain": 0.07452435791492462,
+    "soil moisture": 0.23216485977172852,
+    "temperature": 0.057373352348804474,
+    "terrain": 0.18911387026309967,
+    "vegetation": 0.05674917250871658,
+    "wind": 0.1147565022110939
   },
   "share_top1": {
-    "fire history": 0.6945574590729433,
-    "WUI block": 0.145164514194709,
-    "terrain": 0.08114486147021464,
-    "soil moisture": 0.046397967671010294,
-    "wind": 0.01706073130315359,
-    "rain": 0.006815265679302096,
-    "humidity": 0.004036287904676549,
-    "population": 0.0029337236367856707,
-    "temperature": 0.0010574300580941758,
-    "vegetation": 0.0008317590091106626
+    "fire history": 0.7017273506863624,
+    "WUI block": 0.13924548496708428,
+    "terrain": 0.07879788256078611,
+    "soil moisture": 0.05478648294894031,
+    "wind": 0.011702655825859323,
+    "rain": 0.006157595765121572,
+    "humidity": 0.004906733379327242,
+    "population": 0.0013088920841043761,
+    "temperature": 0.0006899086354638829,
+    "vegetation": 0.0006770131469505394
   },
   "share_positive": {
-    "WUI block": 0.5794329853700683,
-    "fire history": 0.1676864848832636,
-    "humidity": 0.7796161013069578,
-    "population": 0.7350106065393023,
-    "rain": 0.8594198319717846,
-    "soil moisture": 0.6951055173347604,
-    "temperature": 0.5917223859232847,
-    "terrain": 0.6090926089507586,
-    "vegetation": 0.5427517682938624,
-    "wind": 0.6556904566937257
+    "WUI block": 0.5871315920125344,
+    "fire history": 0.1667902484315862,
+    "humidity": 0.7768564667651022,
+    "population": 0.7504400585455179,
+    "rain": 0.888350860451471,
+    "soil moisture": 0.6988838954691701,
+    "temperature": 0.6335424551720581,
+    "terrain": 0.6159981430496541,
+    "vegetation": 0.5393924935361364,
+    "wind": 0.6787862766211241
   },
   "columns": [
     "sample_id",
