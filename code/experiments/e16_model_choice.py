@@ -78,7 +78,7 @@ def complexity(c, ap):
 
 
 def main():
-    full, choice, rows = {}, {}, []
+    full, choice, rows, preds = {}, {}, [], {}
     for var in VARS:
         va = val_frame(var)
         y, g = va.label.values, va.pair_id.values
@@ -134,8 +134,8 @@ def main():
         save_json("model_choice", choice)
         save_json("model_choice_full", full)
         print(var, rationale, flush=True)
-        full[var]["_preds"] = {k: C[k]["p"] for k in C}  # for figures only, not saved
-    figures(full, choice)
+        preds[var] = {k: C[k]["p"] for k in C}  # for figures only, not saved
+    figures(full, choice, preds)
     log_md(f"## E16 Final model choice on 2019 ({stamp()}) -> results/model_choice.json, results/model_choice_full.json, "
            "figures/model_choice.png, figures/pr_curves.png\n\nTop 8 candidates per task by 2019 AUPRC (plus the "
            "chosen one). Rule: within the 95% bootstrap interval of the top candidate -> pick the simplest (tree model < "
@@ -147,7 +147,7 @@ def main():
                                 for v, c in choice.items()))
 
 
-def figures(full, choice):
+def figures(full, choice, preds):
     plt = set_style()
     v2 = load_json("lightgbm")
     fig, axes = plt.subplots(1, 3, figsize=(14, 4.8))
@@ -200,7 +200,7 @@ def figures(full, choice):
                     label=f"{NAMES[m]} 10 d ({average_precision_score(y, pv[m]):.3f})")
         c = choice[var]
         k = c["unit_key"] or c["model"]
-        p = full[var]["_preds"][k]
+        p = preds[var][k]
         prec, rec, _ = precision_recall_curve(y, p)
         base = c["model"].split()[0] if c["model"].split()[0] in COLOURS else "text"
         ax.plot(rec, prec, color=COLOURS["text"], lw=2.0,
