@@ -89,6 +89,19 @@ copied into `code/results` and `code/figures` here.
 | `e10_calibration.py` | reliability; real base rate per cell-day; prior-corrected October 2019 map and risk levels | `results/calibration.json`, `figures/calibration.png`, `figures/risk_levels.png` |
 | `e11_errors.py` | which fires are missed (month, region, size); PR curves | `results/errors.json`, `figures/errors.png`, `figures/pr_curves.png` |
 | `e12_repeat_locations.py` | how much fires at the exact spot of a past fire drive the where + history score | `results/repeat_locations.json` |
+| `e13_check_data.py` | 60-day pull vs the old 10-day inputs (agreement per band) | `results/data_check60.json` |
+| `e13_history_length.py` | 10 / 30 / 60 days of weather, raw columns vs summary features | `results/history_length.json`, `figures/history_length.png` |
+| `e14_anomalies.py` | weather against the 1991-2020 normal (anomalies) | `results/anomalies.json`, `figures/anomalies.png` |
+| `e15_significance_v3.py` | best inputs vs 10 days, LSTM vs LightGBM, 3-seed ensembles | `results/significance_v3.json`, `results/seeds.json` |
+| `e16_model_choice.py` | final choice per task on 2019 (simplest within the bootstrap noise) | `results/model_choice.json`, `figures/model_choice.png`, `figures/pr_curves.png` |
+| `e17_map_oct2019.py` | October 2019 daily maps, capture rates, calibration; `--sensitivity` RF check; `--rf-csv` | `results/map_oct2019.json`, `results/map_oct2019_predictions*.csv.gz` (not in git), `figures/map_oct2019_*.png` |
+| `e18_map_shap.py` | per-cell-day top-5 SHAP input groups for the app | `results/map_oct2019_shap.json`, `results/map_oct2019_shap_top5.csv.gz` (not in git) |
+
+E13-E15 run deep and tabular models in separate processes (`--models LSTM`, `--models LightGBM RF`, then
+`--report`): in one process an LSTM epoch was about 3x slower after LightGBM / RF fits. They need
+`data/extra/features60_*.csv` and `clim_*.csv` (60-day ERA5-Land history and 1991-2020 climatology,
+pulled by `pc_run/pull_extra.py`); `wildfire/longhist.py` builds the windows, anomalies and summary
+features and `wildfire/longrun.py` runs the resumable units.
 
 Example:
 

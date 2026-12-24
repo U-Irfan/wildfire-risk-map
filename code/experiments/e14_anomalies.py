@@ -159,6 +159,8 @@ def main(only_report=False, models=None):
     if not only_report:
         us = [u for u in us if models is None or u["model"] in models]
         run_units("anomalies", us, log=lambda s: print(s, flush=True))
+        if models is not None:
+            return  # report only after every model has run (--report)
     sel = load_json("anomalies")["selection"]
     out, rows = collect(sel)
     figure(out, sel)

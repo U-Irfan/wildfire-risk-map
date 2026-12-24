@@ -1,0 +1,80 @@
+{
+  "note": "E16 chose LightGBM; SHAP explains the E17 map model",
+  "model": {
+    "model": "LightGBM",
+    "config": {
+      "num_leaves": 31,
+      "learning_rate": 0.03
+    },
+    "best_iteration": 595,
+    "history_length_days": 30,
+    "channels": "raw"
+  },
+  "groups": [
+    "WUI block",
+    "fire history",
+    "humidity",
+    "population",
+    "rain",
+    "soil moisture",
+    "temperature",
+    "terrain",
+    "vegetation",
+    "wind"
+  ],
+  "n_inputs": 113,
+  "max_abs_additivity_error": 2.3607043431184138e-07,
+  "mean_abs_contribution": {
+    "WUI block": 0.30484065413475037,
+    "fire history": 0.8718550205230713,
+    "humidity": 0.09222839772701263,
+    "population": 0.06159241124987602,
+    "rain": 0.0817975401878357,
+    "soil moisture": 0.22317032516002655,
+    "temperature": 0.06868625432252884,
+    "terrain": 0.200023353099823,
+    "vegetation": 0.06617357581853867,
+    "wind": 0.14041094481945038
+  },
+  "share_top1": {
+    "fire history": 0.6945574590729433,
+    "WUI block": 0.145164514194709,
+    "terrain": 0.08114486147021464,
+    "soil moisture": 0.046397967671010294,
+    "wind": 0.01706073130315359,
+    "rain": 0.006815265679302096,
+    "humidity": 0.004036287904676549,
+    "population": 0.0029337236367856707,
+    "temperature": 0.0010574300580941758,
+    "vegetation": 0.0008317590091106626
+  },
+  "share_positive": {
+    "WUI block": 0.5794329853700683,
+    "fire history": 0.1676864848832636,
+    "humidity": 0.7796161013069578,
+    "population": 0.7350106065393023,
+    "rain": 0.8594198319717846,
+    "soil moisture": 0.6951055173347604,
+    "temperature": 0.5917223859232847,
+    "terrain": 0.6090926089507586,
+    "vegetation": 0.5427517682938624,
+    "wind": 0.6556904566937257
+  },
+  "columns": [
+    "sample_id",
+    "date",
+    "base_logodds",
+    "logodds",
+    "group1",
+    "contrib1",
+    "group2",
+    "contrib2",
+    "group3",
+    "contrib3",
+    "group4",
+    "contrib4",
+    "group5",
+    "contrib5"
+  ],
+  "units": "log-odds of the raw (1 fire : 2 no-fire) score; calibrated log-odds = raw log-odds + log(beta)"
+}

@@ -81,7 +81,7 @@ def ensembles(var, va):
 
 
 def desc(r):
-    ch = {"raw": "raw", "anom": "anomalies", "both": "raw+anomalies"}[r["chans"]]
+    ch = {"raw": "no anomalies", "anom": "anomalies only", "both": "raw + anomalies"}[r["chans"]]
     rep = "" if r["model"] == "LSTM" else f", {r['rep']}"
     return f"{r['W']} d, {ch}{rep}"
 
@@ -90,6 +90,8 @@ def main(only_report=False, models=None):
     if not only_report:
         us = [u for u in seed_units() if models is None or u["model"] in models]
         run_units("seeds", us, log=lambda s: print(s, flush=True))
+        if models is not None:
+            return  # report only after every model has run (--report)
     out, rows_a, rows_b, rows_c = {}, [], [], []
     for var in VARS:
         va = val_frame(var)

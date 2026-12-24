@@ -1,0 +1,141 @@
+{
+  "where_hist": {
+    "task": "where_hist",
+    "task_label": "Where + history + block",
+    "model": "LightGBM",
+    "inputs": {
+      "daily_weather": "ERA5-Land: temperature_2m_max, temperature_2m_min, dewpoint_temperature_2m, total_precipitation_sum, u/v_component_of_wind_10m, volumetric_soil_water_layer_1",
+      "weather_representation": "summary",
+      "fixed": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density",
+        "housing_density",
+        "block_area",
+        "vegetation_pc",
+        "past_fires_1km",
+        "past_fires_5km",
+        "past_fires_10km",
+        "nearest_past_fire_km"
+      ]
+    },
+    "history_length_days": 30,
+    "anomalies": false,
+    "channels": "raw",
+    "config": {
+      "num_leaves": 31,
+      "learning_rate": 0.03
+    },
+    "best_iteration": 595,
+    "best_epoch": null,
+    "unit_key": "LightGBM|W=30|ch=raw|rep=summary|seed=0",
+    "members": null,
+    "AUPRC_2019": 0.6591976428410106,
+    "AUPRC_2019_ci95": [
+      0.642859170098058,
+      0.6757200578773246
+    ],
+    "chance": 0.3333333333333333,
+    "AUROC_2019": 0.7674025145158027,
+    "top_candidate": "LightGBM 3-seed ensemble",
+    "top_AUPRC": 0.6594864741537689,
+    "n_candidates": 28,
+    "n_within_noise": 6,
+    "rank_ensemble_AUPRC": 0.6567498193154208,
+    "rank_ensemble_significantly_best": false,
+    "rationale": "Highest 2019 AUPRC: LightGBM 3-seed ensemble (30 d, no anomalies, summary) 0.6595. 6 of 28 candidates are within its 95% bootstrap interval; the simplest of those is LightGBM with 30 d, no anomalies, summary (AUPRC 0.6592; top minus chosen +0.0003, 95% CI [-0.0028, +0.0033]). The LightGBM + LSTM rank ensemble is not significantly better than every other candidate, so it is not chosen.",
+    "note": "Chosen on 2019 validation; 2020 test year not used."
+  },
+  "where": {
+    "task": "where",
+    "task_label": "Where (conditions only)",
+    "model": "LightGBM",
+    "inputs": {
+      "daily_weather": "ERA5-Land: temperature_2m_max, temperature_2m_min, dewpoint_temperature_2m, total_precipitation_sum, u/v_component_of_wind_10m, volumetric_soil_water_layer_1",
+      "weather_representation": "summary",
+      "fixed": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density"
+      ]
+    },
+    "history_length_days": 30,
+    "anomalies": false,
+    "channels": "raw",
+    "config": {
+      "num_leaves": 31,
+      "learning_rate": 0.03
+    },
+    "best_iteration": 582,
+    "best_epoch": null,
+    "unit_key": "LightGBM|W=30|ch=raw|rep=summary|seed=0",
+    "members": null,
+    "AUPRC_2019": 0.5659960700888426,
+    "AUPRC_2019_ci95": [
+      0.5469011143131558,
+      0.5841346179238117
+    ],
+    "chance": 0.3333333333333333,
+    "AUROC_2019": 0.7055720964503089,
+    "top_candidate": "LightGBM 3-seed ensemble",
+    "top_AUPRC": 0.572682490282111,
+    "n_candidates": 30,
+    "n_within_noise": 4,
+    "rank_ensemble_AUPRC": 0.5716144838952169,
+    "rank_ensemble_significantly_best": false,
+    "rationale": "Highest 2019 AUPRC: LightGBM 3-seed ensemble (60 d, no anomalies, summary) 0.5727. 4 of 30 candidates are within its 95% bootstrap interval; the simplest of those is LightGBM with 30 d, no anomalies, summary (AUPRC 0.5660; top minus chosen +0.0067, 95% CI [-0.0003, +0.0139]). The LightGBM + LSTM rank ensemble is not significantly better than every other candidate, so it is not chosen.",
+    "note": "Chosen on 2019 validation; 2020 test year not used."
+  },
+  "when": {
+    "task": "when",
+    "task_label": "When (same place)",
+    "model": "LightGBM",
+    "inputs": {
+      "daily_weather": "ERA5-Land: temperature_2m_max, temperature_2m_min, dewpoint_temperature_2m, total_precipitation_sum, u/v_component_of_wind_10m, volumetric_soil_water_layer_1",
+      "weather_representation": "summary",
+      "fixed": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density"
+      ]
+    },
+    "history_length_days": 10,
+    "anomalies": false,
+    "channels": "raw",
+    "config": {
+      "num_leaves": 31,
+      "learning_rate": 0.03
+    },
+    "best_iteration": 187,
+    "best_epoch": null,
+    "unit_key": "LightGBM|W=10|ch=raw|rep=summary|seed=0",
+    "members": null,
+    "AUPRC_2019": 0.4902243150895259,
+    "AUPRC_2019_ci95": [
+      0.47414529894050655,
+      0.5076967961604945
+    ],
+    "chance": 0.4064814814814815,
+    "AUROC_2019": 0.5879595876317968,
+    "top_candidate": "LightGBM + LSTM rank ensemble",
+    "top_AUPRC": 0.4934496181793051,
+    "n_candidates": 24,
+    "n_within_noise": 10,
+    "rank_ensemble_AUPRC": 0.4934496181793051,
+    "rank_ensemble_significantly_best": false,
+    "rationale": "Highest 2019 AUPRC: LightGBM + LSTM rank ensemble (LightGBM (10 d, no anomalies, summary) + LSTM (10 d, no anomalies)) 0.4934. 10 of 24 candidates are within its 95% bootstrap interval; the simplest of those is LightGBM with 10 d, no anomalies, summary (AUPRC 0.4902; top minus chosen +0.0032, 95% CI [-0.0035, +0.0098]). The LightGBM + LSTM rank ensemble is not significantly better than every other candidate, so it is not chosen.",
+    "note": "Chosen on 2019 validation; 2020 test year not used."
+  }
+}
