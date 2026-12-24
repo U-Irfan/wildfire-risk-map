@@ -95,7 +95,16 @@ copied into `code/results` and `code/figures` here.
 | `e15_significance_v3.py` | best inputs vs 10 days, LSTM vs LightGBM, 3-seed ensembles | `results/significance_v3.json`, `results/seeds.json` |
 | `e16_model_choice.py` | final choice per task on 2019 (simplest within the bootstrap noise) | `results/model_choice.json`, `figures/model_choice.png`, `figures/pr_curves.png` |
 | `e17_map_oct2019.py` | October 2019 daily maps, capture rates, calibration; `--sensitivity` RF check; `--rf-csv` | `results/map_oct2019.json`, `results/map_oct2019_predictions*.csv.gz` (not in git), `figures/map_oct2019_*.png` |
-| `e18_map_shap.py` | per-cell-day top-5 SHAP input groups for the app | `results/map_oct2019_shap.json`, `results/map_oct2019_shap_top5.csv.gz` (not in git) |
+| `e18_map_shap.py` | per-cell-day top-5 SHAP input groups for the app (LightGBM, log-odds) | `results/map_oct2019_shap.json`, `results/map_oct2019_shap_top5.csv.gz` (not in git) |
+| `e19_map_shap_rf.py` | exact TreeSHAP of the random-forest map model (E17b) on all October 2019 cell-days, top-5 groups (probability units); resumable steps `--fit`, `--time`, `--reduce`, `--check-fast`, `--run`, `--assemble` | `results/map_oct2019_shap_rf.json`, `results/map_oct2019_shap_top5_rf.csv.gz` (not in git) |
+
+## Web app (`app/`)
+
+| file | what it does |
+|---|---|
+| `app/page.html` | the page source (`index.html` without its data) |
+| `app/build_app_data.py` | packs the RF and LightGBM October 2019 predictions, both models' top-5 explanations, fire starts, per-cell inputs and per-day weather into one compact JSON (base64 typed arrays) and writes `index.html` with it inlined: `python app/build_app_data.py --html ../index.html`. `--score-season` adds the weekly 2019 season days once their features are pulled; `--selftest-season` checks that path on the October inputs |
+| `app/test_app.py` | headless Playwright check of `index.html` from file:// (console errors, model switch, cell panel, zoom, keyboard) and screenshots |
 
 E13-E15 run deep and tabular models in separate processes (`--models LSTM`, `--models LightGBM RF`, then
 `--report`): in one process an LSTM epoch was about 3x slower after LightGBM / RF fits. They need
