@@ -123,7 +123,7 @@ def main():
     ax.set_ylabel("2019 AUPRC")
     ax.set_xlabel("Fires kept (with their matched no-fire samples)")
     ax.set_ylim(0.3, None)
-    ax.legend(fontsize=7, loc="upper left")
+    h, l = ax.get_legend_handles_labels()
     ax = axes[1]
     gen_keys = [k for k in out[var]["cause"]["RF"] if k.startswith("general:")]
     gen_keys = sorted(gen_keys, key=lambda k: -out[var]["cause"]["RF"][k]["n"])
@@ -137,7 +137,8 @@ def main():
     ax.set_ylabel("Share of fires in top-scored third")
     ax.set_xlabel("FOD general cause (2019 fires)")
     fig.suptitle("Where + history + block, 2019 validation", fontsize=10)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.legend(h, l, loc="lower center", ncol=5, fontsize=8)
     save_fig(fig, "size_cause")
     st = "; ".join(f"{v}: exact {out[v]['cause_join']['exact_rate']:.4f}, own FOD_ID {out[v]['cause_join']['own_id_rate']:.4f} "
                    f"(n={out[v]['cause_join']['n_fires']})" for v in out)

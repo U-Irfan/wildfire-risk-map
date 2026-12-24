@@ -1,0 +1,688 @@
+{
+  "weather only": {
+    "RF": {
+      "AUPRC": 0.4947229001165177,
+      "AUROC": 0.6551208223286512,
+      "F1": 0.5332263242375601,
+      "F1@0.5": 0.13437115936091765,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "max_depth": 15
+      },
+      "n_inputs": 70,
+      "inputs": []
+    },
+    "LightGBM": {
+      "AUPRC": 0.4825123118239018,
+      "AUROC": 0.6451587528084641,
+      "F1": 0.5283769313140584,
+      "F1@0.5": 0.1563255439161966,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "num_leaves": 63,
+        "learning_rate": 0.1
+      },
+      "n_inputs": 70,
+      "inputs": []
+    }
+  },
+  "+ vegetation": {
+    "RF": {
+      "AUPRC": 0.49926519974646066,
+      "AUROC": 0.6592271210713933,
+      "F1": 0.5331586703782544,
+      "F1@0.5": 0.17418595527657904,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "max_depth": null
+      },
+      "n_inputs": 72,
+      "inputs": [
+        "NDVI",
+        "EVI"
+      ],
+      "vs_weather only": {
+        "observed_diff": 0.00454229962994307,
+        "boot_mean_diff": 0.0044375027448611635,
+        "ci95": [
+          -0.001807710031811749,
+          0.010942346245599033
+        ],
+        "share_a_better": 0.9085,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    },
+    "LightGBM": {
+      "AUPRC": 0.4906871423130624,
+      "AUROC": 0.6538293180296906,
+      "F1": 0.530298719772404,
+      "F1@0.5": 0.22675064838829195,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "num_leaves": 63,
+        "learning_rate": 0.1
+      },
+      "n_inputs": 72,
+      "inputs": [
+        "NDVI",
+        "EVI"
+      ],
+      "vs_weather only": {
+        "observed_diff": 0.008174830489160678,
+        "boot_mean_diff": 0.008102037530776478,
+        "ci95": [
+          -0.00272904547419342,
+          0.018939614604741365
+        ],
+        "share_a_better": 0.93,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    }
+  },
+  "+ terrain": {
+    "RF": {
+      "AUPRC": 0.5305419929888541,
+      "AUROC": 0.6843065363919864,
+      "F1": 0.5516514406184118,
+      "F1@0.5": 0.2321024868123587,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "max_depth": null
+      },
+      "n_inputs": 76,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos"
+      ],
+      "vs_+ vegetation": {
+        "observed_diff": 0.03127679324239335,
+        "boot_mean_diff": 0.03120134756729209,
+        "ci95": [
+          0.022272400280096992,
+          0.040083910198903255
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    },
+    "LightGBM": {
+      "AUPRC": 0.5360121372895993,
+      "AUROC": 0.6862600339350667,
+      "F1": 0.5529824561403509,
+      "F1@0.5": 0.3049792531120332,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "num_leaves": 63,
+        "learning_rate": 0.1
+      },
+      "n_inputs": 76,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos"
+      ],
+      "vs_+ vegetation": {
+        "observed_diff": 0.04532499497653697,
+        "boot_mean_diff": 0.0450227244141175,
+        "ci95": [
+          0.031202239671853458,
+          0.05861197644933764
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    }
+  },
+  "+ population": {
+    "RF": {
+      "AUPRC": 0.5385427497272455,
+      "AUROC": 0.690982923500812,
+      "F1": 0.5533515731874145,
+      "F1@0.5": 0.24758364312267658,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "max_depth": null
+      },
+      "n_inputs": 77,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density"
+      ],
+      "vs_+ terrain": {
+        "observed_diff": 0.008000756738391401,
+        "boot_mean_diff": 0.008034310996563989,
+        "ci95": [
+          0.0010524998619383164,
+          0.014943484400054902
+        ],
+        "share_a_better": 0.987,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    },
+    "LightGBM": {
+      "AUPRC": 0.5474810125643578,
+      "AUROC": 0.6920202261300014,
+      "F1": 0.5545522949586156,
+      "F1@0.5": 0.3687439457539554,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "num_leaves": 63,
+        "learning_rate": 0.1
+      },
+      "n_inputs": 77,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density"
+      ],
+      "vs_+ terrain": {
+        "observed_diff": 0.011468875274758372,
+        "boot_mean_diff": 0.011431657530959155,
+        "ci95": [
+          0.0007921752087165834,
+          0.02157601366486076
+        ],
+        "share_a_better": 0.983,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    }
+  },
+  "+ WUI block": {
+    "RF": {
+      "AUPRC": 0.5612071989333911,
+      "AUROC": 0.7056715147804339,
+      "F1": 0.5598006644518273,
+      "F1@0.5": 0.3040227839088644,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "max_depth": null
+      },
+      "n_inputs": 80,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density",
+        "housing_density",
+        "block_area",
+        "vegetation_pc"
+      ],
+      "vs_+ population": {
+        "observed_diff": 0.02266444920614563,
+        "boot_mean_diff": 0.022784997865300704,
+        "ci95": [
+          0.014980426640384376,
+          0.030537663442491165
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    },
+    "LightGBM": {
+      "AUPRC": 0.5676108101567431,
+      "AUROC": 0.7148284826251421,
+      "F1": 0.5734265734265734,
+      "F1@0.5": 0.4082876294942108,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "num_leaves": 63,
+        "learning_rate": 0.1
+      },
+      "n_inputs": 80,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density",
+        "housing_density",
+        "block_area",
+        "vegetation_pc"
+      ],
+      "vs_+ population": {
+        "observed_diff": 0.0201297975923852,
+        "boot_mean_diff": 0.02021212552127412,
+        "ci95": [
+          0.00920713111173529,
+          0.031916177531460393
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    }
+  },
+  "+ fire history": {
+    "RF": {
+      "AUPRC": 0.6441441527173397,
+      "AUROC": 0.7590945460017331,
+      "F1": 0.600864824215078,
+      "F1@0.5": 0.47151995126408774,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "max_depth": 15
+      },
+      "n_inputs": 84,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density",
+        "housing_density",
+        "block_area",
+        "vegetation_pc",
+        "past_fires_1km",
+        "past_fires_5km",
+        "past_fires_10km",
+        "nearest_past_fire_km"
+      ],
+      "vs_+ WUI block": {
+        "observed_diff": 0.08293695378394861,
+        "boot_mean_diff": 0.08291195667870878,
+        "ci95": [
+          0.0656318948138734,
+          0.09985710007894866
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    },
+    "LightGBM": {
+      "AUPRC": 0.6527666422021484,
+      "AUROC": 0.7633212779095169,
+      "F1": 0.6066666666666667,
+      "F1@0.5": 0.5105293113261241,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "num_leaves": 63,
+        "learning_rate": 0.1
+      },
+      "n_inputs": 84,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density",
+        "housing_density",
+        "block_area",
+        "vegetation_pc",
+        "past_fires_1km",
+        "past_fires_5km",
+        "past_fires_10km",
+        "nearest_past_fire_km"
+      ],
+      "vs_+ WUI block": {
+        "observed_diff": 0.08515583204540556,
+        "boot_mean_diff": 0.08521154100740577,
+        "ci95": [
+          0.06882612430883317,
+          0.10189658815330009
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    }
+  },
+  "+ WUI class": {
+    "RF": {
+      "AUPRC": 0.6446367155839523,
+      "AUROC": 0.7595337301072534,
+      "F1": 0.6035023041474654,
+      "F1@0.5": 0.4769183735860593,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "max_depth": 15
+      },
+      "n_inputs": 86,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density",
+        "housing_density",
+        "block_area",
+        "vegetation_pc",
+        "past_fires_1km",
+        "past_fires_5km",
+        "past_fires_10km",
+        "nearest_past_fire_km",
+        "wui_intermix",
+        "wui_interface"
+      ],
+      "vs_+ fire history": {
+        "observed_diff": 0.0004925628666125892,
+        "boot_mean_diff": 0.00048265376936904595,
+        "ci95": [
+          -0.0018964974588997403,
+          0.0028988080331177482
+        ],
+        "share_a_better": 0.654,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    },
+    "LightGBM": {
+      "AUPRC": 0.6518796826758231,
+      "AUROC": 0.7626323026551335,
+      "F1": 0.6045228902371759,
+      "F1@0.5": 0.5107587768969423,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "num_leaves": 63,
+        "learning_rate": 0.1
+      },
+      "n_inputs": 86,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density",
+        "housing_density",
+        "block_area",
+        "vegetation_pc",
+        "past_fires_1km",
+        "past_fires_5km",
+        "past_fires_10km",
+        "nearest_past_fire_km",
+        "wui_intermix",
+        "wui_interface"
+      ],
+      "vs_+ fire history": {
+        "observed_diff": -0.0008869595263254482,
+        "boot_mean_diff": -0.0009191846536849543,
+        "ci95": [
+          -0.0048596219050163255,
+          0.002849381857701289
+        ],
+        "share_a_better": 0.3295,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    }
+  },
+  "conditions + GRIDMET": {
+    "RF": {
+      "AUPRC": 0.5263363650473766,
+      "AUROC": 0.6822738570264787,
+      "F1": 0.5458096013018714,
+      "F1@0.5": 0.19743490089389817,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "max_depth": 15
+      },
+      "n_inputs": 147,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density"
+      ],
+      "vs_+ population": {
+        "observed_diff": -0.012206384679869009,
+        "boot_mean_diff": -0.012126938493012454,
+        "ci95": [
+          -0.02153415744003149,
+          -0.0029329150733383236
+        ],
+        "share_a_better": 0.006,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    },
+    "LightGBM": {
+      "AUPRC": 0.5481483148409244,
+      "AUROC": 0.6983810793841875,
+      "F1": 0.5591065292096219,
+      "F1@0.5": 0.3213182286302781,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "num_leaves": 63,
+        "learning_rate": 0.1
+      },
+      "n_inputs": 147,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density"
+      ],
+      "vs_+ population": {
+        "observed_diff": 0.0006673022765665282,
+        "boot_mean_diff": 0.0008220504010140095,
+        "ci95": [
+          -0.009197792192336615,
+          0.011366966548685182
+        ],
+        "share_a_better": 0.561,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    }
+  },
+  "full + GRIDMET": {
+    "RF": {
+      "AUPRC": 0.6365949734816344,
+      "AUROC": 0.7556245557048791,
+      "F1": 0.60161113145368,
+      "F1@0.5": 0.44649094950778023,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "max_depth": 15
+      },
+      "n_inputs": 154,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density",
+        "housing_density",
+        "block_area",
+        "vegetation_pc",
+        "past_fires_1km",
+        "past_fires_5km",
+        "past_fires_10km",
+        "nearest_past_fire_km"
+      ],
+      "vs_+ fire history": {
+        "observed_diff": -0.0075491792357050835,
+        "boot_mean_diff": -0.007592701578076198,
+        "ci95": [
+          -0.012076610220034084,
+          -0.002937883962773045
+        ],
+        "share_a_better": 0.002,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    },
+    "LightGBM": {
+      "AUPRC": 0.6566016854514269,
+      "AUROC": 0.7663238567670362,
+      "F1": 0.6106750392464678,
+      "F1@0.5": 0.5120828538550057,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "num_leaves": 63,
+        "learning_rate": 0.1
+      },
+      "n_inputs": 154,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density",
+        "housing_density",
+        "block_area",
+        "vegetation_pc",
+        "past_fires_1km",
+        "past_fires_5km",
+        "past_fires_10km",
+        "nearest_past_fire_km"
+      ],
+      "vs_+ fire history": {
+        "observed_diff": 0.0038350432492784137,
+        "boot_mean_diff": 0.00383279451056674,
+        "ci95": [
+          -0.0008230604134310232,
+          0.008424633315515549
+        ],
+        "share_a_better": 0.948,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    }
+  },
+  "GRIDMET instead of ERA5 (full)": {
+    "RF": {
+      "AUPRC": 0.6421752498563336,
+      "AUROC": 0.7583413328075301,
+      "F1": 0.5998193315266486,
+      "F1@0.5": 0.45428840716305374,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "max_depth": 15
+      },
+      "n_inputs": 84,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density",
+        "housing_density",
+        "block_area",
+        "vegetation_pc",
+        "past_fires_1km",
+        "past_fires_5km",
+        "past_fires_10km",
+        "nearest_past_fire_km"
+      ],
+      "vs_+ fire history": {
+        "observed_diff": -0.001968902861006261,
+        "boot_mean_diff": -0.0020347267316822774,
+        "ci95": [
+          -0.007308567434776228,
+          0.0035202440627299754
+        ],
+        "share_a_better": 0.2285,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    },
+    "LightGBM": {
+      "AUPRC": 0.657581099612533,
+      "AUROC": 0.7675858884086322,
+      "F1": 0.6114242765877489,
+      "F1@0.5": 0.5105895821408128,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "best_config": {
+        "num_leaves": 63,
+        "learning_rate": 0.1
+      },
+      "n_inputs": 84,
+      "inputs": [
+        "NDVI",
+        "EVI",
+        "elevation",
+        "slope",
+        "aspect_sin",
+        "aspect_cos",
+        "population_density",
+        "housing_density",
+        "block_area",
+        "vegetation_pc",
+        "past_fires_1km",
+        "past_fires_5km",
+        "past_fires_10km",
+        "nearest_past_fire_km"
+      ],
+      "vs_+ fire history": {
+        "observed_diff": 0.004814457410384443,
+        "boot_mean_diff": 0.004732333273798515,
+        "ci95": [
+          -0.0010762823350673161,
+          0.010521195062689667
+        ],
+        "share_a_better": 0.945,
+        "n_boot": 2000,
+        "n_groups": 2195
+      }
+    }
+  }
+}
