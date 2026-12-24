@@ -1,27 +1,27 @@
 {
   "where_hist": {
     "AUPRC": {
-      "LightGBM best": 0.6591976428410106,
+      "LightGBM best": 0.6595678822049253,
       "LightGBM 10d raw": 0.6526401774882739,
-      "RF best": 0.6475412009214143,
+      "RF best": 0.6483671969093381,
       "RF 10d raw": 0.6450828512812857,
       "LSTM best": 0.6430343608260941,
       "LSTM 10d raw": 0.6423279262548487,
       "LSTM 3-seed mean": 0.6438041357724585,
-      "LightGBM 3-seed ensemble": 0.6594864741537689
+      "LightGBM 3-seed ensemble": 0.661960394886665
     },
     "AUPRC_ci95": {
       "LightGBM best": [
-        0.642859170098058,
-        0.6757200578773246
+        0.6431855901382972,
+        0.6762575223390258
       ],
       "LightGBM 10d raw": [
         0.6361544590729105,
         0.6695157995841629
       ],
       "RF best": [
-        0.6306649528254424,
-        0.6647745679433026
+        0.6313545507015913,
+        0.6655369331868368
       ],
       "RF 10d raw": [
         0.6279750092313394,
@@ -40,8 +40,8 @@
         0.6613980711566958
       ],
       "LightGBM 3-seed ensemble": [
-        0.6428711752212719,
-        0.6764312787880434
+        0.6456001571434361,
+        0.6787714262989873
       ]
     },
     "best": {
@@ -50,8 +50,8 @@
         "desc": "30 d, no anomalies, summary"
       },
       "RF": {
-        "key": "RF|W=10|ch=raw|rep=summary|seed=0",
-        "desc": "10 d, no anomalies, summary"
+        "key": "RF|W=30|ch=raw|rep=summary|seed=0",
+        "desc": "30 d, no anomalies, summary"
       },
       "LSTM": {
         "key": "LSTM|W=60|ch=raw|rep=raw|seed=0",
@@ -72,23 +72,23 @@
     },
     "diffs": {
       "LightGBM best - LightGBM 10d raw": {
-        "observed_diff": 0.006557465352736713,
-        "boot_mean_diff": 0.006545346050339152,
+        "observed_diff": 0.006927704716651495,
+        "boot_mean_diff": 0.006908113885372943,
         "ci95": [
-          0.0022662205190676216,
-          0.010558964531735384
+          0.0031511213188965604,
+          0.010746434273588162
         ],
-        "share_a_better": 0.999,
+        "share_a_better": 1.0,
         "n_boot": 2000
       },
       "RF best - RF 10d raw": {
-        "observed_diff": 0.0024583496401285876,
-        "boot_mean_diff": 0.0024182894260097896,
+        "observed_diff": 0.003284345628052354,
+        "boot_mean_diff": 0.0032039350659820833,
         "ci95": [
-          -0.0006603042527656561,
-          0.005560550536143729
+          -0.00013117394789359798,
+          0.00660647826158131
         ],
-        "share_a_better": 0.935,
+        "share_a_better": 0.97,
         "n_boot": 2000
       },
       "LSTM best - LSTM 10d raw": {
@@ -102,21 +102,21 @@
         "n_boot": 2000
       },
       "LSTM best - LightGBM best": {
-        "observed_diff": -0.016163282014916458,
-        "boot_mean_diff": -0.0160540022947413,
+        "observed_diff": -0.01653352137883124,
+        "boot_mean_diff": -0.01641677012977509,
         "ci95": [
-          -0.023827447058404977,
-          -0.00830686933941635
+          -0.02412808640937519,
+          -0.008733729835624796
         ],
         "share_a_better": 0.0,
         "n_boot": 2000
       },
       "LSTM 3-seed mean - LightGBM 3-seed ensemble": {
-        "observed_diff": -0.01568233838131039,
-        "boot_mean_diff": -0.015570078053145461,
+        "observed_diff": -0.018156259114206486,
+        "boot_mean_diff": -0.0180833294162574,
         "ci95": [
-          -0.022269728931797433,
-          -0.009029578512231578
+          -0.024865712851468637,
+          -0.011234262756107073
         ],
         "share_a_better": 0.0,
         "n_boot": 2000
@@ -132,40 +132,40 @@
         "n_boot": 2000
       },
       "LightGBM 3-seed ensemble - LightGBM best": {
-        "observed_diff": 0.00028883131275836416,
-        "boot_mean_diff": 0.00027204490438612105,
+        "observed_diff": 0.002392512681739678,
+        "boot_mean_diff": 0.0024225284324642694,
         "ci95": [
-          -0.002795941264823723,
-          0.0032782752242068404
+          -0.0008353871589411976,
+          0.005567627626703092
         ],
-        "share_a_better": 0.575,
+        "share_a_better": 0.931,
         "n_boot": 2000
       }
     }
   },
   "where": {
     "AUPRC": {
-      "LightGBM best": 0.5680774956507465,
+      "LightGBM best": 0.5679953514618685,
       "LightGBM 10d raw": 0.5507512818237064,
-      "RF best": 0.560166563356286,
+      "RF best": 0.5569206859478054,
       "RF 10d raw": 0.5427331364441617,
       "LSTM best": 0.5505444528834492,
       "LSTM 10d raw": 0.539658355903401,
       "LSTM 3-seed mean": 0.5544199983716871,
-      "LightGBM 3-seed ensemble": 0.572682490282111
+      "LightGBM 3-seed ensemble": 0.571967349178324
     },
     "AUPRC_ci95": {
       "LightGBM best": [
-        0.5497713168722066,
-        0.5871870960891404
+        0.5494988487774883,
+        0.5873054347229644
       ],
       "LightGBM 10d raw": [
         0.5313323034727977,
         0.569931532223873
       ],
       "RF best": [
-        0.5413443355619998,
-        0.5790029447778615
+        0.5380870446741903,
+        0.5760812680756089
       ],
       "RF 10d raw": [
         0.523947819762543,
@@ -184,8 +184,8 @@
         0.5736258972433348
       ],
       "LightGBM 3-seed ensemble": [
-        0.554472053031788,
-        0.5915880327049953
+        0.5536394900344399,
+        0.5907271768683885
       ]
     },
     "best": {
@@ -216,23 +216,23 @@
     },
     "diffs": {
       "LightGBM best - LightGBM 10d raw": {
-        "observed_diff": 0.017326213827040138,
-        "boot_mean_diff": 0.01721886960256215,
+        "observed_diff": 0.017244069638162163,
+        "boot_mean_diff": 0.01711733783635971,
         "ci95": [
-          0.006578895054814471,
-          0.02797305416890943
+          0.006955950191687871,
+          0.027982510708115294
         ],
         "share_a_better": 0.9995,
         "n_boot": 2000
       },
       "RF best - RF 10d raw": {
-        "observed_diff": 0.01743342691212435,
-        "boot_mean_diff": 0.0173453713509159,
+        "observed_diff": 0.01418754950364376,
+        "boot_mean_diff": 0.014163946837177385,
         "ci95": [
-          0.007336302291674665,
-          0.028196840415195674
+          0.0038667077475360414,
+          0.024874799721202254
         ],
-        "share_a_better": 0.9995,
+        "share_a_better": 0.997,
         "n_boot": 2000
       },
       "LSTM best - LSTM 10d raw": {
@@ -246,23 +246,23 @@
         "n_boot": 2000
       },
       "LSTM best - LightGBM best": {
-        "observed_diff": -0.01753304276729728,
-        "boot_mean_diff": -0.01736800584492407,
+        "observed_diff": -0.017450898578419305,
+        "boot_mean_diff": -0.017266474078721623,
         "ci95": [
-          -0.029739325645801833,
-          -0.005817753651795655
+          -0.02949949755645359,
+          -0.00561090309263403
         ],
-        "share_a_better": 0.0005,
+        "share_a_better": 0.002,
         "n_boot": 2000
       },
       "LSTM 3-seed mean - LightGBM 3-seed ensemble": {
-        "observed_diff": -0.01826249191042395,
-        "boot_mean_diff": -0.01807555674268181,
+        "observed_diff": -0.01754735080663694,
+        "boot_mean_diff": -0.017325259550113527,
         "ci95": [
-          -0.02941861060718762,
-          -0.006744505241461991
+          -0.028804780506861694,
+          -0.0063432198111245865
         ],
-        "share_a_better": 0.0005,
+        "share_a_better": 0.0,
         "n_boot": 2000
       },
       "LSTM 3-seed mean - LSTM best": {
@@ -276,40 +276,40 @@
         "n_boot": 2000
       },
       "LightGBM 3-seed ensemble - LightGBM best": {
-        "observed_diff": 0.004604994631364545,
-        "boot_mean_diff": 0.004615081256309674,
+        "observed_diff": 0.003971997716455511,
+        "boot_mean_diff": 0.003966315829943832,
         "ci95": [
-          -0.0005899606522838053,
-          0.00982504085031058
+          -0.0008178353664338139,
+          0.00872031443424492
         ],
-        "share_a_better": 0.955,
+        "share_a_better": 0.9465,
         "n_boot": 2000
       }
     }
   },
   "when": {
     "AUPRC": {
-      "LightGBM best": 0.4902243150895259,
+      "LightGBM best": 0.4870959731041349,
       "LightGBM 10d raw": 0.4831591173017966,
-      "RF best": 0.4871150794576481,
+      "RF best": 0.48545116594534404,
       "RF 10d raw": 0.48202474984107135,
       "LSTM best": 0.48920416088612373,
       "LSTM 10d raw": 0.48920416088612373,
       "LSTM 3-seed mean": 0.49302988575126655,
-      "LightGBM 3-seed ensemble": 0.487670673394419
+      "LightGBM 3-seed ensemble": 0.48866447957395465
     },
     "AUPRC_ci95": {
       "LightGBM best": [
-        0.47414529894050655,
-        0.5076967961604945
+        0.47143229207103415,
+        0.5036516100171052
       ],
       "LightGBM 10d raw": [
         0.46757580490307055,
         0.5000808897367911
       ],
       "RF best": [
-        0.4712369186268728,
-        0.5048429595452102
+        0.4693798215526153,
+        0.5028701563233099
       ],
       "RF 10d raw": [
         0.4664412322080667,
@@ -328,14 +328,14 @@
         0.5101872504273628
       ],
       "LightGBM 3-seed ensemble": [
-        0.4718027342725132,
-        0.5054278510163903
+        0.4728817610359876,
+        0.5054143397903701
       ]
     },
     "best": {
       "LightGBM": {
-        "key": "LightGBM|W=10|ch=raw|rep=summary|seed=0",
-        "desc": "10 d, no anomalies, summary"
+        "key": "LightGBM|W=60|ch=raw|rep=summary|seed=0",
+        "desc": "60 d, no anomalies, summary"
       },
       "RF": {
         "key": "RF|W=10|ch=raw|rep=summary|seed=0",
@@ -353,30 +353,30 @@
         "LSTM|W=10|ch=raw|rep=raw|seed=2"
       ],
       "LightGBM 3-seed ensemble": [
-        "LightGBM|W=10|ch=raw|rep=summary|seed=0|bag",
-        "LightGBM|W=10|ch=raw|rep=summary|seed=1|bag",
-        "LightGBM|W=10|ch=raw|rep=summary|seed=2|bag"
+        "LightGBM|W=60|ch=raw|rep=summary|seed=0|bag",
+        "LightGBM|W=60|ch=raw|rep=summary|seed=1|bag",
+        "LightGBM|W=60|ch=raw|rep=summary|seed=2|bag"
       ]
     },
     "diffs": {
       "LightGBM best - LightGBM 10d raw": {
-        "observed_diff": 0.007065197787729294,
-        "boot_mean_diff": 0.007242197884312376,
+        "observed_diff": 0.003936855802338268,
+        "boot_mean_diff": 0.003985100106019408,
         "ci95": [
-          -0.0036546030548595633,
-          0.0186597563769371
+          -0.00846842570048981,
+          0.016131351416660274
         ],
-        "share_a_better": 0.898,
+        "share_a_better": 0.7415,
         "n_boot": 2000
       },
       "RF best - RF 10d raw": {
-        "observed_diff": 0.005090329616576739,
-        "boot_mean_diff": 0.004964034123793084,
+        "observed_diff": 0.0034264161042726893,
+        "boot_mean_diff": 0.003262504792578972,
         "ci95": [
-          -0.0034347839087324914,
-          0.013811424864106336
+          -0.005613104737628452,
+          0.012650936120326887
         ],
-        "share_a_better": 0.874,
+        "share_a_better": 0.759,
         "n_boot": 2000
       },
       "LSTM best - LSTM 10d raw": {
@@ -390,23 +390,23 @@
         "n_boot": 2000
       },
       "LSTM best - LightGBM best": {
-        "observed_diff": -0.0010201542034021793,
-        "boot_mean_diff": -0.0011187284402858326,
+        "observed_diff": 0.002108187781988846,
+        "boot_mean_diff": 0.002138369338007134,
         "ci95": [
-          -0.01314116149887894,
-          0.010254143180313362
+          -0.01016333983961261,
+          0.01464850267669531
         ],
-        "share_a_better": 0.4315,
+        "share_a_better": 0.628,
         "n_boot": 2000
       },
       "LSTM 3-seed mean - LightGBM 3-seed ensemble": {
-        "observed_diff": 0.005359212356847554,
-        "boot_mean_diff": 0.0054981995289360526,
+        "observed_diff": 0.0043654061773119035,
+        "boot_mean_diff": 0.004543551072259193,
         "ci95": [
-          -0.005256495193776202,
-          0.01593052749408782
+          -0.0063618737648518785,
+          0.015422139188387297
         ],
-        "share_a_better": 0.8595,
+        "share_a_better": 0.785,
         "n_boot": 2000
       },
       "LSTM 3-seed mean - LSTM best": {
@@ -420,13 +420,13 @@
         "n_boot": 2000
       },
       "LightGBM 3-seed ensemble - LightGBM best": {
-        "observed_diff": -0.002553641695106912,
-        "boot_mean_diff": -0.002595742378090455,
+        "observed_diff": 0.0015685064698197637,
+        "boot_mean_diff": 0.0016160038568793706,
         "ci95": [
-          -0.008685510840969666,
-          0.003661655227398658
+          -0.005545976977669574,
+          0.008707936311934165
         ],
-        "share_a_better": 0.212,
+        "share_a_better": 0.6825,
         "n_boot": 2000
       }
     }

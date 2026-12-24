@@ -18,7 +18,16 @@ itself) plus fixed inputs:
   (`HUDEN2010`, or `HUDEN2020` for 2020 samples), wildland vegetation share
   (`VEG2011PC` / `VEG2019PC`), WUI class (`WUIFLAG2010` / `WUIFLAG2020`: intermix
   or interface) and block area (km2, EPSG:5070). Built by
-  `python -m wildfire.blocks` into `data/block_features.csv`.
+  `python -m wildfire.blocks` into `data/block_features.csv`. **But the models
+  read `data/history_features.csv`, where every `samples_all` row (2012-2020,
+  2020 test rows included) is copied from the original pipeline's file, which
+  used the 2010 map (`HUDEN2010` / `VEG2011PC`) for every year.** So the 2020
+  where-task rows carry 2010-map block values (they equal the rebuilt
+  2020-map values for only about 25% of rows); only rows outside `samples_all`
+  (same-place controls, map cells) dated 2020 would get the 2020 map. The
+  'when' task does not use block inputs, so this mismatch cannot reach it.
+  The 2020 test keeps the original (2010-map) values, as frozen in
+  `results/test_protocol.json`.
 - `python -m wildfire.history` then writes `data/history_features.csv`, the extra
   inputs the models read: `housing_density`, `block_area` (both log1p),
   `vegetation_pc`, `past_fires_1km/5km/10km`, `nearest_past_fire_km` (log1p), the
@@ -63,7 +72,7 @@ copied into `code/results` and `code/figures` here.
 | `config.py` | paths, input lists, input groups, figure style and colours |
 | `history.py` | fire-history inputs from FOD (BallTree, haversine); `python -m wildfire.history` |
 | `blocks.py` | WUI block inputs from the SILVIS block geodatabase; `python -m wildfire.blocks` |
-| `build_samples.py` | new sample files with the original sampling rules: CA 2001-2011 (decade-matched WUI map), season-long 2019 map cells, western states from `pc_run/export_blocks.py` outputs; rolling 10-year fire history (`history_rolling.csv`) and block inputs for them. Test: `python -m pytest -q tests/test_build_samples.py` |
+| `build_samples.py` | new sample files with the original sampling rules: CA 2001-2011 (decade-matched WUI map), season-long 2019 map cells, western states from `pc_run/export_blocks.py` outputs; rolling 10-year fire history (`history_rolling.csv`; same-place controls use their case fire's date) and block inputs for them. Tests: `python -m pytest -q tests/` |
 | `data.py` | loading, 2020 lock, clip to 0.1-99.9 percentiles and standardise on training rows (one scaling per daily variable across its 10 days), missing -> 0, arrays for flat and sequence models |
 | `models.py` | logistic regression, random forest, LightGBM, and LSTM / GRU / temporal CNN / Transformer (PyTorch) with a shared head and training loop |
 | `evaluate.py` | AUPRC, AUROC, best-threshold F1, top-third recall, paired cluster bootstrap over `pair_id` groups |
@@ -94,9 +103,13 @@ copied into `code/results` and `code/figures` here.
 | `e14_anomalies.py` | weather against the 1991-2020 normal (anomalies) | `results/anomalies.json`, `figures/anomalies.png` |
 | `e15_significance_v3.py` | best inputs vs 10 days, LSTM vs LightGBM, 3-seed ensembles | `results/significance_v3.json`, `results/seeds.json` |
 | `e16_model_choice.py` | final choice per task on 2019 (simplest within the bootstrap noise) | `results/model_choice.json`, `figures/model_choice.png`, `figures/pr_curves.png` |
-| `e17_map_oct2019.py` | October 2019 daily maps, capture rates, calibration; `--sensitivity` RF check; `--rf-csv` | `results/map_oct2019.json`, `results/map_oct2019_predictions*.csv.gz` (not in git), `figures/map_oct2019_*.png` |
+| `e17_map_oct2019.py` | October 2019 daily maps, capture rates, calibration; `--sensitivity` RF check (map RF = E16 rule restricted to RF: simplest within the noise of the best 2019 RF); `--rf-csv` | `results/map_oct2019.json`, `results/map_oct2019_predictions*.csv.gz` (not in git), `figures/map_oct2019_*.png` |
 | `e18_map_shap.py` | per-cell-day top-5 SHAP input groups for the app (LightGBM, log-odds) | `results/map_oct2019_shap.json`, `results/map_oct2019_shap_top5.csv.gz` (not in git) |
 | `e19_map_shap_rf.py` | exact TreeSHAP of the random-forest map model (E17b) on all October 2019 cell-days, top-5 groups (probability units); resumable steps `--fit`, `--time`, `--reduce`, `--check-fast`, `--run`, `--assemble` | `results/map_oct2019_shap_rf.json`, `results/map_oct2019_shap_top5_rf.csv.gz` (not in git) |
+| `e20_when_within_pair.py` | 'when' scored within pairs (fire vs its own controls): concordance, 2-control AUPRC / AUROC, case-crossover conditional logistic regression (odds ratios per sd) | `results/when_within_pair.json`, `figures/when_within_pair.png` |
+| `e21_repeat_locations_v4.py` | 2019 scores without fires near an earlier fire (1992-2011 FOD / 2012-2018 training fires; 1-250 m; fires-only and symmetric removal vs random removal) and the fire-history gain on each subset | `results/repeat_locations_v4.json`, `figures/repeat_locations.png` |
+| `e22_week_bootstrap.py` | key differences with a fire-week block bootstrap next to the pair bootstrap; map with 7-day blocks | `results/week_bootstrap.json` |
+| `test_protocol.py` | freezes the 2020 test (models, training rows, metrics, strict de-duplication rule, prespecified comparisons) before any 2020 scoring | `results/test_protocol.json` |
 
 ## Web app (`app/`)
 
@@ -131,6 +144,34 @@ chosen settings from `results/reproduction.json`, `lightgbm.json` and
 `deep.json`, so run E0-E2 first.
 
 ## Protocol notes
+
+- Sampling rules of the existing 2012-2020 files (recovered from the files;
+  see `wildfire/build_samples.py`), and two differences between the tasks:
+  - where task (`samples_all.csv`): a no-fire place is rejected if a **WUI**
+    fire (the sampled fires only) lies in the same 0.1-degree box keyed by
+    `round(lat, 1), round(lon, 1)` within +-3 days. Non-WUI fires do not block
+    it (5.4% of no-fire rows have a non-WUI California fire in the box +-3 d).
+  - when task (`samples_xover.csv`): a d-7 / d+7 control is dropped if **any**
+    California FOD fire lies in the box keyed by `floor(lat / 0.1), floor(lon / 0.1)`
+    within +-3 days. This drops more controls in busy boxes, so the share of
+    fires varies by place (see E20).
+  - housing-density bands (10 bins, deciles of the housing density of the
+    fires' blocks) were cut using **all 2012-2020 fires, 2020 included**. This
+    touches only the sampling design (which band a no-fire place is drawn
+    from), never a model input or a score, but it is a use of 2020 fire
+    locations at design time.
+  - 2 val controls are dated January 2020 and 16 train controls January 2019
+    (a control keeps its fire's split across New Year).
+- Weather summary features (`longhist.summary`): days run oldest -> newest;
+  `rain_days_since_wet` = days since the most recent day with >= 1 mm (0 if
+  day d-1 was wet, W if none). Before v4 it was reversed (review F6); every
+  summary-feature result was re-run (RESULTS.md, "v4 fixes").
+- Rolling 10-year fire history (`history_rolling.csv`, not used by any
+  experiment yet): same-place controls take the history at their case fire's
+  date, so a d+7 control cannot count its own fire (review F5).
+- The 1991-2020 climatology used for the anomaly inputs (E14) includes 2019
+  and 2020 days (also days on and after each sample date). Anomalies were not
+  chosen, so no headline uses it; use a 1991-2018 normal if they are revisited.
 
 - Model selection uses 2019 everywhere: C for LR, depth for RF, config and
   number of trees for LightGBM, config and best epoch for the deep models. The

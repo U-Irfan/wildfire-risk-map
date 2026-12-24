@@ -27,27 +27,27 @@
     "anomalies": false,
     "channels": "raw",
     "config": {
-      "num_leaves": 31,
+      "num_leaves": 63,
       "learning_rate": 0.03
     },
-    "best_iteration": 595,
+    "best_iteration": 295,
     "best_epoch": null,
     "unit_key": "LightGBM|W=30|ch=raw|rep=summary|seed=0",
     "members": null,
-    "AUPRC_2019": 0.6591976428410106,
+    "AUPRC_2019": 0.6595678822049253,
     "AUPRC_2019_ci95": [
-      0.642859170098058,
-      0.6757200578773246
+      0.6431855901382972,
+      0.6762575223390258
     ],
     "chance": 0.3333333333333333,
-    "AUROC_2019": 0.7674025145158027,
+    "AUROC_2019": 0.7682081350760944,
     "top_candidate": "LightGBM 3-seed ensemble",
-    "top_AUPRC": 0.6594864741537689,
-    "n_candidates": 28,
-    "n_within_noise": 6,
-    "rank_ensemble_AUPRC": 0.6567498193154208,
+    "top_AUPRC": 0.661960394886665,
+    "n_candidates": 30,
+    "n_within_noise": 3,
+    "rank_ensemble_AUPRC": 0.656929904308418,
     "rank_ensemble_significantly_best": false,
-    "rationale": "Highest 2019 AUPRC: LightGBM 3-seed ensemble (30 d, no anomalies, summary) 0.6595. 6 of 28 candidates are within its 95% bootstrap interval; the simplest of those is LightGBM with 30 d, no anomalies, summary (AUPRC 0.6592; top minus chosen +0.0003, 95% CI [-0.0028, +0.0033]). The LightGBM + LSTM rank ensemble is not significantly better than every other candidate, so it is not chosen.",
+    "rationale": "Highest 2019 AUPRC: LightGBM 3-seed ensemble (30 d, no anomalies, summary) 0.6620. 3 of 30 candidates are within its 95% bootstrap interval; the simplest of those is LightGBM with 30 d, no anomalies, summary (AUPRC 0.6596; top minus chosen +0.0024, 95% CI [-0.0008, +0.0056]). The LightGBM + LSTM rank ensemble is not significantly better than every other candidate, so it is not chosen.",
     "note": "Chosen on 2019 validation; 2020 test year not used."
   },
   "where": {
@@ -67,31 +67,31 @@
         "population_density"
       ]
     },
-    "history_length_days": 30,
+    "history_length_days": 60,
     "anomalies": false,
     "channels": "raw",
     "config": {
-      "num_leaves": 31,
+      "num_leaves": 63,
       "learning_rate": 0.03
     },
-    "best_iteration": 582,
+    "best_iteration": 136,
     "best_epoch": null,
-    "unit_key": "LightGBM|W=30|ch=raw|rep=summary|seed=0",
+    "unit_key": "LightGBM|W=60|ch=raw|rep=summary|seed=0",
     "members": null,
-    "AUPRC_2019": 0.5659960700888426,
+    "AUPRC_2019": 0.5679953514618685,
     "AUPRC_2019_ci95": [
-      0.5469011143131558,
-      0.5841346179238117
+      0.5494988487774883,
+      0.5873054347229644
     ],
     "chance": 0.3333333333333333,
-    "AUROC_2019": 0.7055720964503089,
+    "AUROC_2019": 0.7084047924201307,
     "top_candidate": "LightGBM 3-seed ensemble",
-    "top_AUPRC": 0.572682490282111,
+    "top_AUPRC": 0.571967349178324,
     "n_candidates": 30,
-    "n_within_noise": 4,
-    "rank_ensemble_AUPRC": 0.5716144838952169,
+    "n_within_noise": 3,
+    "rank_ensemble_AUPRC": 0.5716319226765862,
     "rank_ensemble_significantly_best": false,
-    "rationale": "Highest 2019 AUPRC: LightGBM 3-seed ensemble (60 d, no anomalies, summary) 0.5727. 4 of 30 candidates are within its 95% bootstrap interval; the simplest of those is LightGBM with 30 d, no anomalies, summary (AUPRC 0.5660; top minus chosen +0.0067, 95% CI [-0.0003, +0.0139]). The LightGBM + LSTM rank ensemble is not significantly better than every other candidate, so it is not chosen.",
+    "rationale": "Highest 2019 AUPRC: LightGBM 3-seed ensemble (60 d, no anomalies, summary) 0.5720. 3 of 30 candidates are within its 95% bootstrap interval; the simplest of those is LightGBM with 60 d, no anomalies, summary (AUPRC 0.5680; top minus chosen +0.0040, 95% CI [-0.0008, +0.0087]). The LightGBM + LSTM rank ensemble is not significantly better than every other candidate, so it is not chosen.",
     "note": "Chosen on 2019 validation; 2020 test year not used."
   },
   "when": {
@@ -115,27 +115,27 @@
     "anomalies": false,
     "channels": "raw",
     "config": {
-      "num_leaves": 31,
+      "num_leaves": 63,
       "learning_rate": 0.03
     },
-    "best_iteration": 187,
+    "best_iteration": 154,
     "best_epoch": null,
     "unit_key": "LightGBM|W=10|ch=raw|rep=summary|seed=0",
     "members": null,
-    "AUPRC_2019": 0.4902243150895259,
+    "AUPRC_2019": 0.486538524257926,
     "AUPRC_2019_ci95": [
-      0.47414529894050655,
-      0.5076967961604945
+      0.4708565502364534,
+      0.5038500497731166
     ],
     "chance": 0.4064814814814815,
-    "AUROC_2019": 0.5879595876317968,
+    "AUROC_2019": 0.5840155082285295,
     "top_candidate": "LightGBM + LSTM rank ensemble",
-    "top_AUPRC": 0.4934496181793051,
-    "n_candidates": 24,
-    "n_within_noise": 10,
-    "rank_ensemble_AUPRC": 0.4934496181793051,
+    "top_AUPRC": 0.4951012218534232,
+    "n_candidates": 26,
+    "n_within_noise": 9,
+    "rank_ensemble_AUPRC": 0.4951012218534232,
     "rank_ensemble_significantly_best": false,
-    "rationale": "Highest 2019 AUPRC: LightGBM + LSTM rank ensemble (LightGBM (10 d, no anomalies, summary) + LSTM (10 d, no anomalies)) 0.4934. 10 of 24 candidates are within its 95% bootstrap interval; the simplest of those is LightGBM with 10 d, no anomalies, summary (AUPRC 0.4902; top minus chosen +0.0032, 95% CI [-0.0035, +0.0098]). The LightGBM + LSTM rank ensemble is not significantly better than every other candidate, so it is not chosen.",
+    "rationale": "Highest 2019 AUPRC: LightGBM + LSTM rank ensemble (LightGBM (60 d, no anomalies, summary) + LSTM (10 d, no anomalies)) 0.4951. 9 of 26 candidates are within its 95% bootstrap interval; the simplest of those is LightGBM with 10 d, no anomalies, summary (AUPRC 0.4865; top minus chosen +0.0086, 95% CI [-0.0013, +0.0187]). The LightGBM + LSTM rank ensemble is not significantly better than every other candidate, so it is not chosen.",
     "note": "Chosen on 2019 validation; 2020 test year not used."
   }
 }

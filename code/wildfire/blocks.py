@@ -5,6 +5,9 @@ EPSG:5070).
 Each sample point is joined to the block that contains it (point in
 polygon). The decade matches the sample year: the 2010 map for samples
 dated before 2020 (2011-2019), the 2020 map for 2020 onwards.
+Note: history.build_extra overwrites these values with the original
+pipeline's for every samples_all row (2010 map for all years, 2020
+included), so the models see 2010-map values for 2020 where-task rows.
 
 Fields used (per decade):
   housing density  HUDEN2010 / HUDEN2020   (housing units per km2)

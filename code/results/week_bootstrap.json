@@ -1,0 +1,126 @@
+{
+  "comparisons": {
+    "where_hist | LightGBM - RF (10 d raw)": {
+      "diff": 0.008622489484808815,
+      "ci95_pair": [
+        0.002604183691223258,
+        0.014791065806682565
+      ],
+      "share_better_pair": 0.9975,
+      "ci95_week": [
+        0.001002594602323237,
+        0.01730331990566081
+      ],
+      "share_better_week": 0.986,
+      "n_pairs": 2195,
+      "n_weeks": 51,
+      "width_ratio_week_vs_pair": 1.3375632215773856
+    },
+    "where | LightGBM - RF (10 d raw)": {
+      "diff": 0.011563184917354863,
+      "ci95_pair": [
+        0.001497319572093808,
+        0.0216151659876101
+      ],
+      "share_better_pair": 0.9885,
+      "ci95_week": [
+        -0.0009725186191302526,
+        0.025145010520019256
+      ],
+      "share_better_week": 0.9625,
+      "n_pairs": 2195,
+      "n_weeks": 51,
+      "width_ratio_week_vs_pair": 1.2982268876953866
+    },
+    "when | LSTM - RF (10 d raw)": {
+      "diff": 0.009297198473803947,
+      "ci95_pair": [
+        -0.0015694888811934842,
+        0.0205509639694204
+      ],
+      "share_better_pair": 0.9485,
+      "ci95_week": [
+        -0.008243229542776075,
+        0.028201860018174343
+      ],
+      "share_better_week": 0.8565,
+      "n_pairs": 2195,
+      "n_weeks": 51,
+      "width_ratio_week_vs_pair": 1.647574297283837
+    },
+    "where_hist | v4: E16 choice (LightGBM) - best v4 RF": {
+      "diff": 0.011200685295587265,
+      "ci95_pair": [
+        0.00453241938701035,
+        0.017365586504367342
+      ],
+      "share_better_pair": 1.0,
+      "ci95_week": [
+        0.0029142968024424786,
+        0.019187692985772668
+      ],
+      "share_better_week": 0.995,
+      "n_pairs": 2195,
+      "n_weeks": 51,
+      "width_ratio_week_vs_pair": 1.2680732694052004
+    },
+    "where_hist | v4: LSTM best - LightGBM best": {
+      "diff": -0.01653352137883124,
+      "ci95_pair": [
+        -0.02412808640937519,
+        -0.008733729835624796
+      ],
+      "share_better_pair": 0.0,
+      "ci95_week": [
+        -0.023014926935081108,
+        -0.01017903734873893
+      ],
+      "share_better_week": 0.0,
+      "n_pairs": 2195,
+      "n_weeks": 51,
+      "width_ratio_week_vs_pair": 0.8338048767968145
+    },
+    "when | v4: LSTM best - RF best": {
+      "diff": 0.003752994940779686,
+      "ci95_pair": [
+        -0.007915427404265575,
+        0.015476153314572085
+      ],
+      "share_better_pair": 0.744,
+      "ci95_week": [
+        -0.015106724116346275,
+        0.025316253095992006
+      ],
+      "share_better_week": 0.6495,
+      "n_pairs": 2195,
+      "n_weeks": 51,
+      "width_ratio_week_vs_pair": 1.7280994259522162
+    }
+  },
+  "map": {
+    "day": {
+      "top20_capture_diff_ci95": [
+        0.08360080625809857,
+        0.1500039936102236
+      ],
+      "AUROC_diff_ci95": [
+        0.040024683761474444,
+        0.06482436694502826
+      ]
+    },
+    "7-day block": {
+      "top20_capture_diff_ci95": [
+        0.09482692713276386,
+        0.14012738853503187
+      ],
+      "AUROC_diff_ci95": [
+        0.03668529987117474,
+        0.06624834485343857
+      ]
+    },
+    "observed": {
+      "top20_capture_diff": 0.1165644171779141,
+      "AUROC_diff": 0.05243496645917889
+    }
+  }
+}

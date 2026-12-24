@@ -14,6 +14,11 @@ nearest_past_fire_km = log1p(km), plus wui_intermix / wui_interface (0/1,
 optional). Rows the original pipeline's history_features.csv covers
 (samples_all) are taken from it unchanged; every other sample (same-place
 controls, map cells) uses the rebuilt history and block join (blocks.py).
+The original file used the 2010 SILVIS map for every year, so the 2020
+samples_all rows (test year) carry 2010-map block values, not the
+HUDEN2020 / VEG2019PC values blocks.py would give them; only 2020 rows
+outside samples_all get the 2020 map. The 2020 test keeps the original
+values (results/test_protocol.json).
 
 Run:  python -m wildfire.blocks && python -m wildfire.history
 """

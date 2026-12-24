@@ -14,13 +14,13 @@
       "best_iteration": 172,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.006846296665495077,
-        "boot_mean_diff": 0.006817390954725272,
+        "observed_diff": 0.009320217398391173,
+        "boot_mean_diff": 0.009330642317837212,
         "ci95": [
-          0.0030822383577099404,
-          0.010502472524530267
+          0.00557696986496232,
+          0.013066980276973136
         ],
-        "share_a_better": 0.9995,
+        "share_a_better": 1.0,
         "n_boot": 2000
       },
       "AUPRC": 0.6526401774882739,
@@ -43,11 +43,11 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.014403622872483202,
-        "boot_mean_diff": 0.014301487520074135,
+        "observed_diff": 0.016877543605379297,
+        "boot_mean_diff": 0.016814738883186072,
         "ci95": [
-          0.008461534550698747,
-          0.020048045504545395
+          0.011007271592134642,
+          0.0226686073705083
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -74,11 +74,11 @@
       "best_iteration": null,
       "best_epoch": 15,
       "vs_top": {
-        "observed_diff": 0.01715854789892024,
-        "boot_mean_diff": 0.01705553023959051,
+        "observed_diff": 0.019632468631816336,
+        "boot_mean_diff": 0.019568781602702447,
         "ci95": [
-          0.009624756565381008,
-          0.024090279363196812
+          0.011971737698935139,
+          0.02686920388539484
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -87,65 +87,6 @@
       "AUPRC_ci95": [
         0.6253768213563194,
         0.6594113370535936
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=10|ch=raw|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 10,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 83,
-      "desc": "10 d, no anomalies, summary",
-      "config": {
-        "num_leaves": 31,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 545,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.004316605343900548,
-        "boot_mean_diff": 0.004303809219886005,
-        "ci95": [
-          0.0008918494438413249,
-          0.007718425809875701
-        ],
-        "share_a_better": 0.9925,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.6551698688098684,
-      "AUPRC_ci95": [
-        0.6381804905981123,
-        0.6721443779281938
-      ],
-      "within_noise_of_top": false
-    },
-    "RF|W=10|ch=raw|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 10,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 83,
-      "desc": "10 d, no anomalies, summary",
-      "config": {
-        "max_depth": 15
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.011945273232354614,
-        "boot_mean_diff": 0.011883198094064346,
-        "ci95": [
-          0.006299182758220082,
-          0.018086163418090412
-        ],
-        "share_a_better": 0.9995,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.6475412009214143,
-      "AUPRC_ci95": [
-        0.6306649528254424,
-        0.6647745679433026
       ],
       "within_noise_of_top": false
     },
@@ -163,13 +104,13 @@
       "best_iteration": 359,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.0028633525136083637,
-        "boot_mean_diff": 0.0028649183124321905,
+        "observed_diff": 0.005337273246504459,
+        "boot_mean_diff": 0.005378169675544129,
         "ci95": [
-          -0.0011143258556775336,
-          0.006611616987419902
+          0.0013450706709263684,
+          0.009208516314904843
         ],
-        "share_a_better": 0.9225,
+        "share_a_better": 0.9965,
         "n_boot": 2000
       },
       "AUPRC": 0.6566231216401606,
@@ -177,7 +118,7 @@
         0.6400903217125189,
         0.6732449301361839
       ],
-      "within_noise_of_top": true
+      "within_noise_of_top": false
     },
     "RF|W=30|ch=raw|rep=raw|seed=0": {
       "model": "RF",
@@ -192,11 +133,11 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.018605861691565195,
-        "boot_mean_diff": 0.018545663257331174,
+        "observed_diff": 0.02107978242446129,
+        "boot_mean_diff": 0.021058914620443115,
         "ci95": [
-          0.011258746769291821,
-          0.025491599442959718
+          0.01390480389864548,
+          0.02812292641352677
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -205,65 +146,6 @@
       "AUPRC_ci95": [
         0.6237510784833377,
         0.657572827140317
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=30|ch=raw|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 30,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 113,
-      "desc": "30 d, no anomalies, summary",
-      "config": {
-        "num_leaves": 31,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 595,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.00028883131275836416,
-        "boot_mean_diff": 0.00027204490438612105,
-        "ci95": [
-          -0.002795941264823723,
-          0.0032782752242068404
-        ],
-        "share_a_better": 0.575,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.6591976428410106,
-      "AUPRC_ci95": [
-        0.642859170098058,
-        0.6757200578773246
-      ],
-      "within_noise_of_top": true
-    },
-    "RF|W=30|ch=raw|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 30,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 113,
-      "desc": "30 d, no anomalies, summary",
-      "config": {
-        "max_depth": 15
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.014154557681493207,
-        "boot_mean_diff": 0.01407784434418867,
-        "ci95": [
-          0.0080691929264922,
-          0.01994530631834077
-        ],
-        "share_a_better": 1.0,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.6453319164722757,
-      "AUPRC_ci95": [
-        0.6280770807195356,
-        0.6624627076639822
       ],
       "within_noise_of_top": false
     },
@@ -281,13 +163,13 @@
       "best_iteration": 379,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.004661862171533304,
-        "boot_mean_diff": 0.00463792635276607,
+        "observed_diff": 0.0071357829044294,
+        "boot_mean_diff": 0.0071511777158780095,
         "ci95": [
-          0.0008629305310446673,
-          0.008239385472504664
+          0.0028572199445711264,
+          0.011345276801381907
         ],
-        "share_a_better": 0.9925,
+        "share_a_better": 1.0,
         "n_boot": 2000
       },
       "AUPRC": 0.6548246119822356,
@@ -310,11 +192,11 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.02621908415090135,
-        "boot_mean_diff": 0.026142047666032512,
+        "observed_diff": 0.028693004883797446,
+        "boot_mean_diff": 0.02865529902914445,
         "ci95": [
-          0.017956601848939983,
-          0.03448683570919424
+          0.020573227179406198,
+          0.036954169707321335
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -323,65 +205,6 @@
       "AUPRC_ci95": [
         0.6161143744897556,
         0.6506852003964861
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=60|ch=raw|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 60,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 143,
-      "desc": "60 d, no anomalies, summary",
-      "config": {
-        "num_leaves": 63,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 440,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.0010336610294267023,
-        "boot_mean_diff": 0.0009846678155891837,
-        "ci95": [
-          -0.0026398379695535047,
-          0.004627656911565558
-        ],
-        "share_a_better": 0.6925,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.6584528131243422,
-      "AUPRC_ci95": [
-        0.6418139864746351,
-        0.6749758577617253
-      ],
-      "within_noise_of_top": true
-    },
-    "RF|W=60|ch=raw|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 60,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 143,
-      "desc": "60 d, no anomalies, summary",
-      "config": {
-        "max_depth": 15
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.01337767726617678,
-        "boot_mean_diff": 0.01335173926183795,
-        "ci95": [
-          0.006901393041824591,
-          0.01947473606693296
-        ],
-        "share_a_better": 1.0,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.6461087968875922,
-      "AUPRC_ci95": [
-        0.6294300377219665,
-        0.662814955711041
       ],
       "within_noise_of_top": false
     },
@@ -400,11 +223,11 @@
       "best_iteration": null,
       "best_epoch": 10,
       "vs_top": {
-        "observed_diff": 0.01945324578974017,
-        "boot_mean_diff": 0.019270701457873685,
+        "observed_diff": 0.021927166522636266,
+        "boot_mean_diff": 0.021783952820985625,
         "ci95": [
-          0.01190211399545367,
-          0.02681995055031186
+          0.014276481439738703,
+          0.029480805206596523
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -431,11 +254,11 @@
       "best_iteration": null,
       "best_epoch": 17,
       "vs_top": {
-        "observed_diff": 0.016452113327674822,
-        "boot_mean_diff": 0.016326047199127423,
+        "observed_diff": 0.018926034060570918,
+        "boot_mean_diff": 0.018839298562239357,
         "ci95": [
-          0.009092549725321577,
-          0.023484348466391466
+          0.011358465239513874,
+          0.026120559144261132
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -444,6 +267,183 @@
       "AUPRC_ci95": [
         0.6258623770717808,
         0.6607702438602633
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=10|ch=raw|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 83,
+      "desc": "10 d, no anomalies, summary",
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 224,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.00689047825568101,
+        "boot_mean_diff": 0.006928958560597018,
+        "ci95": [
+          0.0032331583336819014,
+          0.010489013036880192
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.655069916630984,
+      "AUPRC_ci95": [
+        0.6383581838879245,
+        0.6719016489829082
+      ],
+      "within_noise_of_top": false
+    },
+    "RF|W=10|ch=raw|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 10,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 83,
+      "desc": "10 d, no anomalies, summary",
+      "config": {
+        "max_depth": 15
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.0150054144679731,
+        "boot_mean_diff": 0.014971066188786146,
+        "ci95": [
+          0.009439690044752517,
+          0.0206787095880274
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.6469549804186919,
+      "AUPRC_ci95": [
+        0.6301770238945112,
+        0.6641637589417005
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=30|ch=raw|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 30,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 113,
+      "desc": "30 d, no anomalies, summary",
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 295,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.002392512681739678,
+        "boot_mean_diff": 0.0024225284324642694,
+        "ci95": [
+          -0.0008353871589411976,
+          0.005567627626703092
+        ],
+        "share_a_better": 0.931,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.6595678822049253,
+      "AUPRC_ci95": [
+        0.6431855901382972,
+        0.6762575223390258
+      ],
+      "within_noise_of_top": true
+    },
+    "RF|W=30|ch=raw|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 30,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 113,
+      "desc": "30 d, no anomalies, summary",
+      "config": {
+        "max_depth": 15
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.013593197977326943,
+        "boot_mean_diff": 0.01361080381720399,
+        "ci95": [
+          0.007985246334592074,
+          0.01936270230206396
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.6483671969093381,
+      "AUPRC_ci95": [
+        0.6313545507015913,
+        0.6655369331868368
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=60|ch=raw|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 60,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 143,
+      "desc": "60 d, no anomalies, summary",
+      "config": {
+        "num_leaves": 31,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 668,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.0033623496372907624,
+        "boot_mean_diff": 0.003366561472106772,
+        "ci95": [
+          -0.00022596338224088462,
+          0.00703781731830098
+        ],
+        "share_a_better": 0.9625,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.6585980452493743,
+      "AUPRC_ci95": [
+        0.6422824710026194,
+        0.6749058633148048
+      ],
+      "within_noise_of_top": true
+    },
+    "RF|W=60|ch=raw|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 60,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 143,
+      "desc": "60 d, no anomalies, summary",
+      "config": {
+        "max_depth": 15
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.015056776249810055,
+        "boot_mean_diff": 0.015053498622473505,
+        "ci95": [
+          0.008965393636755059,
+          0.02115763738972511
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.646903618636855,
+      "AUPRC_ci95": [
+        0.6298242655754788,
+        0.6642325389098812
       ],
       "within_noise_of_top": false
     },
@@ -461,13 +461,13 @@
       "best_iteration": 315,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.006393508977936668,
-        "boot_mean_diff": 0.0064379019791920645,
+        "observed_diff": 0.008867429710832764,
+        "boot_mean_diff": 0.008951153342304003,
         "ci95": [
-          0.002005158368568577,
-          0.011098164625984789
+          0.003910415365209988,
+          0.01422750176313969
         ],
-        "share_a_better": 0.998,
+        "share_a_better": 0.9995,
         "n_boot": 2000
       },
       "AUPRC": 0.6530929651758323,
@@ -490,11 +490,11 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.0282266973526879,
-        "boot_mean_diff": 0.028202640482802997,
+        "observed_diff": 0.030700618085583997,
+        "boot_mean_diff": 0.030715891845914937,
         "ci95": [
-          0.020982845110555048,
-          0.03566067502095834
+          0.023275591065776036,
+          0.03872051235510325
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -503,65 +503,6 @@
       "AUPRC_ci95": [
         0.6139994825966958,
         0.648170315682937
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=10|ch=both|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 10,
-      "chans": "both",
-      "rep": "summary",
-      "n_inputs": 209,
-      "desc": "10 d, raw + anomalies, summary",
-      "config": {
-        "num_leaves": 63,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 238,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.0040278386743047845,
-        "boot_mean_diff": 0.0040101234341785525,
-        "ci95": [
-          0.00036467519506429573,
-          0.00800236970384897
-        ],
-        "share_a_better": 0.984,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.6554586354794641,
-      "AUPRC_ci95": [
-        0.6385756893030979,
-        0.6720497123248339
-      ],
-      "within_noise_of_top": false
-    },
-    "RF|W=10|ch=both|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 10,
-      "chans": "both",
-      "rep": "summary",
-      "n_inputs": 209,
-      "desc": "10 d, raw + anomalies, summary",
-      "config": {
-        "max_depth": 15
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.02358317425720391,
-        "boot_mean_diff": 0.023530712795468218,
-        "ci95": [
-          0.016588733053267215,
-          0.030544520775537157
-        ],
-        "share_a_better": 1.0,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.635903299896565,
-      "AUPRC_ci95": [
-        0.6187606010474703,
-        0.6531964156949277
       ],
       "within_noise_of_top": false
     },
@@ -579,11 +520,11 @@
       "best_iteration": 311,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.008779637644084293,
-        "boot_mean_diff": 0.008813545917845897,
+        "observed_diff": 0.011253558376980388,
+        "boot_mean_diff": 0.011326797280957838,
         "ci95": [
-          0.004191768481811908,
-          0.013663072287126227
+          0.006119514241866275,
+          0.016918160142707108
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -594,36 +535,6 @@
         0.6675630122586454
       ],
       "within_noise_of_top": false
-    },
-    "LightGBM|W=30|ch=both|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 30,
-      "chans": "both",
-      "rep": "summary",
-      "n_inputs": 295,
-      "desc": "30 d, raw + anomalies, summary",
-      "config": {
-        "num_leaves": 63,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 329,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.0031928311775532014,
-        "boot_mean_diff": 0.003202465840841514,
-        "ci95": [
-          -0.0003879890337262604,
-          0.006938579267698118
-        ],
-        "share_a_better": 0.9545,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.6562936429762157,
-      "AUPRC_ci95": [
-        0.6398575798412897,
-        0.6730811234988692
-      ],
-      "within_noise_of_top": true
     },
     "LSTM|W=10|ch=anom|rep=raw|seed=0": {
       "model": "LSTM",
@@ -640,11 +551,11 @@
       "best_iteration": null,
       "best_epoch": 16,
       "vs_top": {
-        "observed_diff": 0.02746844684118699,
-        "boot_mean_diff": 0.027432634023660914,
+        "observed_diff": 0.029942367574083084,
+        "boot_mean_diff": 0.029945885386772855,
         "ci95": [
-          0.018583632259600195,
-          0.036162905126205916
+          0.021050747738617776,
+          0.03863525306274813
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -671,11 +582,11 @@
       "best_iteration": null,
       "best_epoch": 7,
       "vs_top": {
-        "observed_diff": 0.02651845518671947,
-        "boot_mean_diff": 0.026477177730672756,
+        "observed_diff": 0.028992375919615565,
+        "boot_mean_diff": 0.028990429093784697,
         "ci95": [
-          0.01841827890228268,
-          0.034807552678129294
+          0.02076986229290031,
+          0.03769638507860723
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -702,11 +613,11 @@
       "best_iteration": null,
       "best_epoch": 15,
       "vs_top": {
-        "observed_diff": 0.022112767162965286,
-        "boot_mean_diff": 0.022061120701106388,
+        "observed_diff": 0.02458668789586138,
+        "boot_mean_diff": 0.02457437206421833,
         "ci95": [
-          0.01439464064946407,
-          0.02978922213151763
+          0.016652496035366234,
+          0.032989684558848126
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -733,11 +644,11 @@
       "best_iteration": null,
       "best_epoch": 9,
       "vs_top": {
-        "observed_diff": 0.02450427909652597,
-        "boot_mean_diff": 0.02438919414710618,
+        "observed_diff": 0.026978199829422067,
+        "boot_mean_diff": 0.026902445510218122,
         "ci95": [
-          0.016424064831263217,
-          0.03243380658746621
+          0.01863692024930155,
+          0.035044042321875746
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -746,6 +657,153 @@
       "AUPRC_ci95": [
         0.6183956283922883,
         0.6522174281011399
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=10|ch=both|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "n_inputs": 209,
+      "desc": "10 d, raw + anomalies, summary",
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 275,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.007297450634716318,
+        "boot_mean_diff": 0.007336301514805987,
+        "ci95": [
+          0.0034178411211079535,
+          0.011457084895126457
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.6546629442519487,
+      "AUPRC_ci95": [
+        0.6383125418349137,
+        0.6711868835573751
+      ],
+      "within_noise_of_top": false
+    },
+    "RF|W=10|ch=both|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "n_inputs": 209,
+      "desc": "10 d, raw + anomalies, summary",
+      "config": {
+        "max_depth": 15
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.02648166257160245,
+        "boot_mean_diff": 0.02649085228445625,
+        "ci95": [
+          0.01935015424633018,
+          0.03382447563576656
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.6354787323150626,
+      "AUPRC_ci95": [
+        0.6181029977766103,
+        0.6530584499068065
+      ],
+      "within_noise_of_top": false
+    },
+    "RF|W=30|ch=anom|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 30,
+      "chans": "anom",
+      "rep": "summary",
+      "n_inputs": 196,
+      "desc": "30 d, anomalies only, summary",
+      "config": {
+        "max_depth": 15
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.03137538436649456,
+        "boot_mean_diff": 0.03141516586254044,
+        "ci95": [
+          0.023703425239217875,
+          0.03906614257027349
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.6305850105201705,
+      "AUPRC_ci95": [
+        0.612988191519847,
+        0.64727141343945
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=30|ch=both|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 30,
+      "chans": "both",
+      "rep": "summary",
+      "n_inputs": 295,
+      "desc": "30 d, raw + anomalies, summary",
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 271,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.006170297473888309,
+        "boot_mean_diff": 0.006189842566203439,
+        "ci95": [
+          0.002605974226132951,
+          0.009878563284544003
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.6557900974127767,
+      "AUPRC_ci95": [
+        0.6391113996960869,
+        0.6725790311227585
+      ],
+      "within_noise_of_top": false
+    },
+    "RF|W=30|ch=both|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 30,
+      "chans": "both",
+      "rep": "summary",
+      "n_inputs": 295,
+      "desc": "30 d, raw + anomalies, summary",
+      "config": {
+        "max_depth": 15
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.02482176963606142,
+        "boot_mean_diff": 0.02477457460848353,
+        "ci95": [
+          0.017567649405935824,
+          0.03205978870050765
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.6371386252506036,
+      "AUPRC_ci95": [
+        0.6199932056112737,
+        0.6541704991648201
       ],
       "within_noise_of_top": false
     },
@@ -762,11 +820,11 @@
         "LSTM|W=60|ch=raw|rep=raw|seed=2"
       ],
       "vs_top": {
-        "observed_diff": 0.01568233838131039,
-        "boot_mean_diff": 0.015570078053145461,
+        "observed_diff": 0.018156259114206486,
+        "boot_mean_diff": 0.0180833294162574,
         "ci95": [
-          0.009029578512231578,
-          0.022269728931797426
+          0.011234262756107071,
+          0.02486571285146863
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -791,10 +849,10 @@
         "LightGBM|W=30|ch=raw|rep=summary|seed=2|bag"
       ],
       "vs_top": null,
-      "AUPRC": 0.6594864741537689,
+      "AUPRC": 0.661960394886665,
       "AUPRC_ci95": [
-        0.6428711752212719,
-        0.6764312787880434
+        0.6456001571434361,
+        0.6787714262989873
       ],
       "within_noise_of_top": true
     },
@@ -810,21 +868,21 @@
         "LSTM|W=60|ch=raw|rep=raw|seed=0"
       ],
       "vs_top": {
-        "observed_diff": 0.0027366548383481737,
-        "boot_mean_diff": 0.0026743791182954517,
+        "observed_diff": 0.005030490578247004,
+        "boot_mean_diff": 0.005007550426943379,
         "ci95": [
-          -0.0017108020169069843,
-          0.006912653585064731
+          0.0004265453324194896,
+          0.009322972322958542
         ],
-        "share_a_better": 0.8865,
+        "share_a_better": 0.99,
         "n_boot": 2000
       },
-      "AUPRC": 0.6567498193154208,
+      "AUPRC": 0.656929904308418,
       "AUPRC_ci95": [
-        0.6398097816949581,
-        0.6737773067653203
+        0.6400694485044036,
+        0.6738939691687231
       ],
-      "within_noise_of_top": true
+      "within_noise_of_top": false
     }
   },
   "where": {
@@ -842,11 +900,11 @@
       "best_iteration": 199,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.021931208458404683,
-        "boot_mean_diff": 0.021833950858871826,
+        "observed_diff": 0.021216067354617674,
+        "boot_mean_diff": 0.02108365366630354,
         "ci95": [
-          0.01129069956648363,
-          0.033358526604284254
+          0.010841158542712202,
+          0.032321289633402986
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -871,11 +929,11 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.02994935383794939,
-        "boot_mean_diff": 0.029961026756835596,
+        "observed_diff": 0.02923421273416238,
+        "boot_mean_diff": 0.02921072956426731,
         "ci95": [
-          0.018724242814330827,
-          0.040968502285143135
+          0.018324618052600338,
+          0.04000887492097233
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -884,65 +942,6 @@
       "AUPRC_ci95": [
         0.523947819762543,
         0.5615285300331805
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=10|ch=raw|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 10,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 76,
-      "desc": "10 d, no anomalies, summary",
-      "config": {
-        "num_leaves": 63,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 173,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.009917779433642249,
-        "boot_mean_diff": 0.009963438203545007,
-        "ci95": [
-          0.0012010320314895296,
-          0.018397490429871596
-        ],
-        "share_a_better": 0.9875,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.5627647108484688,
-      "AUPRC_ci95": [
-        0.5439101284644897,
-        0.582086131314376
-      ],
-      "within_noise_of_top": false
-    },
-    "RF|W=10|ch=raw|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 10,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 76,
-      "desc": "10 d, no anomalies, summary",
-      "config": {
-        "max_depth": null
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.02522396536441418,
-        "boot_mean_diff": 0.025245890878843547,
-        "ci95": [
-          0.014108620098016236,
-          0.03571773557031696
-        ],
-        "share_a_better": 1.0,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.5474585249176969,
-      "AUPRC_ci95": [
-        0.5281724030738728,
-        0.5663737707781449
       ],
       "within_noise_of_top": false
     },
@@ -960,11 +959,11 @@
       "best_iteration": 189,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.02166490613846106,
-        "boot_mean_diff": 0.021752178864653034,
+        "observed_diff": 0.02094976503467405,
+        "boot_mean_diff": 0.021001881672084742,
         "ci95": [
-          0.012011372118987004,
-          0.03184899199403468
+          0.011663467180018742,
+          0.030907779143157243
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -989,11 +988,11 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.032476906333846256,
-        "boot_mean_diff": 0.03245835296431073,
+        "observed_diff": 0.03176176523005925,
+        "boot_mean_diff": 0.03170805577174244,
         "ci95": [
-          0.02047140721032323,
-          0.04459783150919337
+          0.020110747032261952,
+          0.04362925538421415
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1002,65 +1001,6 @@
       "AUPRC_ci95": [
         0.5218100927360634,
         0.5588518933755185
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=30|ch=raw|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 30,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 106,
-      "desc": "30 d, no anomalies, summary",
-      "config": {
-        "num_leaves": 31,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 582,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.006686420193268483,
-        "boot_mean_diff": 0.0067484270405593245,
-        "ci95": [
-          -0.0003491588418327778,
-          0.013877395214420168
-        ],
-        "share_a_better": 0.9675,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.5659960700888426,
-      "AUPRC_ci95": [
-        0.5469011143131558,
-        0.5841346179238117
-      ],
-      "within_noise_of_top": true
-    },
-    "RF|W=30|ch=raw|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 30,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 106,
-      "desc": "30 d, no anomalies, summary",
-      "config": {
-        "max_depth": null
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.018623754785357716,
-        "boot_mean_diff": 0.018754411466451175,
-        "ci95": [
-          0.009268781216219182,
-          0.028115061087682882
-        ],
-        "share_a_better": 1.0,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.5540587354967533,
-      "AUPRC_ci95": [
-        0.5349261347716481,
-        0.5726647212881781
       ],
       "within_noise_of_top": false
     },
@@ -1078,11 +1018,11 @@
       "best_iteration": 173,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.020029597494344853,
-        "boot_mean_diff": 0.01994382200468476,
+        "observed_diff": 0.019314456390557844,
+        "boot_mean_diff": 0.01919352481211647,
         "ci95": [
-          0.010711503586397345,
-          0.028973865694327722
+          0.009917052119417066,
+          0.028088010718425847
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1107,11 +1047,11 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.04200070295723024,
-        "boot_mean_diff": 0.04196827288426222,
+        "observed_diff": 0.04128556185344323,
+        "boot_mean_diff": 0.04121797569169393,
         "ci95": [
-          0.03031011635212529,
-          0.053985555854125435
+          0.029601146801173213,
+          0.052932128527259266
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1120,65 +1060,6 @@
       "AUPRC_ci95": [
         0.5125804060910005,
         0.5491288200356772
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=60|ch=raw|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 60,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 136,
-      "desc": "60 d, no anomalies, summary",
-      "config": {
-        "num_leaves": 63,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 140,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.004604994631364545,
-        "boot_mean_diff": 0.004615081256309674,
-        "ci95": [
-          -0.0005899606522838053,
-          0.00982504085031058
-        ],
-        "share_a_better": 0.955,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.5680774956507465,
-      "AUPRC_ci95": [
-        0.5497713168722066,
-        0.5871870960891404
-      ],
-      "within_noise_of_top": true
-    },
-    "RF|W=60|ch=raw|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 60,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 136,
-      "desc": "60 d, no anomalies, summary",
-      "config": {
-        "max_depth": null
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.012515926925825038,
-        "boot_mean_diff": 0.012615655405919697,
-        "ci95": [
-          0.00399605985557413,
-          0.020998616395047263
-        ],
-        "share_a_better": 0.9975,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.560166563356286,
-      "AUPRC_ci95": [
-        0.5413443355619998,
-        0.5790029447778615
       ],
       "within_noise_of_top": false
     },
@@ -1197,11 +1078,11 @@
       "best_iteration": null,
       "best_epoch": 17,
       "vs_top": {
-        "observed_diff": 0.03302413437870999,
-        "boot_mean_diff": 0.03290165943050258,
+        "observed_diff": 0.03230899327492298,
+        "boot_mean_diff": 0.032151362237934286,
         "ci95": [
-          0.019429311173162343,
-          0.045979749539318944
+          0.01845620364404519,
+          0.04549452886561141
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1228,13 +1109,13 @@
       "best_iteration": null,
       "best_epoch": 16,
       "vs_top": {
-        "observed_diff": 0.0230670637721343,
-        "boot_mean_diff": 0.0230711017994982,
+        "observed_diff": 0.02235192266834729,
+        "boot_mean_diff": 0.022320804606929912,
         "ci95": [
-          0.01188517741136135,
-          0.0348345995761126
+          0.011601673915947436,
+          0.03411823299552293
         ],
-        "share_a_better": 0.9995,
+        "share_a_better": 1.0,
         "n_boot": 2000
       },
       "AUPRC": 0.5496154265099767,
@@ -1259,11 +1140,11 @@
       "best_iteration": null,
       "best_epoch": 17,
       "vs_top": {
-        "observed_diff": 0.022138037398661825,
-        "boot_mean_diff": 0.021983087101233742,
+        "observed_diff": 0.021422896294874816,
+        "boot_mean_diff": 0.021232789908665454,
         "ci95": [
-          0.01017217186476268,
-          0.03359838124016605
+          0.009748398287676447,
+          0.03340839602261327
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1272,6 +1153,183 @@
       "AUPRC_ci95": [
         0.5332780595914811,
         0.5690544197676933
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=10|ch=raw|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 76,
+      "desc": "10 d, no anomalies, summary",
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 173,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.008417931914489363,
+        "boot_mean_diff": 0.008397108937095445,
+        "ci95": [
+          0.000551947825944818,
+          0.016556829277173855
+        ],
+        "share_a_better": 0.9805,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.5635494172638347,
+      "AUPRC_ci95": [
+        0.5446495154882645,
+        0.582910189321313
+      ],
+      "within_noise_of_top": false
+    },
+    "RF|W=10|ch=raw|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 10,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 76,
+      "desc": "10 d, no anomalies, summary",
+      "config": {
+        "max_depth": null
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.025880674070735354,
+        "boot_mean_diff": 0.025906258507511933,
+        "ci95": [
+          0.015135796843385268,
+          0.03669897099218959
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.5460866751075887,
+      "AUPRC_ci95": [
+        0.5270369406089813,
+        0.5653211088791325
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=30|ch=raw|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 30,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 106,
+      "desc": "30 d, no anomalies, summary",
+      "config": {
+        "num_leaves": 31,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 413,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.007931172258702213,
+        "boot_mean_diff": 0.007976217566740683,
+        "ci95": [
+          0.0010928812615602968,
+          0.014768564055318553
+        ],
+        "share_a_better": 0.9875,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.5640361769196218,
+      "AUPRC_ci95": [
+        0.5453102564615812,
+        0.5828459575753219
+      ],
+      "within_noise_of_top": false
+    },
+    "RF|W=30|ch=raw|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 30,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 106,
+      "desc": "30 d, no anomalies, summary",
+      "config": {
+        "max_depth": null
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.019730972214316633,
+        "boot_mean_diff": 0.019761105678970832,
+        "ci95": [
+          0.010994298448497235,
+          0.028578921619531947
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.5522363769640074,
+      "AUPRC_ci95": [
+        0.5328369728628729,
+        0.5714487959432614
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=60|ch=raw|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 60,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 136,
+      "desc": "60 d, no anomalies, summary",
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 136,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.003971997716455511,
+        "boot_mean_diff": 0.003966315829943832,
+        "ci95": [
+          -0.0008178353664338139,
+          0.00872031443424492
+        ],
+        "share_a_better": 0.9465,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.5679953514618685,
+      "AUPRC_ci95": [
+        0.5494988487774883,
+        0.5873054347229644
+      ],
+      "within_noise_of_top": true
+    },
+    "RF|W=60|ch=raw|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 60,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 136,
+      "desc": "60 d, no anomalies, summary",
+      "config": {
+        "max_depth": null
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.01504666323051862,
+        "boot_mean_diff": 0.015046782727089926,
+        "ci95": [
+          0.006341264933643009,
+          0.023401262862741287
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.5569206859478054,
+      "AUPRC_ci95": [
+        0.5380870446741903,
+        0.5760812680756089
       ],
       "within_noise_of_top": false
     },
@@ -1289,11 +1347,11 @@
       "best_iteration": 386,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.04937325373487378,
-        "boot_mean_diff": 0.049218238244039966,
+        "observed_diff": 0.04865811263108677,
+        "boot_mean_diff": 0.048467941051471675,
         "ci95": [
-          0.035844823245435246,
-          0.06225351547473584
+          0.035061696758569114,
+          0.06164336081753494
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1318,11 +1376,11 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.10943254291799975,
-        "boot_mean_diff": 0.10915255548076193,
+        "observed_diff": 0.10871740181421274,
+        "boot_mean_diff": 0.10840225828819364,
         "ci95": [
-          0.0920980824111471,
-          0.12674820856246294
+          0.09178908406335573,
+          0.12576017901597
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1331,65 +1389,6 @@
       "AUPRC_ci95": [
         0.44711815846951475,
         0.4814782098695644
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=10|ch=both|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 10,
-      "chans": "both",
-      "rep": "summary",
-      "n_inputs": 202,
-      "desc": "10 d, raw + anomalies, summary",
-      "config": {
-        "num_leaves": 63,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 121,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.01925358206690797,
-        "boot_mean_diff": 0.019264318159317,
-        "ci95": [
-          0.01017733088804646,
-          0.028361327024990498
-        ],
-        "share_a_better": 1.0,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.5534289082152031,
-      "AUPRC_ci95": [
-        0.5342471032613391,
-        0.5727486241210478
-      ],
-      "within_noise_of_top": false
-    },
-    "RF|W=10|ch=both|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 10,
-      "chans": "both",
-      "rep": "summary",
-      "n_inputs": 202,
-      "desc": "10 d, raw + anomalies, summary",
-      "config": {
-        "max_depth": null
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.0499550654033436,
-        "boot_mean_diff": 0.049922897328025476,
-        "ci95": [
-          0.037693868050408114,
-          0.06231958351429796
-        ],
-        "share_a_better": 1.0,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.5227274248787674,
-      "AUPRC_ci95": [
-        0.5035910305725816,
-        0.5417961735616647
       ],
       "within_noise_of_top": false
     },
@@ -1407,11 +1406,11 @@
       "best_iteration": 187,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.03615439703773371,
-        "boot_mean_diff": 0.03612561761614455,
+        "observed_diff": 0.0354392559339467,
+        "boot_mean_diff": 0.03537532042357625,
         "ci95": [
-          0.025322037841791885,
-          0.04692324486128979
+          0.024460157053271554,
+          0.045998900485106256
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1436,11 +1435,11 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.08999723966517703,
-        "boot_mean_diff": 0.08961434030625479,
+        "observed_diff": 0.08928209856139002,
+        "boot_mean_diff": 0.08886404311368651,
         "ci95": [
-          0.07456187439209355,
-          0.10555148440941142
+          0.0736448731768746,
+          0.10446083288789089
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1449,65 +1448,6 @@
       "AUPRC_ci95": [
         0.46551542033426474,
         0.5003898388253673
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=60|ch=both|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 60,
-      "chans": "both",
-      "rep": "summary",
-      "n_inputs": 374,
-      "desc": "60 d, raw + anomalies, summary",
-      "config": {
-        "num_leaves": 63,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 143,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.011482408709556746,
-        "boot_mean_diff": 0.011415557534784153,
-        "ci95": [
-          0.0050538619348140775,
-          0.01763748420056934
-        ],
-        "share_a_better": 1.0,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.5612000815725543,
-      "AUPRC_ci95": [
-        0.5433773868035,
-        0.5801312013334227
-      ],
-      "within_noise_of_top": false
-    },
-    "RF|W=60|ch=both|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 60,
-      "chans": "both",
-      "rep": "summary",
-      "n_inputs": 374,
-      "desc": "60 d, raw + anomalies, summary",
-      "config": {
-        "max_depth": null
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.035757791136511896,
-        "boot_mean_diff": 0.035708322731386986,
-        "ci95": [
-          0.02419545290402567,
-          0.04657152642504144
-        ],
-        "share_a_better": 1.0,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.5369246991455991,
-      "AUPRC_ci95": [
-        0.5187648510433379,
-        0.5555042675262957
       ],
       "within_noise_of_top": false
     },
@@ -1526,11 +1466,11 @@
       "best_iteration": null,
       "best_epoch": 12,
       "vs_top": {
-        "observed_diff": 0.08210541823446282,
-        "boot_mean_diff": 0.08191947273565332,
+        "observed_diff": 0.08139027713067581,
+        "boot_mean_diff": 0.08116917554308506,
         "ci95": [
-          0.0666193833715136,
-          0.09756478597813117
+          0.06574162817728661,
+          0.09620494789256648
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1557,11 +1497,11 @@
       "best_iteration": null,
       "best_epoch": 12,
       "vs_top": {
-        "observed_diff": 0.02737849327651709,
-        "boot_mean_diff": 0.027344548111776543,
+        "observed_diff": 0.02666335217273008,
+        "boot_mean_diff": 0.026594250919208258,
         "ci95": [
-          0.014340215650075872,
-          0.040942876316414016
+          0.013214671039165418,
+          0.04052629455161165
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1588,11 +1528,11 @@
       "best_iteration": null,
       "best_epoch": 12,
       "vs_top": {
-        "observed_diff": 0.06781629689012048,
-        "boot_mean_diff": 0.06774017787711219,
+        "observed_diff": 0.06710115578633347,
+        "boot_mean_diff": 0.0669898806845439,
         "ci95": [
-          0.05169735855223201,
-          0.08363696106170052
+          0.051194757508196076,
+          0.08254226071856859
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -1619,11 +1559,11 @@
       "best_iteration": null,
       "best_epoch": 9,
       "vs_top": {
-        "observed_diff": 0.023258273503748428,
-        "boot_mean_diff": 0.02325383593570028,
+        "observed_diff": 0.02254313239996142,
+        "boot_mean_diff": 0.022503538743131993,
         "ci95": [
-          0.0103437387188934,
-          0.036217246439217955
+          0.00943413124659522,
+          0.035672205876128245
         ],
         "share_a_better": 0.9995,
         "n_boot": 2000
@@ -1632,6 +1572,124 @@
       "AUPRC_ci95": [
         0.5308981488651431,
         0.5689554695728922
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=10|ch=both|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "n_inputs": 202,
+      "desc": "10 d, raw + anomalies, summary",
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 195,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.018901476307258913,
+        "boot_mean_diff": 0.01887038534516583,
+        "ci95": [
+          0.010582025421807629,
+          0.027824604806276913
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.5530658728710651,
+      "AUPRC_ci95": [
+        0.5341762525353384,
+        0.5719171478761533
+      ],
+      "within_noise_of_top": false
+    },
+    "RF|W=10|ch=both|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "n_inputs": 202,
+      "desc": "10 d, raw + anomalies, summary",
+      "config": {
+        "max_depth": null
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.04961799037604775,
+        "boot_mean_diff": 0.04961030265535987,
+        "ci95": [
+          0.03745616154953835,
+          0.062255259938582
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.5223493588022763,
+      "AUPRC_ci95": [
+        0.5041224882102499,
+        0.5418089819041628
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=60|ch=both|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 60,
+      "chans": "both",
+      "rep": "summary",
+      "n_inputs": 374,
+      "desc": "60 d, raw + anomalies, summary",
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 169,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.009602465047244713,
+        "boot_mean_diff": 0.009518317041937003,
+        "ci95": [
+          0.0034108180225068674,
+          0.015874379233664387
+        ],
+        "share_a_better": 0.9985,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.5623648841310793,
+      "AUPRC_ci95": [
+        0.5438199712403444,
+        0.5810523437535018
+      ],
+      "within_noise_of_top": false
+    },
+    "RF|W=60|ch=both|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 60,
+      "chans": "both",
+      "rep": "summary",
+      "n_inputs": 374,
+      "desc": "60 d, raw + anomalies, summary",
+      "config": {
+        "max_depth": null
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.036850867282338884,
+        "boot_mean_diff": 0.03674447688239493,
+        "ci95": [
+          0.025202193096001576,
+          0.048166012617970544
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.5351164818959852,
+      "AUPRC_ci95": [
+        0.5162390539582051,
+        0.5538191537613927
       ],
       "within_noise_of_top": false
     },
@@ -1648,13 +1706,13 @@
         "LSTM|W=60|ch=raw|rep=raw|seed=2"
       ],
       "vs_top": {
-        "observed_diff": 0.01826249191042395,
-        "boot_mean_diff": 0.01807555674268181,
+        "observed_diff": 0.01754735080663694,
+        "boot_mean_diff": 0.017325259550113527,
         "ci95": [
-          0.006744505241461982,
-          0.029418610607187617
+          0.006343219811124581,
+          0.028804780506861687
         ],
-        "share_a_better": 0.9995,
+        "share_a_better": 1.0,
         "n_boot": 2000
       },
       "AUPRC": 0.5544199983716871,
@@ -1677,10 +1735,10 @@
         "LightGBM|W=60|ch=raw|rep=summary|seed=2|bag"
       ],
       "vs_top": null,
-      "AUPRC": 0.572682490282111,
+      "AUPRC": 0.571967349178324,
       "AUPRC_ci95": [
-        0.554472053031788,
-        0.5915880327049953
+        0.5536394900344399,
+        0.5907271768683885
       ],
       "within_noise_of_top": true
     },
@@ -1696,19 +1754,19 @@
         "LSTM|W=60|ch=raw|rep=raw|seed=0"
       ],
       "vs_top": {
-        "observed_diff": 0.0010680063868941936,
-        "boot_mean_diff": 0.0009554694678592428,
+        "observed_diff": 0.00033542650173779,
+        "boot_mean_diff": 0.0002093454644463068,
         "ci95": [
-          -0.00645634539723502,
-          0.008170208060859004
+          -0.006814706309716723,
+          0.007232214612469899
         ],
-        "share_a_better": 0.613,
+        "share_a_better": 0.5175,
         "n_boot": 2000
       },
-      "AUPRC": 0.5716144838952169,
+      "AUPRC": 0.5716319226765862,
       "AUPRC_ci95": [
-        0.5539105490848607,
-        0.5906472359038809
+        0.553490995958944,
+        0.5913782083915815
       ],
       "within_noise_of_top": true
     }
@@ -1728,13 +1786,13 @@
       "best_iteration": 49,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.01029050087750849,
-        "boot_mean_diff": 0.010468426666625277,
+        "observed_diff": 0.011942104551626587,
+        "boot_mean_diff": 0.012142494463740139,
         "ci95": [
-          0.0002564538703193538,
-          0.02104049311698178
+          0.0012194905512146969,
+          0.023641796118071164
         ],
-        "share_a_better": 0.977,
+        "share_a_better": 0.9845,
         "n_boot": 2000
       },
       "AUPRC": 0.4831591173017966,
@@ -1757,13 +1815,13 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.011424868338233751,
-        "boot_mean_diff": 0.011546765414862757,
+        "observed_diff": 0.013076472012351847,
+        "boot_mean_diff": 0.013220833211977624,
         "ci95": [
-          0.0016990322385129555,
-          0.021749106302856494
+          0.0032944073442540507,
+          0.023896661810519474
         ],
-        "share_a_better": 0.9905,
+        "share_a_better": 0.9975,
         "n_boot": 2000
       },
       "AUPRC": 0.48202474984107135,
@@ -1772,65 +1830,6 @@
         0.4991517605262957
       ],
       "within_noise_of_top": false
-    },
-    "LightGBM|W=10|ch=raw|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 10,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 76,
-      "desc": "10 d, no anomalies, summary",
-      "config": {
-        "num_leaves": 31,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 187,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.0032253030897791968,
-        "boot_mean_diff": 0.0032262287823129005,
-        "ci95": [
-          -0.003467191118877022,
-          0.009774083999914822
-        ],
-        "share_a_better": 0.8305,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.4902243150895259,
-      "AUPRC_ci95": [
-        0.47414529894050655,
-        0.5076967961604945
-      ],
-      "within_noise_of_top": true
-    },
-    "RF|W=10|ch=raw|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 10,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 76,
-      "desc": "10 d, no anomalies, summary",
-      "config": {
-        "max_depth": 15
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.006334538721657013,
-        "boot_mean_diff": 0.006582731291069675,
-        "ci95": [
-          -0.001845667616651081,
-          0.015227044997989457
-        ],
-        "share_a_better": 0.93,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.4871150794576481,
-      "AUPRC_ci95": [
-        0.4712369186268728,
-        0.5048429595452102
-      ],
-      "within_noise_of_top": true
     },
     "LightGBM|W=30|ch=raw|rep=raw|seed=0": {
       "model": "LightGBM",
@@ -1846,13 +1845,13 @@
       "best_iteration": 28,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.017308509814053852,
-        "boot_mean_diff": 0.017214312155481658,
+        "observed_diff": 0.018960113488171948,
+        "boot_mean_diff": 0.018888379952596523,
         "ci95": [
-          0.006393636316172342,
-          0.02888578540818531
+          0.007193098166124222,
+          0.030856861372143305
         ],
-        "share_a_better": 0.9985,
+        "share_a_better": 0.998,
         "n_boot": 2000
       },
       "AUPRC": 0.47614110836525125,
@@ -1875,78 +1874,19 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.018253326914108414,
-        "boot_mean_diff": 0.018506278412713895,
+        "observed_diff": 0.01990493058822651,
+        "boot_mean_diff": 0.020180346209828764,
         "ci95": [
-          0.007615425885272073,
-          0.02953049569623612
+          0.009463818537451213,
+          0.031053120144471272
         ],
-        "share_a_better": 0.9995,
+        "share_a_better": 1.0,
         "n_boot": 2000
       },
       "AUPRC": 0.4751962912651967,
       "AUPRC_ci95": [
         0.46012119405532836,
         0.49128813237574187
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=30|ch=raw|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 30,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 106,
-      "desc": "30 d, no anomalies, summary",
-      "config": {
-        "num_leaves": 31,
-        "learning_rate": 0.1
-      },
-      "best_iteration": 22,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.007528980236343741,
-        "boot_mean_diff": 0.007514160054638278,
-        "ci95": [
-          -0.003317499262559152,
-          0.017701667435988007
-        ],
-        "share_a_better": 0.9215,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.48592063794296136,
-      "AUPRC_ci95": [
-        0.47015915447922746,
-        0.5036984718775998
-      ],
-      "within_noise_of_top": true
-    },
-    "RF|W=30|ch=raw|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 30,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 106,
-      "desc": "30 d, no anomalies, summary",
-      "config": {
-        "max_depth": 15
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.011295717918603787,
-        "boot_mean_diff": 0.011404872381687458,
-        "ci95": [
-          0.0016226362961526339,
-          0.020858965280205848
-        ],
-        "share_a_better": 0.988,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.4821539002607013,
-      "AUPRC_ci95": [
-        0.4669296019442488,
-        0.4992564644359747
       ],
       "within_noise_of_top": false
     },
@@ -1964,13 +1904,13 @@
       "best_iteration": 196,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.009083293229232792,
-        "boot_mean_diff": 0.009052382924044132,
+        "observed_diff": 0.010734896903350888,
+        "boot_mean_diff": 0.010726450721158996,
         "ci95": [
-          -0.0025359092707406454,
-          0.021414636219244144
+          -0.0017363295278987182,
+          0.023212431884837428
         ],
-        "share_a_better": 0.931,
+        "share_a_better": 0.958,
         "n_boot": 2000
       },
       "AUPRC": 0.4843663249500723,
@@ -1993,78 +1933,19 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.01780555821951374,
-        "boot_mean_diff": 0.017940548589929863,
+        "observed_diff": 0.019457161893631836,
+        "boot_mean_diff": 0.019614616387044724,
         "ci95": [
-          0.006233912130446546,
-          0.03083573268463053
+          0.007495100202847121,
+          0.0324080343844772
         ],
-        "share_a_better": 0.997,
+        "share_a_better": 0.9995,
         "n_boot": 2000
       },
       "AUPRC": 0.47564405995979137,
       "AUPRC_ci95": [
         0.4619888337499669,
         0.4910053095642668
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=60|ch=raw|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 60,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 136,
-      "desc": "60 d, no anomalies, summary",
-      "config": {
-        "num_leaves": 31,
-        "learning_rate": 0.1
-      },
-      "best_iteration": 43,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.007149320200775244,
-        "boot_mean_diff": 0.0075339189068833875,
-        "ci95": [
-          -0.0032026952666799223,
-          0.018470276611818243
-        ],
-        "share_a_better": 0.916,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.48630029797852986,
-      "AUPRC_ci95": [
-        0.4703128464888629,
-        0.5027807097609908
-      ],
-      "within_noise_of_top": true
-    },
-    "RF|W=60|ch=raw|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 60,
-      "chans": "raw",
-      "rep": "summary",
-      "n_inputs": 136,
-      "desc": "60 d, no anomalies, summary",
-      "config": {
-        "max_depth": 15
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.011993890399975227,
-        "boot_mean_diff": 0.012282710896048816,
-        "ci95": [
-          0.0032651426885537903,
-          0.022038659783413763
-        ],
-        "share_a_better": 0.9945,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.4814557277793299,
-      "AUPRC_ci95": [
-        0.4665121647082062,
-        0.49748751438253336
       ],
       "within_noise_of_top": false
     },
@@ -2083,13 +1964,13 @@
       "best_iteration": null,
       "best_epoch": 14,
       "vs_top": {
-        "observed_diff": 0.004245457293181376,
-        "boot_mean_diff": 0.004344957222598733,
+        "observed_diff": 0.005897060967299472,
+        "boot_mean_diff": 0.006019025019713597,
         "ci95": [
-          -0.00260637383338982,
-          0.01090353896393378
+          -0.0012819510926339746,
+          0.013250694889371735
         ],
-        "share_a_better": 0.8915,
+        "share_a_better": 0.9395,
         "n_boot": 2000
       },
       "AUPRC": 0.48920416088612373,
@@ -2114,13 +1995,13 @@
       "best_iteration": null,
       "best_epoch": 8,
       "vs_top": {
-        "observed_diff": 0.01061522883324073,
-        "boot_mean_diff": 0.010634779492303988,
+        "observed_diff": 0.012266832507358827,
+        "boot_mean_diff": 0.012308847289418853,
         "ci95": [
-          0.0004549118301058906,
-          0.020658209512170993
+          0.0012274683650214252,
+          0.022635309263192835
         ],
-        "share_a_better": 0.98,
+        "share_a_better": 0.985,
         "n_boot": 2000
       },
       "AUPRC": 0.4828343893460644,
@@ -2145,19 +2026,196 @@
       "best_iteration": null,
       "best_epoch": 14,
       "vs_top": {
-        "observed_diff": 0.014025282266047767,
-        "boot_mean_diff": 0.013936993313726935,
+        "observed_diff": 0.015676885940165863,
+        "boot_mean_diff": 0.0156110611108418,
         "ci95": [
-          0.0019460678128377222,
-          0.026095921531184632
+          0.0037731825130483732,
+          0.028542349398434145
         ],
-        "share_a_better": 0.989,
+        "share_a_better": 0.9915,
         "n_boot": 2000
       },
       "AUPRC": 0.47942433591325734,
       "AUPRC_ci95": [
         0.46233446879526297,
         0.49835832261715357
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=10|ch=raw|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 76,
+      "desc": "10 d, no anomalies, summary",
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 154,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.008562697595497215,
+        "boot_mean_diff": 0.008689905851049824,
+        "ci95": [
+          -0.001301316458463045,
+          0.018652613814774177
+        ],
+        "share_a_better": 0.946,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.486538524257926,
+      "AUPRC_ci95": [
+        0.4708565502364534,
+        0.5038500497731166
+      ],
+      "within_noise_of_top": true
+    },
+    "RF|W=10|ch=raw|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 10,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 76,
+      "desc": "10 d, no anomalies, summary",
+      "config": {
+        "max_depth": 15
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.009650055908079158,
+        "boot_mean_diff": 0.00995832841939865,
+        "ci95": [
+          0.0001279631770037579,
+          0.019547414345330326
+        ],
+        "share_a_better": 0.977,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.48545116594534404,
+      "AUPRC_ci95": [
+        0.4693798215526153,
+        0.5028701563233099
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=30|ch=raw|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 30,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 106,
+      "desc": "30 d, no anomalies, summary",
+      "config": {
+        "num_leaves": 31,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 56,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.010552364491519917,
+        "boot_mean_diff": 0.010699678848483472,
+        "ci95": [
+          0.0011851546987149992,
+          0.019380103179186297
+        ],
+        "share_a_better": 0.9845,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.4845488573619033,
+      "AUPRC_ci95": [
+        0.4685310729340788,
+        0.5019008728377029
+      ],
+      "within_noise_of_top": false
+    },
+    "RF|W=30|ch=raw|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 30,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 106,
+      "desc": "30 d, no anomalies, summary",
+      "config": {
+        "max_depth": 15
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.017389897010516242,
+        "boot_mean_diff": 0.01740979676307669,
+        "ci95": [
+          0.008870475082804382,
+          0.02661997586527392
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.47771132484290696,
+      "AUPRC_ci95": [
+        0.46324847168356875,
+        0.4941903106284944
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=60|ch=raw|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 60,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 136,
+      "desc": "60 d, no anomalies, summary",
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 62,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.008005248749288318,
+        "boot_mean_diff": 0.00815739435772073,
+        "ci95": [
+          0.0005886657128345089,
+          0.01597476225281607
+        ],
+        "share_a_better": 0.986,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.4870959731041349,
+      "AUPRC_ci95": [
+        0.47143229207103415,
+        0.5036516100171052
+      ],
+      "within_noise_of_top": false
+    },
+    "RF|W=60|ch=raw|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 60,
+      "chans": "raw",
+      "rep": "summary",
+      "n_inputs": 136,
+      "desc": "60 d, no anomalies, summary",
+      "config": {
+        "max_depth": 15
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.012248399174867586,
+        "boot_mean_diff": 0.012498987935295951,
+        "ci95": [
+          0.002828814698586242,
+          0.02227942518293294
+        ],
+        "share_a_better": 0.9955,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.4828528226785556,
+      "AUPRC_ci95": [
+        0.4672744649639583,
+        0.4995061558729649
       ],
       "within_noise_of_top": false
     },
@@ -2175,13 +2233,13 @@
       "best_iteration": 22,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.01383993956615992,
-        "boot_mean_diff": 0.013736449740193392,
+        "observed_diff": 0.015491543240278016,
+        "boot_mean_diff": 0.015410517537308255,
         "ci95": [
-          0.0027349853072460464,
-          0.025804017648226107
+          0.0039595932501958675,
+          0.027825273045576193
         ],
-        "share_a_better": 0.9905,
+        "share_a_better": 0.995,
         "n_boot": 2000
       },
       "AUPRC": 0.4796096786131452,
@@ -2204,11 +2262,11 @@
       "best_iteration": null,
       "best_epoch": null,
       "vs_top": {
-        "observed_diff": 0.023771430555013406,
-        "boot_mean_diff": 0.023778882085860823,
+        "observed_diff": 0.025423034229131503,
+        "boot_mean_diff": 0.025452949882975688,
         "ci95": [
-          0.010822512292357433,
-          0.03710080216197793
+          0.011712532431538704,
+          0.03899540095524009
         ],
         "share_a_better": 1.0,
         "n_boot": 2000
@@ -2217,65 +2275,6 @@
       "AUPRC_ci95": [
         0.4531046978303843,
         0.48848027692398904
-      ],
-      "within_noise_of_top": false
-    },
-    "LightGBM|W=10|ch=both|rep=summary|seed=0": {
-      "model": "LightGBM",
-      "W": 10,
-      "chans": "both",
-      "rep": "summary",
-      "n_inputs": 202,
-      "desc": "10 d, raw + anomalies, summary",
-      "config": {
-        "num_leaves": 31,
-        "learning_rate": 0.03
-      },
-      "best_iteration": 96,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.011339064619712125,
-        "boot_mean_diff": 0.011151179501318399,
-        "ci95": [
-          0.001985076074609629,
-          0.020303415691940364
-        ],
-        "share_a_better": 0.987,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.482110553559593,
-      "AUPRC_ci95": [
-        0.4660589902310721,
-        0.5005225110151476
-      ],
-      "within_noise_of_top": false
-    },
-    "RF|W=10|ch=both|rep=summary|seed=0": {
-      "model": "RF",
-      "W": 10,
-      "chans": "both",
-      "rep": "summary",
-      "n_inputs": 202,
-      "desc": "10 d, raw + anomalies, summary",
-      "config": {
-        "max_depth": 15
-      },
-      "best_iteration": null,
-      "best_epoch": null,
-      "vs_top": {
-        "observed_diff": 0.0201720381309477,
-        "boot_mean_diff": 0.020397356796212903,
-        "ci95": [
-          0.00851555597270065,
-          0.03174758658036114
-        ],
-        "share_a_better": 0.9995,
-        "n_boot": 2000
-      },
-      "AUPRC": 0.4732775800483574,
-      "AUPRC_ci95": [
-        0.4567428293917757,
-        0.49162420967352627
       ],
       "within_noise_of_top": false
     },
@@ -2294,13 +2293,13 @@
       "best_iteration": null,
       "best_epoch": 4,
       "vs_top": {
-        "observed_diff": 0.0196973952837739,
-        "boot_mean_diff": 0.019766253202132125,
+        "observed_diff": 0.021348998957891996,
+        "boot_mean_diff": 0.021440320999246986,
         "ci95": [
-          0.008406688556709254,
-          0.03160153719140611
+          0.008580968006370763,
+          0.03337075208080872
         ],
-        "share_a_better": 0.9995,
+        "share_a_better": 1.0,
         "n_boot": 2000
       },
       "AUPRC": 0.4737522228955312,
@@ -2325,19 +2324,138 @@
       "best_iteration": null,
       "best_epoch": 10,
       "vs_top": {
-        "observed_diff": 0.006095143328778696,
-        "boot_mean_diff": 0.0057832149910930115,
+        "observed_diff": 0.007746747002896792,
+        "boot_mean_diff": 0.007457282788207874,
         "ci95": [
-          -0.007710656746607834,
-          0.019666795273807
+          -0.006500831602510683,
+          0.02176096575291225
         ],
-        "share_a_better": 0.7935,
+        "share_a_better": 0.846,
         "n_boot": 2000
       },
       "AUPRC": 0.4873544748505264,
       "AUPRC_ci95": [
         0.47027782695891507,
         0.5062392352523175
+      ],
+      "within_noise_of_top": true
+    },
+    "LightGBM|W=10|ch=both|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "n_inputs": 202,
+      "desc": "10 d, raw + anomalies, summary",
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 87,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.013233519798177162,
+        "boot_mean_diff": 0.0132112443709872,
+        "ci95": [
+          0.00257324795515486,
+          0.023576127923423694
+        ],
+        "share_a_better": 0.993,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.48186770205524604,
+      "AUPRC_ci95": [
+        0.4660312845613993,
+        0.49992794216964287
+      ],
+      "within_noise_of_top": false
+    },
+    "RF|W=10|ch=both|rep=summary|seed=0": {
+      "model": "RF",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "n_inputs": 202,
+      "desc": "10 d, raw + anomalies, summary",
+      "config": {
+        "max_depth": 15
+      },
+      "best_iteration": null,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.020744532244114544,
+        "boot_mean_diff": 0.020983900555573656,
+        "ci95": [
+          0.009042152702685418,
+          0.032877084465328055
+        ],
+        "share_a_better": 1.0,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.47435668960930866,
+      "AUPRC_ci95": [
+        0.45754494017151265,
+        0.4929338685207459
+      ],
+      "within_noise_of_top": false
+    },
+    "LightGBM|W=60|ch=anom|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 60,
+      "chans": "anom",
+      "rep": "summary",
+      "n_inputs": 245,
+      "desc": "60 d, anomalies only, summary",
+      "config": {
+        "num_leaves": 31,
+        "learning_rate": 0.1
+      },
+      "best_iteration": 44,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.008758799161906528,
+        "boot_mean_diff": 0.009035161035928408,
+        "ci95": [
+          -0.00322240152011601,
+          0.02112898389082772
+        ],
+        "share_a_better": 0.925,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.4863424226915167,
+      "AUPRC_ci95": [
+        0.46968268181558503,
+        0.503756341013587
+      ],
+      "within_noise_of_top": true
+    },
+    "LightGBM|W=60|ch=both|rep=summary|seed=0": {
+      "model": "LightGBM",
+      "W": 60,
+      "chans": "both",
+      "rep": "summary",
+      "n_inputs": 374,
+      "desc": "60 d, raw + anomalies, summary",
+      "config": {
+        "num_leaves": 31,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 35,
+      "best_epoch": null,
+      "vs_top": {
+        "observed_diff": 0.008147604634772598,
+        "boot_mean_diff": 0.008331740879737405,
+        "ci95": [
+          -0.0022220945552888977,
+          0.01902417666565896
+        ],
+        "share_a_better": 0.9315,
+        "n_boot": 2000
+      },
+      "AUPRC": 0.4869536172186506,
+      "AUPRC_ci95": [
+        0.47047579241129184,
+        0.5040848927003498
       ],
       "within_noise_of_top": true
     },
@@ -2354,13 +2472,13 @@
         "LSTM|W=10|ch=raw|rep=raw|seed=2"
       ],
       "vs_top": {
-        "observed_diff": 0.00041973242803855504,
-        "boot_mean_diff": 0.00032377163146730313,
+        "observed_diff": 0.002071336102156651,
+        "boot_mean_diff": 0.0019978394285821667,
         "ci95": [
-          -0.0066458035113067,
-          0.007292748327600675
+          -0.005810340271783094,
+          0.009728767976597977
         ],
-        "share_a_better": 0.5295,
+        "share_a_better": 0.6955,
         "n_boot": 2000
       },
       "AUPRC": 0.49302988575126655,
@@ -2372,49 +2490,49 @@
     },
     "LightGBM 3-seed ensemble": {
       "model": "LightGBM 3-seed ensemble",
-      "W": 10,
+      "W": 60,
       "chans": "raw",
       "rep": "summary",
-      "n_inputs": 76,
-      "desc": "10 d, no anomalies, summary",
+      "n_inputs": 136,
+      "desc": "60 d, no anomalies, summary",
       "members": [
-        "LightGBM|W=10|ch=raw|rep=summary|seed=0|bag",
-        "LightGBM|W=10|ch=raw|rep=summary|seed=1|bag",
-        "LightGBM|W=10|ch=raw|rep=summary|seed=2|bag"
+        "LightGBM|W=60|ch=raw|rep=summary|seed=0|bag",
+        "LightGBM|W=60|ch=raw|rep=summary|seed=1|bag",
+        "LightGBM|W=60|ch=raw|rep=summary|seed=2|bag"
       ],
       "vs_top": {
-        "observed_diff": 0.005778944784886109,
-        "boot_mean_diff": 0.005821971160403356,
+        "observed_diff": 0.006436742279468555,
+        "boot_mean_diff": 0.00654139050084136,
         "ci95": [
-          -0.0006716382695217584,
-          0.012217770162661002
+          -0.0009975852547104535,
+          0.014143590020112859
         ],
-        "share_a_better": 0.96,
+        "share_a_better": 0.953,
         "n_boot": 2000
       },
-      "AUPRC": 0.487670673394419,
+      "AUPRC": 0.48866447957395465,
       "AUPRC_ci95": [
-        0.4718027342725132,
-        0.5054278510163903
+        0.4728817610359876,
+        0.5054143397903701
       ],
       "within_noise_of_top": true
     },
     "LightGBM + LSTM rank ensemble": {
       "model": "LightGBM + LSTM rank ensemble",
-      "W": 10,
+      "W": 60,
       "chans": "raw",
       "rep": "mixed",
-      "n_inputs": 153,
-      "desc": "LightGBM (10 d, no anomalies, summary) + LSTM (10 d, no anomalies)",
+      "n_inputs": 213,
+      "desc": "LightGBM (60 d, no anomalies, summary) + LSTM (10 d, no anomalies)",
       "members": [
-        "LightGBM|W=10|ch=raw|rep=summary|seed=0",
+        "LightGBM|W=60|ch=raw|rep=summary|seed=0",
         "LSTM|W=10|ch=raw|rep=raw|seed=0"
       ],
       "vs_top": null,
-      "AUPRC": 0.4934496181793051,
+      "AUPRC": 0.4951012218534232,
       "AUPRC_ci95": [
-        0.477107820623025,
-        0.5115587758212876
+        0.4787948461855027,
+        0.5125841168723495
       ],
       "within_noise_of_top": true
     }
