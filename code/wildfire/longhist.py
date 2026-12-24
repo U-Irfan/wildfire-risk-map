@@ -21,7 +21,10 @@ Input sets built here:
   day-major) or 'summary' (per channel: mean, min, max, OLS trend slope over
   the last 7/14/30/60 days (windows <= W), the last value; for raw rain also
   dry days (< 1 mm) and cumulative rain per window, the longest dry spell and
-  days since the last day with >= 1 mm in the whole window).
+  days since the most recent day with >= 1 mm in the whole window: 0 if day
+  d-1 was wet, W if no day of the window was). Days run oldest -> newest
+  (the last column is d-1), so '_last' is d-1 and a positive slope means
+  rising towards the sample date.
 Scaling is unchanged: clip to the 0.1-99.9 percentiles and standardise with
 training rows only; one set of statistics per daily channel shared by all
 its days; summary features are scaled column by column; missing -> 0.
@@ -108,6 +111,15 @@ def _longest_run(b):
     return best
 
 
+def days_since_wet(wet, W=None):
+    """Days since the most recent wet day per row of a boolean (N, k) array
+    ordered oldest -> newest (last column = day d-1). Yesterday wet -> 0;
+    no wet day -> W (default k)."""
+    wet = np.asarray(wet, bool)
+    W = wet.shape[1] if W is None else W
+    return np.where(wet.any(1), np.argmax(wet[:, ::-1], 1), W)
+
+
 def summary(seq, names, W):
     """Summary features of the last W days of seq (N, T, C) (unscaled)."""
     s = seq[:, -W:, :].astype(np.float64)
@@ -131,8 +143,11 @@ def summary(seq, names, W):
                     feats += [dry[:, -k:].sum(1).astype(float), np.nansum(x[:, -k:], 1)]
                     fnames += [f"rain_drydays{k}", f"rain_cum{k}"]
                 feats.append(_longest_run(dry).astype(float)); fnames.append(f"rain_longest_dry{W}")
-                # days since the last day with >= 1 mm (W if none in the window)
-                last_wet = np.where(wet.any(1), W - 1 - np.argmax(wet[:, ::-1], 1), W)
+                # days since the most recent day with >= 1 mm: day d-1 (the last
+                # column) wet -> 0, d-2 -> 1, ..., oldest day of the window -> W-1;
+                # no wet day in the window -> W. (Before v4 this was W-1-k, i.e.
+                # reversed: review finding F6.)
+                last_wet = days_since_wet(wet, W)
                 feats.append(last_wet.astype(float)); fnames.append("rain_days_since_wet")
     return np.stack(feats, 1).astype(np.float32), fnames
 

@@ -132,6 +132,45 @@ def test_rolling_history_window_counts_and_nearest():
     assert np.isclose(t.set_index("sample_id").loc[1, "past_fires_5km"], np.log1p(2))
 
 
+def test_rolling_history_same_place_controls_do_not_see_their_own_fire():
+    """F5 regression: a d+7 same-place control must not count its own case fire
+    (7 days earlier, 0 m away) as a past fire. Controls take the history at the
+    case date, so a fire and its own controls share one history."""
+    lat0, lon0 = 37.0, -120.0
+    case = pd.DataFrame({"sample_id": [10, 11], "lat": [lat0, lat0 + 0.5], "lon": [lon0, lon0],
+                         "date": pd.to_datetime(["2008-07-01", "2008-08-15"]), "fire_acres": 1.0,
+                         "label": 1, "split": "train", "pair_id": [100, 101]})
+    older = pd.DataFrame({"lat": [lat0 + km_to_dlat(2.0)], "lon": [lon0],
+                          "date": pd.to_datetime(["2003-01-01"])})          # 2 km from case 10
+    week = pd.DataFrame({"lat": [lat0 + km_to_dlat(0.3)], "lon": [lon0],
+                         "date": pd.to_datetime(["2008-07-04"])})           # between case and d+7
+    allf = pd.concat([case[["lat", "lon", "date"]], older, week], ignore_index=True)
+    # make_xover with only the case fires as blockers (the 'week' fire would drop
+    # the d+7 control; here we want the control kept to test the history)
+    x, _ = B.make_xover(case, case[["lat", "lon", "date"]], 20_000_000)
+    ref = B.case_reference_dates(x)
+    fire_date = x.pair_id.map(case.set_index("pair_id").date)
+    assert (ref.values == fire_date.values).all()          # every row's window ends at its case date
+    h = B.rolling_history(x.assign(hist_ref_date=ref), allf).set_index("sample_id")
+    x = x.set_index("sample_id")
+    for pid in (100, 101):
+        rows = x.index[x.pair_id == pid]
+        sub = h.loc[rows, ["hist_n_1km", "hist_n_5km", "hist_n_10km", "hist_nearest_km"]]
+        assert len(rows) == 3
+        assert (sub.nunique(dropna=False) == 1).all()       # identical within the pair
+    near = h.loc[x.index[x.pair_id == 100], "hist_nearest_km"]
+    assert np.allclose(near, 2.0, atol=1e-3)               # the 2003 fire, not the case (0 m) or week fire
+    assert (h.loc[x.index[x.pair_id == 100], "hist_n_1km"] == 0).all()
+    # the old behaviour (own date) would leak: d+7 control sees its case fire at 0 m
+    old = B.rolling_history(x.reset_index(), allf).set_index("sample_id")
+    d7 = x.index[(x.pair_id == 100) & (x.label == 0) & (x.date > pd.Timestamp("2008-07-01"))]
+    assert old.loc[d7, "hist_nearest_km"].iloc[0] < 1e-6
+    # samples_all-style rows (no-fire PLACES elsewhere) keep their own date
+    s = pd.DataFrame({"lat": [lat0, lat0 + 1.0], "lon": [lon0, lon0 + 1.0],
+                      "date": pd.to_datetime(["2008-07-01", "2008-07-20"]), "label": [1, 0], "pair_id": [7, 7]})
+    assert (B.case_reference_dates(s).values == s.date.values).all()
+
+
 # ---------------------------------------------------------------- season cells
 def test_assign_cells_cap():
     cells = pd.DataFrame({"lat": [37.0, 38.0], "lon": [-120.0, -120.0]})

@@ -47,6 +47,17 @@ FOD fires (any size or cause, WUI or not, as history.py) discovered in
 starts on 1992-01-01, so windows of samples dated before 2002-01-01 are
 truncated (a 2001-07-01 sample sees 1992-01-01 .. 2001-06-30, 9.5 years);
 window_years records the length actually covered.
+Same-place controls (the d-7 / d+7 rows of the *xover files) take the history
+of their pair's FIRE row, i.e. the window ends the day before the case fire's
+date: D_ref = case date (hist_ref_date). Without this a d+7 control counts its
+own case fire (7 days earlier, 0 m away) as a past fire: a direct label leak
+(review finding F5; before v4 every d+7 control had a past fire < 1 m).
+Computing at the case date was chosen over "own date minus the own fire"
+because it also drops every other fire of the week between the case and the
+d+7 control (those cluster around the case in space and time and would leak
+it too), and because it makes history identical within a same-place pair, as
+a place attribute should be in a case-crossover comparison: only weather
+then differs between a fire and its own controls. See case_reference_dates.
 
 Run (from code/):
   python -m wildfire.build_samples ca0111      -> data/new/new_samples_ca0111.csv, ..xover.csv
@@ -481,14 +492,35 @@ def build_season(mapmonth, fires_wui, out_dir, logfile=None):
 
 
 # ------------------------------------------------------------------ rolling history
+def case_reference_dates(samples, tol_deg=1e-9):
+    """Reference date for the rolling fire history of each row: the row's own
+    date, except for same-place controls (label 0, same pair_id and the same
+    point as their pair's fire row), which get their case fire's date.
+    Returns a datetime64 Series aligned to samples (F5 fix, see module doc)."""
+    s = samples[["lat", "lon", "date", "label", "pair_id"]].copy()
+    s["date"] = pd.to_datetime(s.date)
+    f = s[s.label == 1].drop_duplicates("pair_id").set_index("pair_id")
+    ref = s.date.copy()
+    ctl = (s.label == 0) & s.pair_id.isin(f.index)
+    if ctl.any():
+        fp = f.reindex(s.loc[ctl, "pair_id"])
+        same = ((np.abs(fp.lat.to_numpy() - s.loc[ctl, "lat"].to_numpy()) <= tol_deg) &
+                (np.abs(fp.lon.to_numpy() - s.loc[ctl, "lon"].to_numpy()) <= tol_deg))
+        idx = s.index[ctl][same]
+        ref.loc[idx] = fp.date.to_numpy()[same]
+    return ref
+
+
 def rolling_history(samples, fires, years=HIST_YEARS, radii=HIST_RADII, first_day=FOD_FIRST_DAY,
                     chunk=2000, log_fn=None):
     """Fires discovered in [date - years, date) around each sample: counts within
     each radius (km, inclusive) and distance to the nearest one (km).
-    samples: sample_id, lat, lon, date; fires: lat, lon, date."""
+    samples: sample_id, lat, lon, date (+ optional hist_ref_date: the date the
+    window ends at, e.g. the case date for same-place controls, see
+    case_reference_dates); fires: lat, lon, date."""
     from sklearn.neighbors import BallTree
     s = samples[["sample_id", "lat", "lon", "date"]].copy()
-    s["date"] = pd.to_datetime(s.date)
+    s["date"] = pd.to_datetime(samples["hist_ref_date"] if "hist_ref_date" in samples else s.date)
     ud = pd.Series(pd.to_datetime(s.date.unique()))
     lo = pd.Series([d - pd.DateOffset(years=years) for d in ud], index=ud)
     s["lo"] = s.date.map(lo)
@@ -736,7 +768,11 @@ def main(argv=None):
         for d, f in files:
             cp = out / f"_history_rolling_{Path(f).stem}.csv"
             if not cp.exists():
-                s = pd.read_csv(d / f, usecols=["sample_id", "lat", "lon", "date"]).drop_duplicates("sample_id")
+                s = pd.read_csv(d / f, usecols=["sample_id", "lat", "lon", "date", "label", "pair_id"])
+                s = s.drop_duplicates("sample_id").reset_index(drop=True)
+                s["hist_ref_date"] = case_reference_dates(s)
+                n_ref = int((s.hist_ref_date != pd.to_datetime(s.date)).sum())
+                L(f"  {f}: {n_ref} same-place controls use their case fire's date")
                 h = rolling_history(s, fires, log_fn=L)
                 history_columns(h).to_csv(cp, index=False)
                 L(f"  {f}: {len(h)} rows, nearest beyond 10 km at {h.attrs['n_fallback_locations']} locations, "
@@ -766,7 +802,9 @@ def main(argv=None):
             fires = load_fod(a.fod or fod, sorted(set(states) | {"CA"} | set(WEST_STATES)), None)
             parts = []
             for f in (f"new_samples_{a.tag}.csv", f"new_samples_{a.tag}xover.csv"):
-                s = pd.read_csv(out / f, usecols=["sample_id", "lat", "lon", "date"])
+                s = pd.read_csv(out / f, usecols=["sample_id", "lat", "lon", "date", "label", "pair_id"])
+                s = s.reset_index(drop=True)
+                s["hist_ref_date"] = case_reference_dates(s)
                 parts.append(history_columns(rolling_history(s, fires, log_fn=L)))
             pd.concat(parts).drop_duplicates("sample_id").to_csv(p, index=False)
             L(f"-> {p.name}")
