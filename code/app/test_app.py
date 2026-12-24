@@ -59,8 +59,11 @@ with sync_playwright() as pw:
             want = (round(100 * met["chosen"]["capture"]["top10_per_day"]), round(100 * met["chosen"]["capture"]["top20_per_day"]))
             check("model switch to LightGBM: month capture matches E17", f"held {want[0]}%" in title and f"held {want[1]}%" in title, title)
             s = [page.text_content(f"#{k}") for k in ("sFires", "s10", "s20", "sExp")]
-            check("LightGBM 24 Oct day stats match E17 figure day (24 cells, 4 top-10, 8 top-20, 7.1 expected)",
-                  s[1:] == ["4", "8", "7.1"] and "24 cells" in page.text_content("#sFiresL"), s)
+            fd = json.loads(Path("/home/claude/work/results/map_oct2019.json").read_text())["figure_days"]["24"]
+            want = [str(fd["in_top10"]), str(fd["in_top20"]), f"{fd['expected_fires']:.1f}"]
+            check(f"LightGBM 24 Oct day stats match E17 figure day ({fd['fire_celldays']} cells, {want[0]} top-10, "
+                  f"{want[1]} top-20, {want[2]} expected)",
+                  s[1:] == want and f"{fd['fire_celldays']} cells" in page.text_content("#sFiresL"), s)
             page.click("#moreModels summary")
             page.click("#seg2 button[data-m=v1both]")
             page.wait_for_timeout(200)

@@ -342,7 +342,10 @@ def step_assemble():
                 f"top 20%/day {red['diff']['top20']:+.4f} (all within 0.005). The app's map values still come from the "
                 "full 300-tree forest; only the explanation bars use the reduced forest.")
     else:
-        rtxt = f" Full 300-tree forest ({t.get('ms_per_row', float('nan')):.0f} ms/row on 500 rows)."
+        fc = s.get("fast_check", {})
+        rtxt = (f" Full 300-tree forest ({t['ms_per_row']:.0f} ms/row on 500 rows)." if "ms_per_row" in t else
+                f" Full 300-tree forest, computed with fasttreeshap 'v1' (the same exact algorithm; checked against "
+                f"shap.TreeExplainer on {fc.get('rows', 200)} rows: max difference {fc.get('max_abs_diff', float('nan')):.1e}).")
     log_md(f"## E19 RF per-cell-day SHAP explanations, October 2019 ({stamp()}) -> results/map_oct2019_shap_top5_rf.csv.gz, "
            f"results/map_oct2019_shap_rf.json\n\n{note}{rtxt} {n} cell-days, {len(cols)} inputs in {len(groups)} groups; "
            f"values in probability units of the raw score. Additivity max |base + sum - predict_proba| = {err_all:.2e} "

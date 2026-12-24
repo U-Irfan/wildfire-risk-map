@@ -1,0 +1,80 @@
+{
+  "note": "Exact TreeSHAP (shap.TreeExplainer, tree_path_dependent) of the E17b random forest (10 d summary weather + fire history + WUI block, max_depth 15, min_samples_leaf 5, seed 0, 300 trees).",
+  "n_trees_explained": 300,
+  "n_trees_map_model": 300,
+  "groups": [
+    "WUI block",
+    "fire history",
+    "humidity",
+    "population",
+    "rain",
+    "soil moisture",
+    "temperature",
+    "terrain",
+    "vegetation",
+    "wind"
+  ],
+  "n_inputs": 83,
+  "n_rows": 155093,
+  "additivity": {
+    "max_abs_error_all_rows": 1.429673676112131e-07,
+    "max_abs_error_sample_2000": 8.077842417186787e-08,
+    "what": "|base_value + sum of group contributions - predict_proba| (probability units)"
+  },
+  "explained_vs_map_model_max_abs_diff": 2.220446049250313e-16,
+  "timing": null,
+  "reduced": null,
+  "mean_abs_contribution": {
+    "WUI block": 0.01450579334050417,
+    "fire history": 0.1161702424287796,
+    "humidity": 0.016525985673069954,
+    "population": 0.003607897786423564,
+    "rain": 0.012343906797468662,
+    "soil moisture": 0.03271782025694847,
+    "temperature": 0.0072769830003380775,
+    "terrain": 0.018741527572274208,
+    "vegetation": 0.005042375065386295,
+    "wind": 0.020812304690480232
+  },
+  "share_top1": {
+    "fire history": 0.8128348797173309,
+    "soil moisture": 0.08051943027731748,
+    "terrain": 0.04133004068526626,
+    "wind": 0.03842210802550727,
+    "humidity": 0.01123197049512228,
+    "WUI block": 0.008427201743470046,
+    "rain": 0.0070344889840289375,
+    "temperature": 0.0001805368391868105,
+    "population": 1.934323277001541e-05
+  },
+  "share_positive": {
+    "WUI block": 0.4492723720606346,
+    "fire history": 0.15891755269418995,
+    "humidity": 0.8347958966555551,
+    "population": 0.7241203664897835,
+    "rain": 0.8430812480253783,
+    "soil moisture": 0.6730542319769429,
+    "temperature": 0.5775180053258367,
+    "terrain": 0.6174875719729452,
+    "vegetation": 0.5169994777327153,
+    "wind": 0.7206063458698975
+  },
+  "columns": [
+    "sample_id",
+    "date",
+    "base_value",
+    "model_output",
+    "group1",
+    "contrib1",
+    "group2",
+    "contrib2",
+    "group3",
+    "contrib3",
+    "group4",
+    "contrib4",
+    "group5",
+    "contrib5"
+  ],
+  "units": "probability of the raw (1 fire : 2 no-fire) RF score; calibrated p = prior_correct(score, pi)",
+  "pi": 0.0013402096990653533
+}
