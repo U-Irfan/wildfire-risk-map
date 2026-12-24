@@ -1,0 +1,227 @@
+{
+  "where": {
+    "n_new": 74568,
+    "n_old": 74568,
+    "n_common": 74568,
+    "missing_share_60": 0.017514215212959983,
+    "bands": {
+      "temperature_2m_max": {
+        "max_abs_diff": 0.0004999999999881766,
+        "mean_abs_diff": 0.0002500433092845854,
+        "share_exact": 0.00012148180502852775,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.017514215212959983,
+        "share_missing_mismatch": 0.0
+      },
+      "temperature_2m_min": {
+        "max_abs_diff": 0.0004999999999881766,
+        "mean_abs_diff": 0.00024973560385421116,
+        "share_exact": 0.0001228467691299719,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.017514215212959983,
+        "share_missing_mismatch": 0.0
+      },
+      "dewpoint_temperature_2m": {
+        "max_abs_diff": 0.0004999999999881766,
+        "mean_abs_diff": 0.0002501133649936836,
+        "share_exact": 2.729928202888264e-06,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.017514215212959983,
+        "share_missing_mismatch": 0.0
+      },
+      "total_precipitation_sum": {
+        "max_abs_diff": 4.9999323422526005e-08,
+        "mean_abs_diff": 2.3612695907880886e-08,
+        "share_exact": 0.16709890529879065,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.017514215212959983,
+        "share_missing_mismatch": 0.0
+      },
+      "u_component_of_wind_10m": {
+        "max_abs_diff": 0.0004999999999999449,
+        "mean_abs_diff": 0.0002497318322967939,
+        "share_exact": 1.364964101444132e-06,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.017514215212959983,
+        "share_missing_mismatch": 0.0
+      },
+      "v_component_of_wind_10m": {
+        "max_abs_diff": 0.0004999996821086761,
+        "mean_abs_diff": 0.0002502918382784564,
+        "share_exact": 0.0,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.017514215212959983,
+        "share_missing_mismatch": 0.0
+      },
+      "volumetric_soil_water_layer_1": {
+        "max_abs_diff": 5.000000000000143e-05,
+        "mean_abs_diff": 2.5019475510911204e-05,
+        "share_exact": 1.2284676912997189e-05,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.017514215212959983,
+        "share_missing_mismatch": 0.0
+      }
+    },
+    "clim_rows": 74568,
+    "clim_missing_share": 0.017514215212959983,
+    "clim_sd_zero_share": {
+      "temperature_2m_max": 0.0,
+      "temperature_2m_min": 0.0,
+      "dewpoint_temperature_2m": 0.0,
+      "total_precipitation_sum": 0.0,
+      "u_component_of_wind_10m": 0.0,
+      "v_component_of_wind_10m": 0.0,
+      "volumetric_soil_water_layer_1": 2.68211565282695e-05
+    }
+  },
+  "when": {
+    "n_new": 60317,
+    "n_old": 60317,
+    "n_common": 60317,
+    "missing_share_60": 0.013362733557703467,
+    "bands": {
+      "temperature_2m_max": {
+        "max_abs_diff": 0.0004999999999881766,
+        "mean_abs_diff": 0.0002501282906452469,
+        "share_exact": 0.00011426458973971198,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.013362733557703467,
+        "share_missing_mismatch": 0.0
+      },
+      "temperature_2m_min": {
+        "max_abs_diff": 0.0004999999999881766,
+        "mean_abs_diff": 0.0002499607260598864,
+        "share_exact": 0.00011426458973971198,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.013362733557703467,
+        "share_missing_mismatch": 0.0
+      },
+      "dewpoint_temperature_2m": {
+        "max_abs_diff": 0.0004999999999881766,
+        "mean_abs_diff": 0.00025007572588477665,
+        "share_exact": 1.680361613819294e-06,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.013362733557703467,
+        "share_missing_mismatch": 0.0
+      },
+      "total_precipitation_sum": {
+        "max_abs_diff": 4.999881991825614e-08,
+        "mean_abs_diff": 2.3551557353597705e-08,
+        "share_exact": 0.17506847473576315,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.013362733557703467,
+        "share_missing_mismatch": 0.0
+      },
+      "u_component_of_wind_10m": {
+        "max_abs_diff": 0.0004999968210852579,
+        "mean_abs_diff": 0.0002498004441559548,
+        "share_exact": 1.680361613819294e-06,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.013362733557703467,
+        "share_missing_mismatch": 0.0
+      },
+      "v_component_of_wind_10m": {
+        "max_abs_diff": 0.0004999999999999449,
+        "mean_abs_diff": 0.0002502419031320782,
+        "share_exact": 0.0,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.013362733557703467,
+        "share_missing_mismatch": 0.0
+      },
+      "volumetric_soil_water_layer_1": {
+        "max_abs_diff": 5.000000000000143e-05,
+        "mean_abs_diff": 2.5038668654990663e-05,
+        "share_exact": 1.1762531296735058e-05,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.013362733557703467,
+        "share_missing_mismatch": 0.0
+      }
+    },
+    "clim_rows": 60317,
+    "clim_missing_share": 0.013362733557703467,
+    "clim_sd_zero_share": {
+      "temperature_2m_max": 0.0,
+      "temperature_2m_min": 0.0,
+      "dewpoint_temperature_2m": 0.0,
+      "total_precipitation_sum": 0.0,
+      "u_component_of_wind_10m": 0.0,
+      "v_component_of_wind_10m": 0.0,
+      "volumetric_soil_water_layer_1": 0.0
+    }
+  },
+  "mapmonth": {
+    "n_new": 155093,
+    "n_old": 155093,
+    "n_common": 155093,
+    "missing_share_60": 0.026184289426344192,
+    "bands": {
+      "temperature_2m_max": {
+        "max_abs_diff": 0.0004999999999881766,
+        "mean_abs_diff": 0.0002502661267303473,
+        "share_exact": 1.7877006197362148e-05,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.026184289426344192,
+        "share_missing_mismatch": 0.0
+      },
+      "temperature_2m_min": {
+        "max_abs_diff": 0.0004999999999881766,
+        "mean_abs_diff": 0.00025029955405822253,
+        "share_exact": 0.0001853911753800519,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.026184289426344192,
+        "share_missing_mismatch": 0.0
+      },
+      "dewpoint_temperature_2m": {
+        "max_abs_diff": 0.0004999796549896018,
+        "mean_abs_diff": 0.0002503262768352926,
+        "share_exact": 0.0,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.026184289426344192,
+        "share_missing_mismatch": 0.0
+      },
+      "total_precipitation_sum": {
+        "max_abs_diff": 4.999569025530969e-08,
+        "mean_abs_diff": 2.1890196564106426e-08,
+        "share_exact": 0.22260448116955348,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.026184289426344192,
+        "share_missing_mismatch": 0.0
+      },
+      "u_component_of_wind_10m": {
+        "max_abs_diff": 0.0004999898274740122,
+        "mean_abs_diff": 0.0002494122207948793,
+        "share_exact": 0.0,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.026184289426344192,
+        "share_missing_mismatch": 0.0
+      },
+      "v_component_of_wind_10m": {
+        "max_abs_diff": 0.0004999965031942111,
+        "mean_abs_diff": 0.000249966235478399,
+        "share_exact": 0.0,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.026184289426344192,
+        "share_missing_mismatch": 0.0
+      },
+      "volumetric_soil_water_layer_1": {
+        "max_abs_diff": 5.000000000000143e-05,
+        "mean_abs_diff": 2.497346960862835e-05,
+        "share_exact": 0.0,
+        "share_within_rounding": 1.0,
+        "share_both_missing": 0.026184289426344192,
+        "share_missing_mismatch": 0.0
+      }
+    },
+    "clim_rows": 155093,
+    "clim_missing_share": 0.026184289426344192,
+    "clim_sd_zero_share": {
+      "temperature_2m_max": 0.0,
+      "temperature_2m_min": 0.0,
+      "dewpoint_temperature_2m": 0.0,
+      "total_precipitation_sum": 0.0,
+      "u_component_of_wind_10m": 0.0,
+      "v_component_of_wind_10m": 0.0,
+      "volumetric_soil_water_layer_1": 0.0001998800719568259
+    }
+  }
+}

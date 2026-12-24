@@ -57,10 +57,12 @@ class LightGBM:
     name = "LightGBM"
 
     def __init__(self, num_leaves=31, learning_rate=0.1, n_estimators=2000,
-                 early_stopping=True, seed=0, n_jobs=2):
+                 early_stopping=True, seed=0, n_jobs=2, **extra):
+        # extra: further LGBMClassifier settings, e.g. subsample=0.8,
+        # subsample_freq=1, colsample_bytree=0.8 so that seeds differ
         self.kw = dict(num_leaves=num_leaves, learning_rate=learning_rate,
                        n_estimators=n_estimators, random_state=seed,
-                       n_jobs=n_jobs, verbose=-1)
+                       n_jobs=n_jobs, verbose=-1, **extra)
         self.early_stopping = early_stopping
 
     def fit(self, train, val=None):
