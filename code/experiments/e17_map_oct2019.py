@@ -1,0 +1,338 @@
+"""E17: October 2019 daily risk maps with the chosen models (E16).
+
+Models are trained on 2012-2018 (where task, training rows only) with the
+E16 choice for 'where + history + block' (the map model), 'where'
+(conditions only) and a history-only LightGBM (fire history + WUI block
+inputs only, E1 grid tuned on 2019 like every other setting), with a fixed
+number of trees / epochs (no early stopping), as in E10. They score every
+cell-day of October 2019 (5,003 WUI cells x 31 days = 155,093). October
+2019 is validation-year data, so this is not a test result.
+
+Scores are prior-corrected exactly as in E10 (pi = October 2012-18 base
+rate per cell-day, training ratio 1:2) and turned into the E10 risk levels
+(multiples of pi). Capture rates: share of the observed fire cell-days
+(fires assigned to their nearest cell, as in E10) that fall in the riskiest
+10% / 20% of cells of their day (per-day ranking, summed over the month),
+and with one ranking pooled over the whole month. Per-cell-day output for
+the web app: results/map_oct2019_predictions.csv.gz.
+
+python experiments/e17_map_oct2019.py -> results/map_oct2019.json, results/map_oct2019_predictions.csv.gz,
+figures/map_oct2019_10.png, figures/map_oct2019_24.png, figures/map_oct2019_month.png
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy.stats import rankdata
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from wildfire import longhist  # noqa: E402
+from wildfire.calibration import prior_correct, reliability  # noqa: E402
+from wildfire.config import BLOCK, CACHE, COLOURS, HISTORY, RESULTS, set_style  # noqa: E402
+from wildfire.data import VARIANTS, build_arrays, fixed_inputs, load_task  # noqa: E402
+from wildfire.evaluate import metrics  # noqa: E402
+from wildfire.io import load_json, load_preds, log_md, md_table, save_fig, save_json, save_preds, stamp  # noqa: E402
+from wildfire.longrun import BAG  # noqa: E402
+from wildfire.models import LGB_GRID, make  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from e10_calibration import LEVELS, cell_fires  # noqa: E402
+
+LOW, HIGH = "#fff3e0", "#b30000"
+DAYS = [10, 24]
+OUT_CSV = RESULTS / "map_oct2019_predictions.csv.gz"
+
+
+def level_of(ratio):
+    lab = np.empty(len(ratio), object)
+    for lo, hi, l in LEVELS:
+        lab[(ratio >= lo) & (ratio < hi)] = l.split(" (")[0]
+    return lab
+
+
+def map_arrays(c, var):
+    """Training arrays (2012-2018 rows of the where task) and map arrays for a
+    chosen configuration c (from model_choice.json)."""
+    task, hist = VARIANTS[var]
+    df = load_task(task)
+    tr = (df.split == "train").to_numpy()
+    rep = "summary" if c["inputs"]["weather_representation"] == "summary" else "seq"
+    fixed = fixed_inputs(hist)
+    a = longhist.build(task, tr, c["history_length_days"], c["channels"], rep, fixed)
+    A = a.subset(np.where(tr)[0])
+    M = longhist.build("mapmonth", None, c["history_length_days"], c["channels"], rep, fixed, stats=a.stats)
+    A.flat_cols = M.flat_cols = a.flat_cols
+    return A, M
+
+
+def fit_fixed(c, A, seed=0, bag=False):
+    m = c["model"]
+    if m.startswith("LightGBM"):
+        cfg = dict(c["config"])
+        return make("LightGBM", seed=seed, n_estimators=int(c["best_iteration"]), early_stopping=False,
+                    **cfg, **(BAG if bag else {})).fit(A, None)
+    if m == "RF":
+        return make("RF", random_state=seed, **c["config"]).fit(A, None)
+    if m.startswith("LSTM"):
+        return make("LSTM", seed=seed, epochs_fixed=int(c["best_epoch"]), **c["config"]).fit(A, None)
+    raise ValueError(f"cannot refit {m} for the map")
+
+
+def member_cfg(var, key):
+    for name in ("seeds", "history_length", "anomalies"):
+        r = load_json(name).get(var, {}).get(key)
+        if r:
+            return r
+    raise KeyError(key)
+
+
+def score_choice(var, tag):
+    """Map scores of the E16 choice for var (cached)."""
+    cached = load_preds("mapmonth", tag)
+    if cached is not None:
+        return cached[1], None
+    c = load_json("model_choice")[var]
+    A, M = map_arrays(c, var)
+    if c["model"] in ("LightGBM", "RF", "LSTM"):
+        model = fit_fixed(c, A)
+        p = model.predict(M)
+    elif c["model"] in ("LightGBM 3-seed ensemble", "LSTM 3-seed mean"):
+        ps = []
+        for k in c["members"]:
+            r = member_cfg(var, k)
+            cc = dict(c, config=r["config"], best_iteration=r.get("best_iteration"), best_epoch=r.get("best_epoch"))
+            ps.append(fit_fixed(cc, A, seed=r["seed"], bag="|bag" in k).predict(M))
+        model, p = None, np.mean(ps, 0)
+    else:
+        raise ValueError("the rank ensemble is not a probability; not used for the map")
+    save_preds("mapmonth", tag, M.meta.sample_id.to_numpy(), p)
+    if c["model"] == "LightGBM":
+        model.m.booster_.save_model(str(CACHE / f"map_lgb_{var}.txt"))
+    return p, model
+
+
+def score_history_only():
+    cached = load_preds("mapmonth", "v3_history_only")
+    hist_cols = BLOCK + HISTORY
+    if cached is not None:
+        return cached[1], load_json("map_oct2019").get("history_only_model", {})
+    df = load_task("where")
+    tr = (df.split == "train").to_numpy(); va = (df.split == "val").to_numpy()
+    a = build_arrays(df, tr, daily_vars=[], fixed_cols=hist_cols)
+    A, V = a.subset(np.where(tr)[0]), a.subset(np.where(va)[0])
+    best = None
+    for cfg in LGB_GRID:
+        m = make("LightGBM", **cfg).fit(A, V)
+        ap = metrics(V.y, m.predict(V))["AUPRC"]
+        if best is None or ap > best[0]:
+            best = (ap, cfg, m.best_iteration)
+    ap, cfg, it = best
+    from wildfire.data import load_map
+    mm = load_map()
+    M = build_arrays(mm, None, daily_vars=[], fixed_cols=hist_cols, stats=a.stats)
+    m = make("LightGBM", n_estimators=int(it), early_stopping=False, **cfg).fit(A, None)
+    p = m.predict(M)
+    save_preds("mapmonth", "v3_history_only", mm.sample_id.to_numpy(), p)
+    return p, {"inputs": hist_cols, "config": cfg, "best_iteration": int(it), "AUPRC_2019_where": float(ap)}
+
+
+def day_rank(m, p):
+    """Per-day percentile rank 0-99 (99 = riskiest 1% of cells that day)."""
+    r = np.zeros(len(p), np.int16)
+    for d, idx in m.groupby("date").indices.items():
+        rk = rankdata(p[idx], method="average")
+        r[idx] = np.clip(np.floor(100 * (rk - 1) / len(idx)), 0, 99).astype(np.int16)
+    return r
+
+
+def evaluate_map(m, p, pi):
+    y = m.fire.values
+    pc = prior_correct(p, pi)
+    r = metrics(y, p)
+    rk = day_rank(m, p)
+    rel, ece, brier = reliability(y, pc, n_bins=10, strategy="quantile")
+    res = {"AUROC_cellday": r["AUROC"], "AUPRC_cellday": r["AUPRC"], "chance": r["chance"],
+           "expected_fires": float(pc.sum()), "observed_fire_celldays": int(y.sum()),
+           "observed_fires": int(m.n_obs.sum()), "ECE_corrected": ece, "Brier_corrected": brier,
+           "reliability_deciles": rel, "capture": {}}
+    for top in (10, 20):
+        hit = rk >= 100 - top
+        res["capture"][f"top{top}_per_day"] = float(y[hit].sum() / y.sum())
+        res["capture"][f"top{top}_share_celldays"] = float(hit.mean())
+        thr = np.quantile(p, 1 - top / 100)
+        res["capture"][f"top{top}_pooled_month"] = float(y[p >= thr].sum() / y.sum())
+        daily = m.assign(h=hit & (y == 1)).groupby("date").agg(f=("fire", "sum"), h=("h", "sum"))
+        res["capture"][f"top{top}_daily_median_on_days_with_fires"] = float(
+            (daily.h[daily.f > 0] / daily.f[daily.f > 0]).median())
+    lv = {}
+    ratio = pc / pi
+    avg = y.mean()
+    for lo, hi, lab in LEVELS:
+        s = (ratio >= lo) & (ratio < hi)
+        lv[lab] = {"share_celldays": float(s.mean()), "n_celldays": int(s.sum()),
+                   "observed_fire_celldays": int(y[s].sum()),
+                   "observed_rate": float(y[s].mean()) if s.any() else float("nan"),
+                   "observed_rate_vs_average": float(y[s].mean() / avg) if s.any() else float("nan"),
+                   "mean_corrected_p": float(pc[s].mean()) if s.any() else float("nan")}
+    res["levels"] = lv
+    return res, pc, rk
+
+
+def outline(cells):
+    import shapely
+    from shapely.geometry import MultiPoint
+    pts = MultiPoint(list(zip(cells.lon, cells.lat)))
+    h = shapely.concave_hull(pts, ratio=0.08)
+    return h.buffer(0.08)
+
+
+def map_fig(m, day, pc, rk, title_model, cap, hull):
+    from matplotlib.colors import LinearSegmentedColormap
+    plt = set_style()
+    cmap = LinearSegmentedColormap.from_list("risk", [LOW, HIGH])
+    d = m.date == pd.Timestamp(2019, 10, day)
+    sub = m[d]; r = rk[d.values]
+    fig, ax = plt.subplots(figsize=(6.4, 7.2))
+    geoms = getattr(hull, "geoms", [hull])
+    for g in geoms:
+        x, y = g.exterior.xy
+        ax.fill(x, y, color="#f5f5f5", lw=0.6, ec="#bbbbbb", zorder=0)
+    lo = r < 80
+    ax.scatter(sub.lon[lo], sub.lat[lo], c=r[lo], cmap=cmap, vmin=0, vmax=99, s=3, lw=0, zorder=1)
+    sc = ax.scatter(sub.lon[~lo], sub.lat[~lo], c=r[~lo], cmap=cmap, vmin=0, vmax=99, s=9, lw=0.25,
+                    edgecolors="#7a0000", zorder=2)
+    f = sub[sub.fire == 1]
+    rf = r[(sub.fire == 1).values]
+    ax.scatter(f.lon, f.lat, s=60, facecolors="none", edgecolors=COLOURS["text"], lw=1.1, zorder=3)
+    caught = int((rf >= 80).sum())
+    ax.set_aspect(1 / np.cos(np.deg2rad(37)))
+    ax.set_xlabel("Longitude"); ax.set_ylabel("Latitude")
+    ax.set_title(f"Fire-start risk at the wild-urban interface, {day} October 2019\n"
+                 f"{title_model}", fontsize=9)
+    cb = fig.colorbar(sc, ax=ax, shrink=0.6, pad=0.02)
+    cb.set_label("Risk rank that day (0 = lowest, 99 = highest)")
+    cb.ax.axhline(80, color=COLOURS["text"], lw=0.8)
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Line2D([], [], marker="o", ls="", mfc=HIGH, mec="#7a0000", ms=4, label="Riskiest 20% of cells"),
+                       Line2D([], [], marker="o", ls="", mfc="none", mec=COLOURS["text"], ms=7,
+                              label=f"Fire started ({len(f)}; {caught} in riskiest 20%)")],
+              loc="lower left", fontsize=7)
+    return fig
+
+
+def month_fig(res):
+    plt = set_style()
+    show = [("Chance", None, COLOURS["chance"]), ("History only", "history_only", "#f6b48f"),
+            ("Conditions only", "conditions_only", "#e8743b"), ("E10 random forest", "E10_RF", COLOURS["RF"]),
+            ("Chosen (combined)", "chosen", HIGH)]
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    x = np.arange(2); w = 0.16
+    for i, (lab, k, col) in enumerate(show):
+        vals = [0.10, 0.20] if k is None else [res[k]["capture"]["top10_per_day"], res[k]["capture"]["top20_per_day"]]
+        ax.bar(x + (i - 2) * w, vals, w, color=col, label=lab)
+        for xi, v in zip(x, vals):
+            ax.text(xi + (i - 2) * w, v + 0.006, f"{v * 100:.0f}%", ha="center", fontsize=7)
+    n = res["chosen"]["observed_fire_celldays"]
+    ax.set_xticks(x, ["Riskiest 10% of cells each day", "Riskiest 20% of cells each day"])
+    ax.set_ylabel(f"Share of the {n} fire cell-days caught")
+    ax.set_title("October 2019: share of observed fire starts in the cells flagged as riskiest that day", fontsize=10)
+    ax.legend(fontsize=8, loc="upper left")
+    ax.set_ylim(0, max(0.6, ax.get_ylim()[1]))
+    return fig
+
+
+def main():
+    out = load_json("map_oct2019")
+    cal = load_json("calibration")
+    pi = cal["base_rate"]["pi_october_2012_2018"]
+    m, cells, f = cell_fires()
+    oct19 = f[(f.date >= "2019-10-01") & (f.date <= "2019-10-31")]
+    obs = oct19.groupby(["cell", "date"]).size().rename("n_obs").reset_index()
+    m = m.merge(obs, on=["cell", "date"], how="left")
+    m["n_obs"] = m.n_obs.fillna(0).astype(int)
+    m["fire"] = (m.n_obs > 0).astype(int)
+    choice = load_json("model_choice")
+    out["pi"] = pi
+    out["choice"] = {v: {k: choice[v][k] for k in ("model", "history_length_days", "anomalies", "channels",
+                                                   "AUPRC_2019")} for v in ("where_hist", "where")}
+    score_choice("where_hist", "v3_chosen_where_hist")
+    print("chosen scored", flush=True)
+    score_choice("where", "v3_chosen_where")
+    print("conditions scored", flush=True)
+    _, out["history_only_model"] = score_history_only()
+
+    def align(tag):
+        r = load_preds("mapmonth", tag)
+        s = dict(zip(r[0], r[1]))
+        return np.array([s[i] for i in m.sample_id])
+    P = {"chosen": align("v3_chosen_where_hist"), "conditions_only": align("v3_chosen_where"),
+         "history_only": align("v3_history_only"), "E10_RF": align("RF"), "E10_LightGBM": align("LightGBM")}
+    res, keep = {}, {}
+    for k, p in P.items():
+        res[k], pc, rk = evaluate_map(m, p, pi)
+        keep[k] = (pc, rk)
+        print(k, {kk: round(v, 4) for kk, v in res[k]["capture"].items()}, round(res[k]["AUROC_cellday"], 4),
+              round(res[k]["expected_fires"], 1), flush=True)
+    out["models"] = res
+    save_json("map_oct2019", out)
+    # per-cell-day predictions for the web app
+    pc, rk = keep["chosen"]
+    pred = pd.DataFrame({"sample_id": m.sample_id, "cell": m.cell, "lat": m.lat.round(5), "lon": m.lon.round(5),
+                         "date": m.date.dt.strftime("%Y-%m-%d"), "score": np.round(P["chosen"], 6),
+                         "p_fire": np.round(pc, 7), "risk_level": level_of(pc / pi), "day_rank": rk,
+                         "fire": m.fire, "n_fires": m.n_obs})
+    pred.to_csv(OUT_CSV, index=False, compression="gzip")
+    c = choice["where_hist"]
+    lab = (f"Chosen model: {c['model']}, {c['history_length_days']} days of weather"
+           f"{' + anomalies' if c['anomalies'] else ''}, fire history and WUI block inputs")
+    hull = outline(cells)
+    for day in DAYS:
+        fig = map_fig(m, day, pc, rk, lab, None, hull)
+        save_fig(fig, f"map_oct2019_{day}")
+    save_fig(month_fig(res), "map_oct2019_month")
+    # day stats for the two figure days
+    out["figure_days"] = {}
+    for day in DAYS:
+        d = (m.date == pd.Timestamp(2019, 10, day)).values
+        out["figure_days"][day] = {"fire_celldays": int(m.fire.values[d].sum()),
+                                   "in_top20": int(((rk >= 80) & d & (m.fire.values == 1)).sum()),
+                                   "in_top10": int(((rk >= 90) & d & (m.fire.values == 1)).sum()),
+                                   "expected_fires": float(pc[d].sum())}
+    save_json("map_oct2019", out)
+    rows, lrows = [], []
+    names = {"chosen": "chosen (where + history + block)", "conditions_only": "conditions only (where)",
+             "history_only": "history only (fire history + WUI block)", "E10_RF": "E10 RF",
+             "E10_LightGBM": "E10 LightGBM"}
+    for k, r in res.items():
+        rows.append({"model": names[k], "AUROC": r["AUROC_cellday"], "AUPRC": r["AUPRC_cellday"], "chance": r["chance"],
+                     "top 10%/day": r["capture"]["top10_per_day"], "top 20%/day": r["capture"]["top20_per_day"],
+                     "top 10% month": r["capture"]["top10_pooled_month"],
+                     "top 20% month": r["capture"]["top20_pooled_month"],
+                     "expected fires": r["expected_fires"], "observed fire cell-days": r["observed_fire_celldays"],
+                     "ECE": r["ECE_corrected"], "Brier": r["Brier_corrected"]})
+        for lab_, v in r["levels"].items():
+            if k in ("chosen", "E10_RF"):
+                lrows.append({"model": names[k], "level": lab_, "share of cell-days": v["share_celldays"],
+                              "fire cell-days": v["observed_fire_celldays"], "observed rate": v["observed_rate"],
+                              "x average": v["observed_rate_vs_average"], "mean corrected p": v["mean_corrected_p"]})
+    log_md(f"## E17 October 2019 daily risk maps ({stamp()}) -> results/map_oct2019.json, "
+           "results/map_oct2019_predictions.csv.gz, figures/map_oct2019_10.png, figures/map_oct2019_24.png, "
+           f"figures/map_oct2019_month.png\n\nChosen map model: {lab}. Trained on 2012-2018, fixed trees/epochs; "
+           f"prior correction with pi = {pi:.6f} (October 2012-18). October 2019 is validation-year data. Capture = "
+           "share of the observed fire cell-days in the riskiest 10% / 20% of cells of their own day (per day), or of "
+           "all cell-days of the month (pooled).\n\n"
+           + md_table(rows, ["model", "AUROC", "AUPRC", "chance", "top 10%/day", "top 20%/day", "top 10% month",
+                             "top 20% month", "expected fires", "observed fire cell-days", "ECE", "Brier"],
+                      fmt={"AUPRC": ".5f", "chance": ".5f", "ECE": ".6f", "Brier": ".6f", "expected fires": ".1f"})
+           + "\n\nRisk levels (multiples of pi):\n\n"
+           + md_table(lrows, ["model", "level", "share of cell-days", "fire cell-days", "observed rate", "x average",
+                              "mean corrected p"], fmt={"observed rate": ".5f", "mean corrected p": ".5f"})
+           + "\n\nFigure days: " + "; ".join(f"{d} Oct: {v['fire_celldays']} fire cell-days, {v['in_top20']} in riskiest "
+                                             f"20%, {v['in_top10']} in riskiest 10%, expected {v['expected_fires']:.1f}"
+                                             for d, v in out["figure_days"].items()))
+
+
+if __name__ == "__main__":
+    main()
