@@ -80,8 +80,9 @@ def main():
         ax.set_xlabel("Scored year (trained on 2012 to year before)")
         ax.set_ylabel("AUPRC")
         ax.set_xticks(YEARS)
-    axes[0].legend(loc="lower left", ncol=2, fontsize=8)
-    fig.tight_layout()
+    h, l = axes[0].get_legend_handles_labels()
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.legend(h, l, loc="lower center", ncol=5, fontsize=8)
     save_fig(fig, "rolling_origin")
     log_md(f"## E4 Rolling-origin validation ({stamp()}) -> results/rolling_origin.json, figures/rolling_origin.png\n\n"
            "Fixed settings from E0/E1, LSTM epochs and LightGBM trees fixed (no early stopping on the scored year).\n\n"

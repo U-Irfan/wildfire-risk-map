@@ -10,16 +10,23 @@ itself) plus fixed inputs:
 - daily, global (default): ERA5-Land max/min temperature, dewpoint, rain, wind
   u/v, top-layer soil moisture
 - daily, US only (comparison only): GRIDMET erc, bi, fm100, fm1000, vs, rmin, vpd
-- fixed: MODIS NDVI/EVI, SRTM elevation/slope/aspect, GPWv4 population density
-- fire history (optional): FPA FOD fires 1992-2011 within 1, 5 and 10 km and the
-  distance to the nearest one
+- fixed: MODIS NDVI/EVI, SRTM elevation/slope/aspect (as sine and cosine), GPWv4 population density
+- fire history: FPA FOD fires 1992-2011 within 1, 5 and 10 km and the
+  distance to the nearest one (log1p)
 - WUI block features: SILVIS California WUI blocks (2020 census blocks). Each
   sample point is joined to its block (point in polygon): housing density
   (`HUDEN2010`, or `HUDEN2020` for 2020 samples), wildland vegetation share
   (`VEG2011PC` / `VEG2019PC`), WUI class (`WUIFLAG2010` / `WUIFLAG2020`: intermix
   or interface) and block area (km2, EPSG:5070). Built by
-  `python -m wildfire.blocks` into `data/block_features.csv` (keyed by
-  `sample_id`) and appended to the where + history inputs whenever that file exists
+  `python -m wildfire.blocks` into `data/block_features.csv`.
+- `python -m wildfire.history` then writes `data/history_features.csv`, the extra
+  inputs the models read: `housing_density`, `block_area` (both log1p),
+  `vegetation_pc`, `past_fires_1km/5km/10km`, `nearest_past_fire_km` (log1p), the
+  same columns and transforms as the original pipeline. Rows covered by the
+  original pipeline's file (`data/history_features_original.csv`, the 74,568
+  `samples_all` rows) are copied from it unchanged; other samples (same-place
+  controls, map cells) use the rebuilt values. WUI class flags (`wui_intermix`,
+  `wui_interface`) are kept as an optional extra, not a default input
 - excluded: `road_dist_m` (a shortcut: alone it gave AUPRC 0.81) and `landcover`
 
 Tasks:
@@ -78,8 +85,9 @@ copied into `code/results` and `code/figures` here.
 | `e7_importance.py` | permutation importance by input group; SHAP for LightGBM | `results/importance.json`, `figures/importance.png`, `figures/shap_*.png` |
 | `e8_ablations.py` | inputs added one group at a time; GRIDMET comparison | `results/ablations.json`, `figures/ablations.png` |
 | `e9_size_cause.py` | results by fire size and by FOD cause | `results/size_cause.json`, `figures/size_cause.png` |
-| `e10_calibration.py` | reliability and prior correction to per-cell-day probabilities | `results/calibration.json`, `figures/calibration.png` |
+| `e10_calibration.py` | reliability; real base rate per cell-day; prior-corrected October 2019 map and risk levels | `results/calibration.json`, `figures/calibration.png`, `figures/risk_levels.png` |
 | `e11_errors.py` | which fires are missed (month, region, size); PR curves | `results/errors.json`, `figures/errors.png`, `figures/pr_curves.png` |
+| `e12_repeat_locations.py` | how much fires at the exact spot of a past fire drive the where + history score | `results/repeat_locations.json` |
 
 Example:
 
@@ -94,7 +102,7 @@ python experiments/e3_significance.py  # needs E0-E2 predictions
 ...
 ```
 
-`run_all.sh` runs everything in order. E3, E9, E10 and E11 read the 2019
+`run_all.sh` runs everything in order. Every experiment saves after each finished unit (model, config, seed, year or region) and skips finished units when run again, so an interrupted run can simply be restarted. E3, E9, E10 and E11 read the 2019
 predictions that E0-E2 save in `$WILDFIRE_WORK/cache/preds`. E4-E8 read the
 chosen settings from `results/reproduction.json`, `lightgbm.json` and
 `deep.json`, so run E0-E2 first.
@@ -109,5 +117,8 @@ chosen settings from `results/reproduction.json`, `lightgbm.json` and
   hold-out E5), the LSTM trains for the E0 best epoch and LightGBM for the E1
   number of trees, with no early stopping.
 - F1 is the best F1 over thresholds (as in the original results).
-- Fire-history counts and distances, block housing density and block area are
-  log1p-transformed before clipping and standardising.
+- The flattened matrix is day-major (all variables of day -10, then day -9, ...),
+  as in the original pipeline; this reproduces the original LR and RF results to
+  4 decimals.
+- `samples_mapmonth.csv`, `features_mapmonth.csv` and `fires_wui.csv` are needed for
+  the October 2019 map scoring in E10.

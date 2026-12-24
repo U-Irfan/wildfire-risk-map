@@ -1,0 +1,1808 @@
+{
+  "where": {
+    "size": {
+      ">=0 acres": {
+        "LR": {
+          "AUPRC": 0.43070434480782627,
+          "AUROC": 0.6236393542997389,
+          "F1": 0.5241881148093248,
+          "F1@0.5": 0.18853974121996303,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "RF": {
+          "AUPRC": 0.5385427497272455,
+          "AUROC": 0.690982923500812,
+          "F1": 0.5533515731874145,
+          "F1@0.5": 0.24758364312267658,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "LightGBM": {
+          "AUPRC": 0.5501059346446003,
+          "AUROC": 0.6956404335801495,
+          "F1": 0.5592578568723968,
+          "F1@0.5": 0.349185667752443,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "LSTM": {
+          "AUPRC": 0.5373196732160408,
+          "AUROC": 0.6935899045770829,
+          "F1": 0.5581639803784163,
+          "F1@0.5": 0.31746031746031744,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "GRU": {
+          "AUPRC": 0.5390260326702936,
+          "AUROC": 0.6922198411174704,
+          "F1": 0.5595577148601105,
+          "F1@0.5": 0.33540372670807456,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "TCN": {
+          "AUPRC": 0.5397916993647255,
+          "AUROC": 0.6937165124713964,
+          "F1": 0.558694920955264,
+          "F1@0.5": 0.3640392529281418,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "Transformer": {
+          "AUPRC": 0.5389649876084277,
+          "AUROC": 0.6904335282610614,
+          "F1": 0.5534014804370814,
+          "F1@0.5": 0.3487544483985765,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        }
+      },
+      ">=1 acres": {
+        "LR": {
+          "AUPRC": 0.4475140139326915,
+          "AUROC": 0.6407111855791672,
+          "F1": 0.5308162132148806,
+          "F1@0.5": 0.21116138763197587,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "RF": {
+          "AUPRC": 0.5492627317842543,
+          "AUROC": 0.7031176849508429,
+          "F1": 0.5650887573964498,
+          "F1@0.5": 0.24582701062215478,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "LightGBM": {
+          "AUPRC": 0.5473007652511119,
+          "AUROC": 0.6956939550633781,
+          "F1": 0.5643410852713179,
+          "F1@0.5": 0.3595206391478029,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "LSTM": {
+          "AUPRC": 0.5386403852605333,
+          "AUROC": 0.6948720295400386,
+          "F1": 0.5613540197461213,
+          "F1@0.5": 0.307909604519774,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "GRU": {
+          "AUPRC": 0.5447910066916426,
+          "AUROC": 0.6971846850810837,
+          "F1": 0.559774964838256,
+          "F1@0.5": 0.328804347826087,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "TCN": {
+          "AUPRC": 0.5413008098664774,
+          "AUROC": 0.6956781149569325,
+          "F1": 0.5611899932386748,
+          "F1@0.5": 0.3624511082138201,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "Transformer": {
+          "AUPRC": 0.5448190731387118,
+          "AUROC": 0.7020088774996568,
+          "F1": 0.5675675675675675,
+          "F1@0.5": 0.3453815261044177,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        }
+      },
+      ">=10 acres": {
+        "LR": {
+          "AUPRC": 0.440185834495946,
+          "AUROC": 0.6226915620855015,
+          "F1": 0.5328467153284672,
+          "F1@0.5": 0.1864406779661017,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "RF": {
+          "AUPRC": 0.47559627928660486,
+          "AUROC": 0.6601877359453118,
+          "F1": 0.5529411764705882,
+          "F1@0.5": 0.13114754098360656,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "LightGBM": {
+          "AUPRC": 0.45643046086326344,
+          "AUROC": 0.6472808897051321,
+          "F1": 0.5422222222222223,
+          "F1@0.5": 0.2727272727272727,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "LSTM": {
+          "AUPRC": 0.48754696815022547,
+          "AUROC": 0.6528415467809406,
+          "F1": 0.5538461538461539,
+          "F1@0.5": 0.25196850393700787,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "GRU": {
+          "AUPRC": 0.5065483258929382,
+          "AUROC": 0.6643709825528008,
+          "F1": 0.5445544554455445,
+          "F1@0.5": 0.25757575757575757,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "TCN": {
+          "AUPRC": 0.46857490628481074,
+          "AUROC": 0.6513621059075605,
+          "F1": 0.537878787878788,
+          "F1@0.5": 0.2727272727272727,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "Transformer": {
+          "AUPRC": 0.4930022141539092,
+          "AUROC": 0.6608509335782063,
+          "F1": 0.5461538461538461,
+          "F1@0.5": 0.27692307692307694,
+          "chance": 0.3333333333333333,
+          "n": 297
+        }
+      }
+    },
+    "cause": {
+      "LR": {
+        "overall": 0.4355353075170843,
+        "class:Human": {
+          "recall_top_third": 0.4503105590062112,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.416,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.375,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.49411764705882355,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.4944649446494465,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.4864864864864865,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.0,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.3983739837398374,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.37209302325581395,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.375,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.5841584158415841,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.5,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.3,
+          "n": 60
+        }
+      },
+      "RF": {
+        "overall": 0.5193621867881549,
+        "class:Human": {
+          "recall_top_third": 0.49767080745341613,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5508571428571428,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.53125,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.6196078431372549,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5129151291512916,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.5057915057915058,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.5,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5094850948509485,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.47674418604651164,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.53125,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.4,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.5643564356435643,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.4,
+          "n": 60
+        }
+      },
+      "LightGBM": {
+        "overall": 0.5239179954441914,
+        "class:Human": {
+          "recall_top_third": 0.5093167701863354,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5462857142857143,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.611764705882353,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5313653136531366,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.5444015444015444,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.5,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5067750677506775,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.4883720930232558,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.4,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.5445544554455446,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.43333333333333335,
+          "n": 60
+        }
+      },
+      "LSTM": {
+        "overall": 0.5175398633257403,
+        "class:Human": {
+          "recall_top_third": 0.4984472049689441,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5451428571428572,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.53125,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.6235294117647059,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.4907749077490775,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.4942084942084942,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.25,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5103884372177055,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.5348837209302325,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.53125,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.7,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.48514851485148514,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.4666666666666667,
+          "n": 60
+        }
+      },
+      "GRU": {
+        "overall": 0.5129840546697039,
+        "class:Human": {
+          "recall_top_third": 0.5038819875776398,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5268571428571428,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.596078431372549,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5387453874538746,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.5328185328185329,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.25,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.4878048780487805,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.5,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.5,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.5544554455445545,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.43333333333333335,
+          "n": 60
+        }
+      },
+      "TCN": {
+        "overall": 0.5220956719817768,
+        "class:Human": {
+          "recall_top_third": 0.5,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5554285714285714,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.611764705882353,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5092250922509225,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.4864864864864865,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.5,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5167118337850045,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.5116279069767442,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.4,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.5544554455445545,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.48333333333333334,
+          "n": 60
+        }
+      },
+      "Transformer": {
+        "overall": 0.5138952164009112,
+        "class:Human": {
+          "recall_top_third": 0.5007763975155279,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5302857142857142,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.59375,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.6078431372549019,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5239852398523985,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.5328185328185329,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.5,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.4914182475158085,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.5,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.59375,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.5,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.504950495049505,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.43333333333333335,
+          "n": 60
+        }
+      }
+    },
+    "cause_join": {
+      "n_fires": 2195,
+      "exact_position_and_date": 2195,
+      "within_100m": 2195,
+      "nearest_is_own_FOD_ID": 2190,
+      "exact_rate": 1.0,
+      "own_id_rate": 0.9977220956719818,
+      "fixed_by_FOD_ID": 5
+    }
+  },
+  "where_hist": {
+    "size": {
+      ">=0 acres": {
+        "LR": {
+          "AUPRC": 0.610168901497251,
+          "AUROC": 0.7418323898277821,
+          "F1": 0.5871428571428571,
+          "F1@0.5": 0.4845565315953528,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "RF": {
+          "AUPRC": 0.6441441527173397,
+          "AUROC": 0.7590945460017331,
+          "F1": 0.600864824215078,
+          "F1@0.5": 0.47151995126408774,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "LightGBM": {
+          "AUPRC": 0.6527666422021484,
+          "AUROC": 0.7633212779095169,
+          "F1": 0.6066666666666667,
+          "F1@0.5": 0.5105293113261241,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "LSTM": {
+          "AUPRC": 0.6426211164891322,
+          "AUROC": 0.759037001675998,
+          "F1": 0.601980198019802,
+          "F1@0.5": 0.5057471264367817,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "GRU": {
+          "AUPRC": 0.6392634709361062,
+          "AUROC": 0.7561675167729516,
+          "F1": 0.5982177450600543,
+          "F1@0.5": 0.5045558086560364,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "TCN": {
+          "AUPRC": 0.6397884752680225,
+          "AUROC": 0.7594460385738969,
+          "F1": 0.603445213993962,
+          "F1@0.5": 0.5145873853848291,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        },
+        "Transformer": {
+          "AUPRC": 0.6382342905305141,
+          "AUROC": 0.7537646649820207,
+          "F1": 0.6018535344357622,
+          "F1@0.5": 0.496,
+          "chance": 0.3333333333333333,
+          "n": 6585
+        }
+      },
+      ">=1 acres": {
+        "LR": {
+          "AUPRC": 0.6062773939691517,
+          "AUROC": 0.7472799017209395,
+          "F1": 0.6020618556701031,
+          "F1@0.5": 0.47368421052631576,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "RF": {
+          "AUPRC": 0.6494521786792963,
+          "AUROC": 0.7647884993787158,
+          "F1": 0.6150234741784038,
+          "F1@0.5": 0.4593908629441624,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "LightGBM": {
+          "AUPRC": 0.6512047526918046,
+          "AUROC": 0.7594451034710953,
+          "F1": 0.6095836606441476,
+          "F1@0.5": 0.49645390070921985,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "LSTM": {
+          "AUPRC": 0.6374227766128142,
+          "AUROC": 0.7603462295266625,
+          "F1": 0.6142506142506142,
+          "F1@0.5": 0.49029126213592233,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "GRU": {
+          "AUPRC": 0.6377996754075228,
+          "AUROC": 0.7611135946833563,
+          "F1": 0.6135181975736569,
+          "F1@0.5": 0.4897959183673469,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "TCN": {
+          "AUPRC": 0.63395251462511,
+          "AUROC": 0.7601139079654614,
+          "F1": 0.6133528980190754,
+          "F1@0.5": 0.5040276179516686,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        },
+        "Transformer": {
+          "AUPRC": 0.634631960390104,
+          "AUROC": 0.7526303376758692,
+          "F1": 0.6060606060606061,
+          "F1@0.5": 0.49764150943396224,
+          "chance": 0.3333333333333333,
+          "n": 1599
+        }
+      },
+      ">=10 acres": {
+        "LR": {
+          "AUPRC": 0.6013007862668711,
+          "AUROC": 0.7290582593612897,
+          "F1": 0.6051660516605166,
+          "F1@0.5": 0.46540880503144655,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "RF": {
+          "AUPRC": 0.616062971018994,
+          "AUROC": 0.7469135802469136,
+          "F1": 0.6126126126126127,
+          "F1@0.5": 0.42857142857142855,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "LightGBM": {
+          "AUPRC": 0.6263872065411102,
+          "AUROC": 0.7338026731966125,
+          "F1": 0.5961538461538461,
+          "F1@0.5": 0.4875,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "LSTM": {
+          "AUPRC": 0.6070252828894285,
+          "AUROC": 0.7400775431078461,
+          "F1": 0.6027397260273972,
+          "F1@0.5": 0.5064935064935064,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "GRU": {
+          "AUPRC": 0.5994538921700263,
+          "AUROC": 0.7404346495255587,
+          "F1": 0.6190476190476191,
+          "F1@0.5": 0.5095541401273885,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "TCN": {
+          "AUPRC": 0.590039946709376,
+          "AUROC": 0.7418120599938782,
+          "F1": 0.6098654708520179,
+          "F1@0.5": 0.5,
+          "chance": 0.3333333333333333,
+          "n": 297
+        },
+        "Transformer": {
+          "AUPRC": 0.6009689051765927,
+          "AUROC": 0.7363534333231303,
+          "F1": 0.6210045662100456,
+          "F1@0.5": 0.4779874213836478,
+          "chance": 0.3333333333333333,
+          "n": 297
+        }
+      }
+    },
+    "cause": {
+      "LR": {
+        "overall": 0.5571753986332574,
+        "class:Human": {
+          "recall_top_third": 0.5574534161490683,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.56,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.46875,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.7176470588235294,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5239852398523985,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.525096525096525,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.5,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5365853658536586,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.6046511627906976,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.46875,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.5,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.5346534653465347,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.7,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.55,
+          "n": 60
+        }
+      },
+      "RF": {
+        "overall": 0.5772209567198178,
+        "class:Human": {
+          "recall_top_third": 0.5636645962732919,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.6034285714285714,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.40625,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.7333333333333333,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5202952029520295,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.5405405405405406,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.75,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5709123757904245,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.5930232558139535,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.40625,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.4,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.5346534653465347,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.7,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.5833333333333334,
+          "n": 60
+        }
+      },
+      "LightGBM": {
+        "overall": 0.584510250569476,
+        "class:Human": {
+          "recall_top_third": 0.5760869565217391,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.6,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.7411764705882353,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5682656826568265,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.5598455598455598,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.5,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5691056910569106,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.5581395348837209,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.4,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.5643564356435643,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.7,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.5166666666666667,
+          "n": 60
+        }
+      },
+      "LSTM": {
+        "overall": 0.5835990888382688,
+        "class:Human": {
+          "recall_top_third": 0.5737577639751553,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5988571428571429,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.5625,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.6980392156862745,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5129151291512916,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.5868725868725869,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.75,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5736224028906955,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.6511627906976745,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.5625,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.5,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.5445544554455446,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.7,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.55,
+          "n": 60
+        }
+      },
+      "GRU": {
+        "overall": 0.585876993166287,
+        "class:Human": {
+          "recall_top_third": 0.5877329192546584,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5862857142857143,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.7333333333333333,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5571955719557196,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.5907335907335908,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.75,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5600722673893406,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.6162790697674418,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.5,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.5544554455445545,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.7,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.5833333333333334,
+          "n": 60
+        }
+      },
+      "TCN": {
+        "overall": 0.5772209567198178,
+        "class:Human": {
+          "recall_top_third": 0.5714285714285714,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5885714285714285,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.7176470588235294,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5608856088560885,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.5521235521235521,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.5,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5609756097560976,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.5813953488372093,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.5,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.5,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.5445544554455446,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.7,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.55,
+          "n": 60
+        }
+      },
+      "Transformer": {
+        "overall": 0.5799544419134396,
+        "class:Human": {
+          "recall_top_third": 0.5706521739130435,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5977142857142858,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.46875,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.7333333333333333,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.5350553505535055,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.5482625482625483,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.75,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.5736224028906955,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.6046511627906976,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.46875,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.5,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.49504950495049505,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.7,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.5333333333333333,
+          "n": 60
+        }
+      }
+    },
+    "cause_join": {
+      "n_fires": 2195,
+      "exact_position_and_date": 2195,
+      "within_100m": 2195,
+      "nearest_is_own_FOD_ID": 2190,
+      "exact_rate": 1.0,
+      "own_id_rate": 0.9977220956719818,
+      "fixed_by_FOD_ID": 5
+    }
+  },
+  "when": {
+    "size": {
+      ">=0 acres": {
+        "LR": {
+          "AUPRC": 0.46987480109259316,
+          "AUROC": 0.5758503050828183,
+          "F1": 0.5857534246575343,
+          "F1@0.5": 0.18899963086009597,
+          "chance": 0.4064814814814815,
+          "n": 5400
+        },
+        "RF": {
+          "AUPRC": 0.4803679986691058,
+          "AUROC": 0.5765584099445982,
+          "F1": 0.587542778918549,
+          "F1@0.5": 0.17009916094584288,
+          "chance": 0.4064814814814815,
+          "n": 5400
+        },
+        "LightGBM": {
+          "AUPRC": 0.48074211981532483,
+          "AUROC": 0.5809820219688059,
+          "F1": 0.5875,
+          "F1@0.5": 0.20170559881349648,
+          "chance": 0.4064814814814815,
+          "n": 5400
+        },
+        "LSTM": {
+          "AUPRC": 0.48966519714290974,
+          "AUROC": 0.5898227072590876,
+          "F1": 0.5857104047813094,
+          "F1@0.5": 0.25986727209221094,
+          "chance": 0.4064814814814815,
+          "n": 5400
+        },
+        "GRU": {
+          "AUPRC": 0.48668660616089143,
+          "AUROC": 0.5865801939594668,
+          "F1": 0.5859980278912522,
+          "F1@0.5": 0.23706293706293707,
+          "chance": 0.4064814814814815,
+          "n": 5400
+        },
+        "TCN": {
+          "AUPRC": 0.48695969078806606,
+          "AUROC": 0.5883207829452131,
+          "F1": 0.585412406271302,
+          "F1@0.5": 0.22060957910014514,
+          "chance": 0.4064814814814815,
+          "n": 5400
+        },
+        "Transformer": {
+          "AUPRC": 0.4840537385055008,
+          "AUROC": 0.5907878137448961,
+          "F1": 0.585346107138038,
+          "F1@0.5": 0.26348122866894197,
+          "chance": 0.4064814814814815,
+          "n": 5400
+        }
+      },
+      ">=1 acres": {
+        "LR": {
+          "AUPRC": 0.48761469994157564,
+          "AUROC": 0.5913444937835182,
+          "F1": 0.5858250276854928,
+          "F1@0.5": 0.20238095238095238,
+          "chance": 0.4068702290076336,
+          "n": 1310
+        },
+        "RF": {
+          "AUPRC": 0.47408281770463806,
+          "AUROC": 0.5719525475623036,
+          "F1": 0.5906432748538012,
+          "F1@0.5": 0.16845329249617153,
+          "chance": 0.4068702290076336,
+          "n": 1310
+        },
+        "LightGBM": {
+          "AUPRC": 0.47546186323894746,
+          "AUROC": 0.5785614078297006,
+          "F1": 0.5876347135564378,
+          "F1@0.5": 0.19939577039274925,
+          "chance": 0.4068702290076336,
+          "n": 1310
+        },
+        "LSTM": {
+          "AUPRC": 0.4979609758831065,
+          "AUROC": 0.5988685013075258,
+          "F1": 0.5894614939200926,
+          "F1@0.5": 0.27887323943661974,
+          "chance": 0.4068702290076336,
+          "n": 1310
+        },
+        "GRU": {
+          "AUPRC": 0.49608959319622575,
+          "AUROC": 0.584996414264707,
+          "F1": 0.58603066439523,
+          "F1@0.5": 0.25977653631284914,
+          "chance": 0.4068702290076336,
+          "n": 1310
+        },
+        "TCN": {
+          "AUPRC": 0.4851971114901634,
+          "AUROC": 0.5772768211792602,
+          "F1": 0.5873015873015873,
+          "F1@0.5": 0.25470332850940663,
+          "chance": 0.4068702290076336,
+          "n": 1310
+        },
+        "Transformer": {
+          "AUPRC": 0.49941661899298406,
+          "AUROC": 0.6001929294612222,
+          "F1": 0.5834266517357223,
+          "F1@0.5": 0.2861072902338377,
+          "chance": 0.4068702290076336,
+          "n": 1310
+        }
+      },
+      ">=10 acres": {
+        "LR": {
+          "AUPRC": 0.47982125988318325,
+          "AUROC": 0.5674019607843137,
+          "F1": 0.596923076923077,
+          "F1@0.5": 0.15,
+          "chance": 0.42127659574468085,
+          "n": 235
+        },
+        "RF": {
+          "AUPRC": 0.4220762904714643,
+          "AUROC": 0.5111036838978016,
+          "F1": 0.596273291925466,
+          "F1@0.5": 0.05405405405405406,
+          "chance": 0.42127659574468085,
+          "n": 235
+        },
+        "LightGBM": {
+          "AUPRC": 0.4608245455528446,
+          "AUROC": 0.5552213309566252,
+          "F1": 0.6018808777429467,
+          "F1@0.5": 0.07207207207207207,
+          "chance": 0.42127659574468085,
+          "n": 235
+        },
+        "LSTM": {
+          "AUPRC": 0.5097636514984637,
+          "AUROC": 0.5812908496732027,
+          "F1": 0.5993883792048931,
+          "F1@0.5": 0.2222222222222222,
+          "chance": 0.42127659574468085,
+          "n": 235
+        },
+        "GRU": {
+          "AUPRC": 0.4705317605981858,
+          "AUROC": 0.5481654783125371,
+          "F1": 0.6030769230769231,
+          "F1@0.5": 0.13114754098360656,
+          "chance": 0.42127659574468085,
+          "n": 235
+        },
+        "TCN": {
+          "AUPRC": 0.44782713091156423,
+          "AUROC": 0.538287284610814,
+          "F1": 0.6068111455108359,
+          "F1@0.5": 0.15126050420168066,
+          "chance": 0.42127659574468085,
+          "n": 235
+        },
+        "Transformer": {
+          "AUPRC": 0.4977906786736592,
+          "AUROC": 0.5766859774212716,
+          "F1": 0.6030769230769231,
+          "F1@0.5": 0.15126050420168066,
+          "chance": 0.42127659574468085,
+          "n": 235
+        }
+      }
+    },
+    "cause": {
+      "LR": {
+        "overall": 0.3908883826879271,
+        "class:Human": {
+          "recall_top_third": 0.37577639751552794,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.4114285714285714,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.4375,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.4549019607843137,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.2952029520295203,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.4015444015444015,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.5,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.3947606142728094,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.4418604651162791,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.4375,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.1,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.3564356435643564,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.1,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.48333333333333334,
+          "n": 60
+        }
+      },
+      "RF": {
+        "overall": 0.39225512528473805,
+        "class:Human": {
+          "recall_top_third": 0.38742236024844723,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.4045714285714286,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.25,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.5607843137254902,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.2952029520295203,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.41312741312741313,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.5,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.3830171635049684,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.47674418604651164,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.25,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.27722772277227725,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.2,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.38333333333333336,
+          "n": 60
+        }
+      },
+      "LightGBM": {
+        "overall": 0.3890660592255125,
+        "class:Human": {
+          "recall_top_third": 0.37732919254658387,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.4114285714285714,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.25,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.5411764705882353,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.2988929889298893,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.3667953667953668,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.25,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.3830171635049684,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.4883720930232558,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.25,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.2,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.33663366336633666,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.43333333333333335,
+          "n": 60
+        }
+      },
+      "LSTM": {
+        "overall": 0.3977220956719818,
+        "class:Human": {
+          "recall_top_third": 0.38742236024844723,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.4137142857142857,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.375,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.5176470588235295,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.33210332103321033,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.40540540540540543,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.25,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.3938572719060524,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.45348837209302323,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.375,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.3069306930693069,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.35,
+          "n": 60
+        }
+      },
+      "GRU": {
+        "overall": 0.39726651480637815,
+        "class:Human": {
+          "recall_top_third": 0.38198757763975155,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.4217142857142857,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.34375,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.5254901960784314,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.2730627306273063,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.3667953667953668,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.25,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.4001806684733514,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.5697674418604651,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.34375,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.3,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.32673267326732675,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.1,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.4666666666666667,
+          "n": 60
+        }
+      },
+      "TCN": {
+        "overall": 0.3990888382687927,
+        "class:Human": {
+          "recall_top_third": 0.37111801242236025,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.43885714285714283,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.4375,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.5686274509803921,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.25830258302583026,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.36293436293436293,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.5,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.4046973803071364,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.4883720930232558,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.4375,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.1,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.31683168316831684,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.2,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.43333333333333335,
+          "n": 60
+        }
+      },
+      "Transformer": {
+        "overall": 0.4041002277904328,
+        "class:Human": {
+          "recall_top_third": 0.3889751552795031,
+          "n": 1288
+        },
+        "class:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.42514285714285716,
+          "n": 875
+        },
+        "class:Natural": {
+          "recall_top_third": 0.4375,
+          "n": 32
+        },
+        "general:Arson/incendiarism": {
+          "recall_top_third": 0.5568627450980392,
+          "n": 255
+        },
+        "general:Debris and open burning": {
+          "recall_top_third": 0.2952029520295203,
+          "n": 271
+        },
+        "general:Equipment and vehicle use": {
+          "recall_top_third": 0.3745173745173745,
+          "n": 259
+        },
+        "general:Fireworks": {
+          "recall_top_third": 0.75,
+          "n": 4
+        },
+        "general:Missing data/not specified/undetermined": {
+          "recall_top_third": 0.4037940379403794,
+          "n": 1107
+        },
+        "general:Misuse of fire by a minor": {
+          "recall_top_third": 0.5581395348837209,
+          "n": 86
+        },
+        "general:Natural": {
+          "recall_top_third": 0.4375,
+          "n": 32
+        },
+        "general:Other causes": {
+          "recall_top_third": 0.2,
+          "n": 10
+        },
+        "general:Power generation/transmission/distribution": {
+          "recall_top_third": 0.2376237623762376,
+          "n": 101
+        },
+        "general:Recreation and ceremony": {
+          "recall_top_third": 0.1,
+          "n": 10
+        },
+        "general:Smoking": {
+          "recall_top_third": 0.48333333333333334,
+          "n": 60
+        }
+      }
+    },
+    "cause_join": {
+      "n_fires": 2195,
+      "exact_position_and_date": 2195,
+      "within_100m": 2195,
+      "nearest_is_own_FOD_ID": 2190,
+      "exact_rate": 1.0,
+      "own_id_rate": 0.9977220956719818,
+      "fixed_by_FOD_ID": 5
+    }
+  }
+}
