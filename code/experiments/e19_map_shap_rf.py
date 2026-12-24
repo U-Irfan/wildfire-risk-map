@@ -89,24 +89,55 @@ def load_forest(k=None):
     return joblib.load(forest_file(k))
 
 
-def step_fit():
-    import joblib
-    A, M = arrays()
-    f = forest_file()
-    if not f.exists():
-        t = time.time()
-        rf = fit(A=A)
-        joblib.dump(rf, f, compress=3)
-        print(f"fitted in {time.time() - t:.0f} s", flush=True)
-    rf = load_forest()
-    p = rf.predict_proba(M.flat)[:, 1]
+def reference_scores(meta):
+    """Map-model scores the explanations must match: the cached E17b predictions
+    and the app's file map_oct2019_predictions_rf.csv.gz (score, 6 decimals)."""
     sid, pc = load_preds("mapmonth", TAG)
     d = dict(zip(sid, pc))
-    ref = np.array([d[i] for i in M.meta.sample_id])
-    err = float(np.abs(p - ref).max())
-    print("max |p - E17b p| =", err, flush=True)
-    save_state(fit_check_max_abs_diff=err, n_rows=int(len(p)), n_inputs=int(M.flat.shape[1]),
-               cols=list(M.flat_cols))
+    ref = np.array([d[i] for i in meta.sample_id])
+    pr = pd.read_csv(RESULTS / "map_oct2019_predictions_rf.csv.gz", usecols=["sample_id", "score"])
+    d2 = dict(zip(pr.sample_id, pr.score))
+    return ref, np.array([d2[i] for i in meta.sample_id])
+
+
+def clear_stale():
+    """Forest, chunks and timings from an earlier map model."""
+    for f in list(SHAP_DIR.glob("chunk_*.npz")) + [forest_file()]:
+        f.unlink(missing_ok=True)
+    s = state()
+    for k in ("fit_check_max_abs_diff", "csv_check_max_abs_diff", "timing", "reduced", "use_trees", "fast_check"):
+        s.pop(k, None)
+    STATE.write_text(json.dumps(s, indent=2))
+
+
+def step_fit():
+    """Refit (or reuse) the forest and check it reproduces the map model. If a
+    cached forest no longer matches the map predictions (the map RF was
+    refit), the stale forest and all SHAP chunks are deleted and it is refit."""
+    import joblib
+    A, M = arrays()
+    for attempt in range(2):
+        f = forest_file()
+        if not f.exists():
+            t = time.time()
+            rf = fit(A=A)
+            joblib.dump(rf, f, compress=3)
+            print(f"fitted in {time.time() - t:.0f} s", flush=True)
+        rf = load_forest()
+        p = rf.predict_proba(M.flat)[:, 1]
+        ref, ref_csv = reference_scores(M.meta)
+        err, err_csv = float(np.abs(p - ref).max()), float(np.abs(p - ref_csv).max())
+        print(f"max |p - E17b p| = {err:.2e}; vs app csv (6 dp) {err_csv:.2e}", flush=True)
+        if err < 1e-9 and err_csv < 1e-6:
+            break
+        if attempt == 0:
+            print("cached forest does not match the map predictions: clearing stale forest and chunks, refitting",
+                  flush=True)
+            clear_stale()
+    else:
+        raise SystemExit("refit forest does not reproduce the map predictions; check CFG against E17b")
+    save_state(fit_check_max_abs_diff=err, csv_check_max_abs_diff=err_csv, n_rows=int(len(p)),
+               n_inputs=int(M.flat.shape[1]), cols=list(M.flat_cols))
 
 
 def explainer(rf, fast=False, n_jobs=1):
@@ -211,6 +242,12 @@ def step_reduce(k):
 
 def step_run():
     s = state()
+    if s.get("fit_check_max_abs_diff", 1.0) >= 1e-9:
+        raise SystemExit("run --fit first (the forest must reproduce the current map predictions)")
+    if s.get("fast_check", {}).get("max_abs_diff", 1.0) >= 1e-9:
+        print("no fasttreeshap check for this forest: running --check-fast first", flush=True)
+        step_check_fast()
+        s = state()
     k = s.get("use_trees")
     rf = load_forest(k)
     _, M = arrays()

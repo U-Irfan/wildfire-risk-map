@@ -9,7 +9,7 @@
 <style>
 /* VOICE: an operations board for a fire analyst: calm, exact, nothing decorative.
    IDEA: a daily fire-danger map pinned on the wall of an incident room, with today's ignitions marked on it.
-   PICTURE: California's WUI drawn cell by cell in an ember ramp, real fire starts ringed on top.
+   PICTURE: California's WUI drawn cell by cell in an ember ramp, real fire starts as dots on top.
    COLOUR and TYPE: white sheet, ash ink, one ember ramp for risk; Red Hat Display titles, Red Hat Text body.
    LAYOUT: map large on the left, controls and the clicked cell on the right; the month as a strip of daily bars below. */
 :root{color-scheme:light dark;
@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 .info>button{min-height:32px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;font:500 12.5px "Red Hat Text",sans-serif;cursor:pointer;padding:0 10px}
 .pop{position:absolute;z-index:5;left:0;top:38px;width:min(360px,80vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .pop table{border-collapse:collapse;width:100%;margin-top:6px}.pop td,.pop th{padding:3px 4px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.pop th{font-weight:600;color:var(--soft)}
+.pop th{font-weight:600;color:var(--soft)}.pop td:first-child{white-space:nowrap}
 dl{display:grid;grid-template-columns:auto auto;gap:4px 12px;margin:6px 0 0;font-size:14px}
 dt{color:var(--soft)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 dl .sec{grid-column:1/-1;font-weight:600;color:var(--ink);margin-top:6px;font-size:13px}
@@ -114,7 +114,7 @@ dl .sec{grid-column:1/-1;font-weight:600;color:var(--ink);margin-top:6px;font-si
 <body>
 <div class="band">
   <h1>Wildfire risk around California's settlements, day by day</h1>
-  <p class="sub">Every 5 km cell of the wildland-urban interface (WUI), scored from the 10 days of weather before each day of October 2019, plus fire history and housing. Rings are the fires that actually started that day. The models were trained on 2012–2018; October 2019 is a validation month.</p>
+  <p class="sub">Every 5 km cell of the wildland-urban interface (WUI), scored from the 10 days of weather before each day of October 2019, plus fire history and housing. Dark dots mark the fires that actually started that day. The models were trained on 2012–2018; October 2019 is a validation month.</p>
   <div class="main">
     <div class="fig" id="fig"><canvas id="map" aria-label="Risk map of California's wildland-urban interface. Use the day controls and the selected-cell panel for the values." role="img"></canvas><div class="tip" id="tip"></div>
       <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" class="rs" aria-label="Reset zoom">Reset</button></div>
@@ -137,7 +137,7 @@ dl .sec{grid-column:1/-1;font-weight:600;color:var(--ink);margin-top:6px;font-si
         <h2>That day</h2>
         <div class="stats">
           <div class="stat"><b id="sFires">–</b><span id="sFiresL">fire starts</span></div>
-          <div class="stat"><b id="sExp">–</b><span>expected by the model</span></div>
+          <div class="stat"><b id="sExp">–</b><span>estimated by the model</span></div>
           <div class="stat"><b id="s10">–</b><span>fire cells in riskiest 10%</span></div>
           <div class="stat"><b id="s20">–</b><span>fire cells in riskiest 20%</span></div>
         </div>
@@ -174,7 +174,7 @@ dl .sec{grid-column:1/-1;font-weight:600;color:var(--ink);margin-top:6px;font-si
     <div class="axis" id="axis" aria-hidden="true"></div>
     <div class="legend"><span><i style="background:var(--r0)"></i>cells with a real WUI fire start</span><span><i style="background:var(--r3)"></i>of those, in the riskiest 20% of the map that day</span></div>
   </div>
-  <p class="note">Project app (University of Surrey final-year project). Map model: random forest trained on 2012–2018 (fire records: FPA FOD; WUI blocks: SILVIS; weather: ERA5-Land; vegetation: MODIS; terrain: SRTM; population: GPWv4). The probability is prior-corrected to the October 2012–2018 rate of WUI fire starts (1.3 per 1,000 cell-days) and the explanation bars are exact TreeSHAP values summed by input group. They describe what drives the model's score, not proven causes. October 2019 helped choose the map model, so its scores are slightly optimistic; the locked 2020 test is still to come. <b>Explain this cell</b> writes its text from the numbers in the panel only; in the Claude-hosted version two AI agents write it instead and every number is checked against the map's data.</p>
+  <p class="note">Project app (University of Surrey final-year project). Map model: random forest trained on 2012–2018 (fire records: FPA FOD; WUI blocks: SILVIS; weather: ERA5-Land; vegetation: MODIS; terrain: SRTM; population: GPWv4). The fire-start estimate is the model score prior-corrected to the October 2012–2018 rate of WUI fire starts (1.3 per 1,000 cell-days). The correction assumes the no-fire training samples were drawn at random, but ours were matched to the fires, so it is an approximation, and it underestimates the riskiest cells. The explanation bars are exact TreeSHAP values summed by input group. They describe what drives the model's score, not proven causes. October 2019 helped choose the map model, so its scores are slightly optimistic; the locked 2020 test is still to come. <b>Explain this cell</b> writes its text from the numbers in the panel only; in the Claude-hosted version two AI agents write it instead and every number is checked against the map's data.</p>
 </div>
 <script type="application/json" id="appdata">{}</script>
 <script>
@@ -259,16 +259,16 @@ function monthStats(o){let cd=0,c10=0,c20=0,e=0;for(const d of OCT){const x=dayS
 function legend(){
   const o=mod(model);
   const rows=LVN.map((n,l)=>{const lo=o.p?o.s.lv[l]:null;
-    const rule=o.p?(l===0?'below 0.5×':l===3?'3× or more':`${o.s.lv[l].lo}–${o.s.lv[l].hi}×`)+' the average predicted rate':
+    const rule=o.p?(l===0?'below 0.5×':l===3?'3× or more':`${o.s.lv[l].lo}–${o.s.lv[l].hi}×`):
       (l===0?'rank 0–49':l===1?'rank 50–79':l===2?'rank 80–94':'rank 95–99');
     return `<tr><td><i class="sw${l===3?' vh':''}" style="background-color:var(--r${LVC[l]})"></i>${n}</td><td>${rule}</td><td>${mult(o,l).toFixed(1)}×</td>${o.p?`<td>${pct(lo.share)}</td>`:''}</tr>`;}).join('');
-  $('legend').innerHTML=LVN.map((n,l)=>`<span title="${n}: observed fire rate ${mult(o,l).toFixed(1)}× the October 2019 average"><i class="${l===3?'vh':''}" style="background-color:var(--r${LVC[l]})"></i>${n} <span aria-hidden="true">(${mult(o,l).toFixed(1)}×)</span></span>`).join('')+
-    `<span><i class="f"></i>real fire start</span><span><i style="background:var(--ink);width:8px;height:8px;margin:0 6px 0 3px;border:0"></i>city</span>`+
+  $('legend').innerHTML=LVN.map((n,l)=>`<span title="${n}: observed fire rate ${mult(o,l).toFixed(1)}× the October 2019 rate"><i class="${l===3?'vh':''}" style="background-color:var(--r${LVC[l]})"></i>${n} <span aria-hidden="true">(${mult(o,l).toFixed(1)}×)</span></span>`).join('')+
+    `<span><i class="f"></i>real fire start (dot)</span><span><i style="background:var(--ink);width:8px;height:8px;margin:0 6px 0 3px;border:0"></i>city</span>`+
     (o.p?'':`<span><i class="nd"></i>no data</span>`)+
     `<span class="info"><button type="button" id="lvBtn" aria-expanded="false" aria-controls="lvPop">What do the levels mean?</button><div class="pop" id="lvPop" hidden role="dialog" aria-label="Risk levels">
-     ${o.p?`Levels compare the calibrated probability with the October 2012–2018 average of ${(1000*D.pi).toFixed(1)} fire starts per 1,000 cell-days. The last columns show what was then observed in October 2019: the fire rate at each level as a multiple of the month's average, and the share of cell-days at that level.`:
-       'Prototype levels are ranks among the WUI cells of the same day. The last column is the observed fire rate at each level in October 2019 as a multiple of the average.'}
-     <table><tr><th>Level</th><th>Rule</th><th>Observed</th>${o.p?'<th>Share</th>':''}</tr>${rows}</table></div></span>`;
+     ${o.p?`The cut-offs compare each cell's prior-corrected estimate with the October 2012–2018 base rate of ${(1000*D.pi).toFixed(1)} fire starts per 1,000 cell-days. The Observed column is what then happened in October 2019: the fire rate of the cell-days at that level divided by the October 2019 rate (${(1000*o.s.met.top.avg19).toFixed(1)} per 1,000, a busier month). Share is the share of cell-days at that level.`:
+       'Prototype levels are ranks among the WUI cells of the same day. Observed is the fire rate of the cell-days at that level in October 2019 divided by the October 2019 rate.'}
+     <table><tr><th>Level</th><th>${o.p?'Estimate vs 2012–18 base rate':'Rank that day'}</th><th>Observed (vs Oct 2019 rate)</th>${o.p?'<th>Share</th>':''}</tr>${rows}</table></div></span>`;
   const btn=$('lvBtn'),pop=$('lvPop');
   btn.addEventListener('click',e=>{e.stopPropagation();pop.hidden=!pop.hidden;btn.setAttribute('aria-expanded',!pop.hidden);});
 }
@@ -276,14 +276,16 @@ document.addEventListener('click',e=>{const p=$('lvPop');if(p&&!p.hidden&&!e.tar
 function good(){
   const o=mod(model),ms=monthStats(o),m=o.s.met;
   const t10=m?m.t10:ms.c10/ms.cd,t20=m?m.t20:ms.c20/ms.cd;
-  $('good').innerHTML=`<div class="stat"><b>${pct(t10)}</b><span>of fire cells were in the riskiest 10% of their day (chance 10%)</span></div>
+  $('good').innerHTML=`<div class="stat"><b>${pct(t10)}</b><span>of fire cells were in the riskiest 10% of their day (chance 10%), October 2019</span></div>
     <div class="stat"><b>${pct(t20)}</b><span>were in the riskiest 20% (chance 20%)</span></div>
     <div class="stat"><b>${m?m.auroc.toFixed(3):'–'}</b><span>AUROC over all cell-days (0.5 = chance)</span></div>
-    <div class="stat"><b>${m?Math.round(m.exp):'–'}</b><span>fire starts expected, against ${m?m.obsf:ms.cd} observed${m?` in ${m.obs} cells`:''}</span></div>`;
+    <div class="stat"><b>${m?Math.round(m.exp):'–'}</b><span>fire starts estimated, against ${m?m.obsf:ms.cd} observed${m?` in ${m.obs} cells`:''}</span></div>`;
   const ref=model==='rf'?'lgb':'rf',r=D.m[ref];
   $('cmp').textContent=`${model==='rf'?'For comparison, ':''}${r.name} (${r.tag}): ${pct(r.met.t10)} and ${pct(r.met.t20)}, AUROC ${r.met.auroc.toFixed(3)}.`+
     (model==='lgb'||model==='rf'?' On the real October 2019 map the random forest ranks cells significantly better (bootstrap over days), although LightGBM scores higher on the matched 2019 samples.':'');
-  $('caveat').textContent='Honest caveat: October 2019 is a validation month that helped choose this model, and it was 1.6× busier than an average October (335 WUI fire starts), so the model expects fewer fires than happened. The locked 2020 test is still to come.';
+  const tp=m&&m.top;
+  $('caveat').textContent='Honest caveat: these numbers are measured on October 2019, the same validation month that was used to choose this model for the map, so they are optimistic; the locked 2020 test is still to come. October 2019 was also 1.6× busier than an average October (335 WUI fire starts), so the model expects fewer fires than happened.'+
+    (tp&&tp.n?` The estimate is a prior correction that assumes random no-fire samples (ours were matched), and it is too low at the top end: for the ${tp.n} cell-days estimated at ${1000*tp.thr} or more per 1,000, the mean estimate was ${(1000*tp.pred).toFixed(0)} per 1,000 but ${(1000*tp.obs).toFixed(0)} per 1,000 had a fire.`:'');
 }
 function update(){
   const o=mod(model),dd=D.days[day];
@@ -307,6 +309,7 @@ function nearestCity(i){let best=null,bd=1e9;for(const c of CITIES){const d=kmTo
 function pctDay(k,row){const b=day*D.n,v=wx(k,row);if(v===null)return null;let n=0,lo=0;for(let i=0;i<D.n;i++){const x=wx(k,b+i);if(x===null)continue;n++;if(x<v)lo++;else if(x===v)lo+=0.5;}return n?Math.round(100*lo/n):null;}
 function pctStatic(k,i){const a=D.st[k],v=a[i];let lo=0;for(const x of a){if(x<v)lo++;else if(x===v)lo+=0.5;}return Math.round(100*lo/a.length);}
 const WUI=["not WUI","intermix","interface"];
+const kmf=x=>+(x<1?x.toFixed(2):x.toFixed(1));   // same rounding in the panel, the facts and the text
 function cellFacts(i){
   const o=mod(model),row=day*D.n+i,l=lvl(o,row),nc=nearestCity(i),st=D.st;
   const v=(x,u)=>x===null?null:{value:x,unit:u};
@@ -323,7 +326,7 @@ function cellFacts(i){
     wind_day_before_m_s:{...v(wx('ws',row),'m/s'),percentile_among_cells_that_day:pctDay('ws',row)},
     topsoil_moisture_day_before_pct:{...v(wx('sm',row),'%'),percentile_among_cells_that_day:pctDay('sm',row)},
     past_fires_within_5km_1992_2011:{value:st.f5[i],percentile_among_cells:pctStatic('f5',i)},
-    past_fires_within_1km_1992_2011:{value:st.f1[i]},nearest_past_fire_km:{value:st.nr[i]},
+    past_fires_within_1km_1992_2011:{value:st.f1[i]},nearest_past_fire_km:{value:kmf(st.nr[i])},
     housing_density_units_per_km2:{value:st.hd[i],percentile_among_cells:pctStatic('hd',i)},wui_type:WUI[st.wui[i]],
     wildland_vegetation_in_block_pct:{value:st.veg[i]},population_per_km2:{value:st.pop[i],percentile_among_cells:pctStatic('pop',i)},
     elevation_m:{value:st.el[i]},slope_deg:{value:st.sl[i]}};
@@ -336,10 +339,10 @@ function showCell(){
   const o=mod(model),row=day*D.n+sel,l=lvl(o,row),st=D.st,i=sel,nc=nearestCity(i);
   $('cellHead').innerHTML=l<0?'<span class="badge">No data</span>':`<span class="badge"><i class="sw${l===3?' vh':''}" style="background-color:var(--r${LVC[l]});margin:0"></i>${LVN[l]}</span><span>rank ${o.rank[row]} of 100 that day</span><span class="small" style="margin:0;flex-basis:100%">About ${nc.km} km from ${esc(nc.city)}</span>`;
   if(o.p){const e=1000*o.p[row];
-    $('cellBig').innerHTML=`${f1(e)} <small>expected fire starts per 1,000 cell-days</small>`;
-    $('cellSmall').textContent=`${(o.p[row]/D.pi).toFixed(1)}× the October 2012–2018 average (${(1000*D.pi).toFixed(1)}). Cells at this level had ${mult(o,l).toFixed(1)}× the average fire rate in October 2019. `+(FC[row]?`A fire started here that day (${FC[row]}).`:'No fire was recorded here that day.');}
+    $('cellBig').innerHTML=`${f1(e)} <small>estimated fire starts per 1,000 cell-days</small>`;
+    $('cellSmall').textContent=`${(o.p[row]/D.pi).toFixed(1)}× the October 2012–2018 base rate (${(1000*D.pi).toFixed(1)}). Prior-corrected estimate: approximate, and low for the riskiest cells. Cell-days at this level had ${mult(o,l).toFixed(1)}× the October 2019 fire rate. `+(FC[row]?`A fire started here that day (${FC[row]}).`:'No fire was recorded here that day.');}
   else{$('cellBig').innerHTML=l<0?'–':`rank ${o.rank[row]} <small>of 100 (prototype: ranks only)</small>`;
-    $('cellSmall').textContent=l<0?'This prototype has no data for this day.':`Cells at this level had ${mult(o,l).toFixed(1)}× the average fire rate in October 2019. `+(FC[row]?`A fire started here that day (${FC[row]}).`:'No fire was recorded here that day.');}
+    $('cellSmall').textContent=l<0?'This prototype has no data for this day.':`Cell-days at this level had ${mult(o,l).toFixed(1)}× the October 2019 fire rate. `+(FC[row]?`A fire started here that day (${FC[row]}).`:'No fire was recorded here that day.');}
   // explanation bars
   let xh='';
   if(o.p&&o.g[row*5]!==255){
@@ -354,7 +357,7 @@ function showCell(){
   const rows=[["sec","Weather before this day"],["Max temperature, day before",val(wx('tx',row),' °C')],["Humidity at max temperature, day before",val(wx('rh',row),'%')],
     ["Rain over the 10 days before",val(wx('rn',row),' mm',1)],["Dry days (under 1 mm), of 10",val(wx('dr',row),'')],["Wind, day before (daily mean)",val(wx('ws',row),' m/s',1)],
     ["Topsoil moisture, day before",val(wx('sm',row),'%')],["sec","Place"],["Past fires within 1 / 5 / 10 km (1992–2011)",`${st.f1[i]} / ${st.f5[i]} / ${st.f10[i]}`],
-    ["Nearest past fire",st.nr[i].toFixed(1)+' km'],["Housing density (census block)",Math.round(st.hd[i]).toLocaleString('en-GB')+' per km²'],["WUI type",WUI[st.wui[i]]],
+    ["Nearest past fire",kmf(st.nr[i])+' km'],["Housing density (census block)",Math.round(st.hd[i]).toLocaleString('en-GB')+' per km²'],["WUI type",WUI[st.wui[i]]],
     ["Wildland vegetation in the block",st.veg[i]+'%'],["Block area",st.ar[i]+' km²'],["Population",st.pop[i].toLocaleString('en-GB')+' per km²'],["Elevation",st.el[i]+' m'],["Slope",st.sl[i]+'°'],
     ["Location",D.cells.la[i].toFixed(2)+'°N, '+(-D.cells.lo[i]).toFixed(2)+'°W']];
   $('cellDl').innerHTML=rows.map(([a,b])=>a==='sec'?`<div class="sec">${esc(b)}</div>`:`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
@@ -382,14 +385,14 @@ function templateExplain(F){
   let t;
   if(F.risk_level==='no data')return `This model has no value for this cell on ${F.date}.`;
   if(F.expected_fire_starts_per_1000_cell_days!==undefined){
-    t=`On ${F.date}, this cell ${F.place} is at ${F.risk_level} risk under the ${F.model}: ${F.expected_fire_starts_per_1000_cell_days} expected fire starts per 1,000 cell-days, ${F.times_average_predicted}× the October 2012–2018 average of ${F.october_2012_2018_average_per_1000}. It ranks ${F.rank_that_day} of 100 among the WUI cells that day, and cells at this level had ${F.observed_rate_at_this_level_vs_october_2019_average}× the average fire rate in October 2019. `;
+    t=`On ${F.date}, this cell ${F.place} is at ${F.risk_level} risk under the ${F.model}: ${F.expected_fire_starts_per_1000_cell_days} estimated fire starts per 1,000 cell-days, ${F.times_average_predicted}× the October 2012–2018 base rate of ${F.october_2012_2018_average_per_1000} (a prior-corrected estimate, low for the riskiest cells). It ranks ${F.rank_that_day} of 100 among the WUI cells that day, and cell-days at this level had ${F.observed_rate_at_this_level_vs_october_2019_average}× the October 2019 fire rate. `;
     const up=F.drivers.filter(d=>d.direction==='raises'),dn=F.drivers.filter(d=>d.direction==='lowers');
     const say=d=>{const x=groupDetail(d.group,F);return `${d.group.toLowerCase()} (${d.contribution>0?'+':''}${d.contribution}${x?': '+x:''})`;};
     if(up.length)t+=`What raises the score most: ${up.slice(0,2).map(say).join('; ')}. `;
     if(dn.length)t+=`What lowers it most: ${dn.slice(0,2).map(say).join('; ')}. `;
     if(F.drivers.length)t+=`(Contributions in ${F.drivers[0].unit} of the model's raw score.) `;
   }else{
-    t=`On ${F.date}, this cell ${F.place} is ${F.risk_level} under the ${F.model}, rank ${F.rank_that_day} of 100 among the WUI cells that day; cells at this level had ${F.observed_rate_at_this_level_vs_october_2019_average}× the average fire rate in October 2019. This prototype has no per-cell explanations. `;
+    t=`On ${F.date}, this cell ${F.place} is ${F.risk_level} under the ${F.model}, rank ${F.rank_that_day} of 100 among the WUI cells that day; cell-days at this level had ${F.observed_rate_at_this_level_vs_october_2019_average}× the October 2019 fire rate. This prototype has no per-cell explanations. `;
   }
   t+=F.fire_recorded_in_this_cell_that_day?`A fire did start in this cell that day. `:`No fire was recorded in this cell that day. `;
   return t+`These are the model's reasons, not proven causes.`;
@@ -416,7 +419,7 @@ async function explain(){
   try{
     // agent 1, the analyst: reads the cell through a tool and picks the drivers
     note.textContent="Analyst agent is reading the cell's values…";out.textContent='';
-    const tools=[{name:"get_cell_facts",description:"Returns the wildfire map's own values for the selected cell and day: calibrated probability, risk level, rank, the top-5 explanation groups (TreeSHAP) and the inputs with their percentiles among WUI cells.",
+    const tools=[{name:"get_cell_facts",description:"Returns the wildfire map's own values for the selected cell and day: prior-corrected fire-start estimate, risk level, rank, the top-5 explanation groups (TreeSHAP) and the inputs with their percentiles among WUI cells.",
       inputSchema:{type:"object",properties:{}},execute:()=>F}];
     const a=await s(`You are the ANALYST agent of a wildfire ignition-risk map for California's wildland-urban interface.
 Call get_cell_facts once. Then choose the 2 to 4 drivers that best explain this cell's risk, starting from the model's own explanation groups ("drivers", if present) and linking each to the matching input values.
@@ -465,7 +468,7 @@ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(
 cv.addEventListener('pointermove',e=>{
   if(!pts.has(e.pointerId)){const [mx,my]=local(e),i=cellAt(mx,my);
     if(i<0){tip.style.display='none';return;}const o=mod(model),row=day*D.n+i,l=lvl(o,row);
-    tip.textContent=l<0?'no data':LVN[l]+' · rank '+o.rank[row]+(o.p?' · '+f1(1000*o.p[row])+' per 1,000':'');
+    tip.textContent=l<0?'no data':LVN[l]+' · rank '+o.rank[row]+(o.p?' · '+f1(1000*o.p[row])+' per 1,000 (est.)':'');
     tip.style.display='block';tip.style.left=Math.min(mx+12,fig.clientWidth-200)+'px';tip.style.top=(my+12)+'px';return;}
   const p=local(e),q=pts.get(e.pointerId);pts.set(e.pointerId,p);tip.style.display='none';
   if(pts.size===2&&pinch){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);

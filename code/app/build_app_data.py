@@ -256,6 +256,16 @@ def levels_block(mo):
              "nf": mo["levels"][k]["observed_fire_celldays"]} for (n, lo, hi), k in zip(LEVELS, LEVEL_KEYS)]
 
 
+def top_end(pr, thr=0.02):
+    """Calibration check at the top end (October rows): mean prior-corrected
+    estimate vs observed fire share among cell-days with an estimate >= thr."""
+    o = pr[pr.date.str.startswith("2019-10")]
+    s = o[o.p_fire >= thr]
+    return {"thr": thr, "n": int(len(s)), "pred": round(float(s.p_fire.mean()), 4) if len(s) else None,
+            "obs": round(float(s.fire.mean()), 4) if len(s) else None,
+            "avg19": round(float(o.fire.mean()), 6)}
+
+
 def model_block(pr, pi, g, c, unit, base, n_expl):
     sc = float(np.abs(c).max()) / 32767 if np.abs(c).max() > 0 else 1.0
     ci = np.round(c / sc).astype(np.int16)
@@ -464,12 +474,12 @@ def build(include_season=True):
         "rf": {"name": "Random forest", "tag": "map model", "kind": "prob",
                "about": "Random forest (300 trees, depth 15) on 10-day weather summaries, fire history and WUI "
                         "block inputs. Chosen for the map because it ranks October 2019 cells best.",
-               "met": metrics_block(jm["models"]["RF_best_v3"]), "lv": levels_block(jm["models"]["RF_best_v3"]),
+               "met": {**metrics_block(jm["models"]["RF_best_v3"]), "top": top_end(rf)}, "lv": levels_block(jm["models"]["RF_best_v3"]),
                **model_block(RF, pi, G_rf, C_rf, "prob", base_rf, n_rf)},
         "lgb": {"name": "LightGBM", "tag": "sample-level winner", "kind": "prob",
                 "about": "LightGBM on 30-day weather summaries, fire history and WUI block inputs. Best on the "
                          "matched 2019 samples (AUPRC 0.659), but ranks the real October 2019 map less well.",
-                "met": metrics_block(jm["models"]["chosen"]), "lv": levels_block(jm["models"]["chosen"]),
+                "met": {**metrics_block(jm["models"]["chosen"]), "top": top_end(lg)}, "lv": levels_block(jm["models"]["chosen"]),
                 **model_block(LG, pi, G_lg, C_lg, "logodds", base_lg, n_lg)},
     }
     v1 = v1_ranks(cells, 31)
