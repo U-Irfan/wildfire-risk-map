@@ -1,0 +1,2353 @@
+{
+  "selection": {
+    "where_hist": {
+      "LightGBM": {
+        "best_window": 30,
+        "windows": [
+          10,
+          30
+        ],
+        "rep": {
+          "10": "summary",
+          "30": "summary"
+        }
+      },
+      "RF": {
+        "best_window": 10,
+        "windows": [
+          10
+        ],
+        "rep": {
+          "10": "summary"
+        }
+      },
+      "LSTM": {
+        "best_window": 60,
+        "windows": [
+          10,
+          60
+        ],
+        "rep": {
+          "10": "raw",
+          "60": "raw"
+        }
+      }
+    },
+    "where": {
+      "LightGBM": {
+        "best_window": 60,
+        "windows": [
+          10,
+          60
+        ],
+        "rep": {
+          "10": "summary",
+          "60": "summary"
+        }
+      },
+      "RF": {
+        "best_window": 60,
+        "windows": [
+          10,
+          60
+        ],
+        "rep": {
+          "10": "summary",
+          "60": "summary"
+        }
+      },
+      "LSTM": {
+        "best_window": 60,
+        "windows": [
+          10,
+          60
+        ],
+        "rep": {
+          "10": "raw",
+          "60": "raw"
+        }
+      }
+    },
+    "when": {
+      "LightGBM": {
+        "best_window": 10,
+        "windows": [
+          10
+        ],
+        "rep": {
+          "10": "summary"
+        }
+      },
+      "RF": {
+        "best_window": 10,
+        "windows": [
+          10
+        ],
+        "rep": {
+          "10": "summary"
+        }
+      },
+      "LSTM": {
+        "best_window": 10,
+        "windows": [
+          10
+        ],
+        "rep": {
+          "10": "raw"
+        }
+      }
+    }
+  },
+  "where_hist": {
+    "LightGBM|W=10|ch=anom|rep=summary|seed=0": {
+      "variant": "where_hist",
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "anom",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 140,
+      "grid": [
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6494674366938347,
+          "best_iteration": 276
+        },
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6488327175529942,
+          "best_iteration": 168
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6530929651758323,
+          "best_iteration": 315
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6503434872841852,
+          "best_iteration": 70
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6513333368643047,
+          "best_iteration": 180
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6481067459541325,
+          "best_iteration": 108
+        }
+      ],
+      "config": {
+        "num_leaves": 31,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 315,
+      "AUPRC": 0.6530929651758323,
+      "AUROC": 0.7639341846503495,
+      "F1": 0.6059131736526946,
+      "F1@0.5": 0.502451687337756,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 40.5
+    },
+    "RF|W=10|ch=anom|rep=summary|seed=0": {
+      "variant": "where_hist",
+      "model": "RF",
+      "W": 10,
+      "chans": "anom",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 140,
+      "config": {
+        "max_depth": 15
+      },
+      "AUPRC": 0.631259776801081,
+      "AUROC": 0.7490641912401866,
+      "F1": 0.5846153846153846,
+      "F1@0.5": 0.42989460236346216,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 76.6
+    },
+    "LightGBM|W=10|ch=both|rep=summary|seed=0": {
+      "variant": "where_hist",
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 209,
+      "grid": [
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6520979924183825,
+          "best_iteration": 730
+        },
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6507076850823728,
+          "best_iteration": 196
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6534645618483285,
+          "best_iteration": 374
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6521270818062641,
+          "best_iteration": 145
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6554586354794641,
+          "best_iteration": 238
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6532598467973179,
+          "best_iteration": 58
+        }
+      ],
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 238,
+      "AUPRC": 0.6554586354794641,
+      "AUROC": 0.7648590449406136,
+      "F1": 0.6094696969696969,
+      "F1@0.5": 0.5088118249005117,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 85.7
+    },
+    "RF|W=10|ch=both|rep=summary|seed=0": {
+      "variant": "where_hist",
+      "model": "RF",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 209,
+      "config": {
+        "max_depth": 15
+      },
+      "AUPRC": 0.635903299896565,
+      "AUROC": 0.7520765251321858,
+      "F1": 0.5963122793252256,
+      "F1@0.5": 0.43591370558375636,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 114.0
+    },
+    "LightGBM|W=30|ch=anom|rep=summary|seed=0": {
+      "variant": "where_hist",
+      "model": "LightGBM",
+      "W": 30,
+      "chans": "anom",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 196,
+      "grid": [
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6507068365096846,
+          "best_iteration": 311
+        },
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6470031240957158,
+          "best_iteration": 122
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6503681238290004,
+          "best_iteration": 295
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6500920892777378,
+          "best_iteration": 91
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6503499701438628,
+          "best_iteration": 262
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6464441569451831,
+          "best_iteration": 46
+        }
+      ],
+      "config": {
+        "num_leaves": 15,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 311,
+      "AUPRC": 0.6507068365096846,
+      "AUROC": 0.7639378168440388,
+      "F1": 0.6042553191489363,
+      "F1@0.5": 0.4881613563285589,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 70.4
+    },
+    "LightGBM|W=30|ch=both|rep=summary|seed=0": {
+      "variant": "where_hist",
+      "model": "LightGBM",
+      "W": 30,
+      "chans": "both",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 295,
+      "grid": [
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6508879785758361,
+          "best_iteration": 395
+        },
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6509663146860316,
+          "best_iteration": 85
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6513660803267682,
+          "best_iteration": 278
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6527356134615121,
+          "best_iteration": 68
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.6562936429762157,
+          "best_iteration": 329
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.6509267732269512,
+          "best_iteration": 60
+        }
+      ],
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 329,
+      "AUPRC": 0.6562936429762157,
+      "AUROC": 0.7654674892720565,
+      "F1": 0.6121899634685638,
+      "F1@0.5": 0.5105533371363377,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 103.2
+    },
+    "LSTM|W=10|ch=anom|rep=raw|seed=0": {
+      "variant": "where_hist",
+      "model": "LSTM",
+      "W": 10,
+      "chans": "anom",
+      "rep": "raw",
+      "seed": 0,
+      "n_inputs": [
+        10,
+        14,
+        14
+      ],
+      "config": {
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.2
+      },
+      "best_epoch": 16,
+      "val_curve": [
+        0.6071960065179519,
+        0.6177401942075228,
+        0.6197942993927422,
+        0.6251886135574347,
+        0.6257116620290559,
+        0.6265487644717533,
+        0.6309786137062753,
+        0.6274750506677975,
+        0.6279135162116892,
+        0.6284649093892376,
+        0.6319742184677002,
+        0.6314269848718757,
+        0.6273825856704699,
+        0.6286102687155418,
+        0.6264494294852975,
+        0.6320180273125818,
+        0.6234294422692497,
+        0.6286963954744526,
+        0.6228101155840432,
+        0.6225623839199664,
+        0.6224132669560308,
+        0.6189201199817469
+      ],
+      "AUPRC": 0.6320180273125818,
+      "AUROC": 0.7478830018524187,
+      "F1": 0.5874904067536454,
+      "F1@0.5": 0.49596309111880044,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 73.4
+    },
+    "LSTM|W=10|ch=both|rep=raw|seed=0": {
+      "variant": "where_hist",
+      "model": "LSTM",
+      "W": 10,
+      "chans": "both",
+      "rep": "raw",
+      "seed": 0,
+      "n_inputs": [
+        10,
+        21,
+        14
+      ],
+      "config": {
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.2
+      },
+      "best_epoch": 7,
+      "val_curve": [
+        0.6164726220242266,
+        0.620655410254068,
+        0.6241650782467127,
+        0.6274273338342465,
+        0.6303893344681903,
+        0.6311227174651415,
+        0.6329680189670495,
+        0.6326717395417714,
+        0.6308454176031795,
+        0.6295861091570116,
+        0.6309861506578976,
+        0.6321517224796822,
+        0.6261121061638025
+      ],
+      "AUPRC": 0.6329680189670495,
+      "AUROC": 0.7532808567826028,
+      "F1": 0.5981344733773805,
+      "F1@0.5": 0.5062429057888763,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 35.9
+    },
+    "LSTM|W=60|ch=anom|rep=raw|seed=0": {
+      "variant": "where_hist",
+      "model": "LSTM",
+      "W": 60,
+      "chans": "anom",
+      "rep": "raw",
+      "seed": 0,
+      "n_inputs": [
+        60,
+        14,
+        14
+      ],
+      "config": {
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.2
+      },
+      "best_epoch": 15,
+      "val_curve": [
+        0.6081945281684711,
+        0.6188352352197625,
+        0.620932160174237,
+        0.6238131086124057,
+        0.629059197509353,
+        0.6265382138052471,
+        0.6250274495685524,
+        0.6272891211367156,
+        0.6291217421439691,
+        0.6304830299981087,
+        0.6081560397815924,
+        0.626940158576283,
+        0.6274727137566601,
+        0.6297382776812305,
+        0.6373737069908034,
+        0.6098723324748103,
+        0.6314870292407077,
+        0.6296236948390488,
+        0.6284278759857219,
+        0.6233585747975597,
+        0.6289963084734984
+      ],
+      "AUPRC": 0.6373737069908034,
+      "AUROC": 0.7550823210755445,
+      "F1": 0.5986854460093897,
+      "F1@0.5": 0.4894172223832995,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 273.8
+    },
+    "LSTM|W=60|ch=both|rep=raw|seed=0": {
+      "variant": "where_hist",
+      "model": "LSTM",
+      "W": 60,
+      "chans": "both",
+      "rep": "raw",
+      "seed": 0,
+      "n_inputs": [
+        60,
+        21,
+        14
+      ],
+      "config": {
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.2
+      },
+      "best_epoch": 9,
+      "val_curve": [
+        0.6176246185587149,
+        0.6239306778713336,
+        0.6278559255572546,
+        0.6289410503329477,
+        0.629094930391485,
+        0.6298031521895031,
+        0.6254201073930712,
+        0.6316040191432255,
+        0.634982195057243,
+        0.6276988924074554,
+        0.6291365872224924,
+        0.6249081263149665,
+        0.617042507196672,
+        0.620672203693806,
+        0.6275972418880704
+      ],
+      "AUPRC": 0.634982195057243,
+      "AUROC": 0.7573753768400953,
+      "F1": 0.6011181800655484,
+      "F1@0.5": 0.5213628988642509,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 192.2
+    }
+  },
+  "where": {
+    "LightGBM|W=10|ch=anom|rep=summary|seed=0": {
+      "variant": "where",
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "anom",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 133,
+      "grid": [
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.5057096448897243,
+          "best_iteration": 203
+        },
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5065015491007561,
+          "best_iteration": 127
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.5136366186677672,
+          "best_iteration": 413
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5141486533722082,
+          "best_iteration": 62
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.5233092365472373,
+          "best_iteration": 386
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5153495259833882,
+          "best_iteration": 35
+        }
+      ],
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 386,
+      "AUPRC": 0.5233092365472373,
+      "AUROC": 0.6829377182559244,
+      "F1": 0.5433606700401326,
+      "F1@0.5": 0.3011049723756906,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 48.5
+    },
+    "RF|W=10|ch=anom|rep=summary|seed=0": {
+      "variant": "where",
+      "model": "RF",
+      "W": 10,
+      "chans": "anom",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 133,
+      "config": {
+        "max_depth": null
+      },
+      "AUPRC": 0.4632499473641113,
+      "AUROC": 0.6381155141370168,
+      "F1": 0.5231600270087778,
+      "F1@0.5": 0.08909630886720407,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 93.5
+    },
+    "LightGBM|W=10|ch=both|rep=summary|seed=0": {
+      "variant": "where",
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 202,
+      "grid": [
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.5424462457247884,
+          "best_iteration": 426
+        },
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5450230795962756,
+          "best_iteration": 136
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.5493333189753618,
+          "best_iteration": 261
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5508043253007614,
+          "best_iteration": 79
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.5534289082152031,
+          "best_iteration": 121
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5520817548202657,
+          "best_iteration": 63
+        }
+      ],
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 121,
+      "AUPRC": 0.5534289082152031,
+      "AUROC": 0.697656352966205,
+      "F1": 0.5569407008086253,
+      "F1@0.5": 0.3218707015130674,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 61.9
+    },
+    "RF|W=10|ch=both|rep=summary|seed=0": {
+      "variant": "where",
+      "model": "RF",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 202,
+      "config": {
+        "max_depth": null
+      },
+      "AUPRC": 0.5227274248787674,
+      "AUROC": 0.6776783017937847,
+      "F1": 0.5438229135507029,
+      "F1@0.5": 0.18774548311076197,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 112.4
+    },
+    "LightGBM|W=60|ch=anom|rep=summary|seed=0": {
+      "variant": "where",
+      "model": "LightGBM",
+      "W": 60,
+      "chans": "anom",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 245,
+      "grid": [
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.5249627608852054,
+          "best_iteration": 372
+        },
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5200449301137907,
+          "best_iteration": 69
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.5288561406343466,
+          "best_iteration": 167
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5238256755747824,
+          "best_iteration": 48
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.5365280932443773,
+          "best_iteration": 187
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5293676409509701,
+          "best_iteration": 26
+        }
+      ],
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 187,
+      "AUPRC": 0.5365280932443773,
+      "AUROC": 0.687099382008188,
+      "F1": 0.5488420686052585,
+      "F1@0.5": 0.32741881486441243,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 73.3
+    },
+    "RF|W=60|ch=anom|rep=summary|seed=0": {
+      "variant": "where",
+      "model": "RF",
+      "W": 60,
+      "chans": "anom",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 245,
+      "config": {
+        "max_depth": null
+      },
+      "AUPRC": 0.482685250616934,
+      "AUROC": 0.6442311943171736,
+      "F1": 0.5223306713989944,
+      "F1@0.5": 0.10910616869492237,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 123.1
+    },
+    "LightGBM|W=60|ch=both|rep=summary|seed=0": {
+      "variant": "where",
+      "model": "LightGBM",
+      "W": 60,
+      "chans": "both",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 374,
+      "grid": [
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.54941641423085,
+          "best_iteration": 605
+        },
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5487865090464271,
+          "best_iteration": 149
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.5558673071422349,
+          "best_iteration": 133
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5519931949112303,
+          "best_iteration": 45
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.5612000815725543,
+          "best_iteration": 143
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.5566999397305656,
+          "best_iteration": 32
+        }
+      ],
+      "config": {
+        "num_leaves": 63,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 143,
+      "AUPRC": 0.5612000815725543,
+      "AUROC": 0.7044763155027216,
+      "F1": 0.5603566529492455,
+      "F1@0.5": 0.3597640891218873,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 102.1
+    },
+    "RF|W=60|ch=both|rep=summary|seed=0": {
+      "variant": "where",
+      "model": "RF",
+      "W": 60,
+      "chans": "both",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 374,
+      "config": {
+        "max_depth": null
+      },
+      "AUPRC": 0.5369246991455991,
+      "AUROC": 0.681213567800084,
+      "F1": 0.5419910551598476,
+      "F1@0.5": 0.21097703386531724,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 147.1
+    },
+    "LSTM|W=10|ch=anom|rep=raw|seed=0": {
+      "variant": "where",
+      "model": "LSTM",
+      "W": 10,
+      "chans": "anom",
+      "rep": "raw",
+      "seed": 0,
+      "n_inputs": [
+        10,
+        14,
+        7
+      ],
+      "config": {
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.2
+      },
+      "best_epoch": 12,
+      "val_curve": [
+        0.4335996534129136,
+        0.455794800967414,
+        0.4580589855515338,
+        0.47136936208331187,
+        0.47610927726930014,
+        0.4712738126447527,
+        0.4878768022002035,
+        0.4716626263703978,
+        0.4817691287065845,
+        0.4867507691153799,
+        0.48909824161642046,
+        0.49057707204764833,
+        0.4867650423585316,
+        0.48300042850663794,
+        0.48328514958819124,
+        0.4842894923048539,
+        0.47294701162301683,
+        0.4684782702669598
+      ],
+      "AUPRC": 0.49057707204764833,
+      "AUROC": 0.6581133348208031,
+      "F1": 0.530830231429034,
+      "F1@0.5": 0.27605244996549344,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 45.1
+    },
+    "LSTM|W=10|ch=both|rep=raw|seed=0": {
+      "variant": "where",
+      "model": "LSTM",
+      "W": 10,
+      "chans": "both",
+      "rep": "raw",
+      "seed": 0,
+      "n_inputs": [
+        10,
+        21,
+        7
+      ],
+      "config": {
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.2
+      },
+      "best_epoch": 12,
+      "val_curve": [
+        0.4686780398044219,
+        0.4722385908872444,
+        0.4847303866425965,
+        0.4984609579592434,
+        0.5110543896179545,
+        0.5308388981137002,
+        0.528412457811373,
+        0.5366003618507355,
+        0.536962273047425,
+        0.5350381659828195,
+        0.5452101587247408,
+        0.5453039970055938,
+        0.5419367748670774,
+        0.5395698814580231,
+        0.5297835280709999,
+        0.5286724301045997,
+        0.525825521486116,
+        0.5350580886261469
+      ],
+      "AUPRC": 0.5453039970055938,
+      "AUROC": 0.6967628852071128,
+      "F1": 0.5597688696280245,
+      "F1@0.5": 0.3607818007049023,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 41.3
+    },
+    "LSTM|W=60|ch=anom|rep=raw|seed=0": {
+      "variant": "where",
+      "model": "LSTM",
+      "W": 60,
+      "chans": "anom",
+      "rep": "raw",
+      "seed": 0,
+      "n_inputs": [
+        60,
+        14,
+        7
+      ],
+      "config": {
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.2
+      },
+      "best_epoch": 12,
+      "val_curve": [
+        0.4373008710799886,
+        0.44563684126047676,
+        0.4626313736397627,
+        0.4827572167502477,
+        0.4653747749703667,
+        0.49406243585299103,
+        0.49128379128110033,
+        0.4841885973860832,
+        0.4970757657265137,
+        0.4976981941490739,
+        0.4912631523185428,
+        0.5048661933919906,
+        0.49985407089612266,
+        0.49373090868798664,
+        0.48514921046892345,
+        0.49429291992113705,
+        0.47797365347577847,
+        0.4931067773769479
+      ],
+      "AUPRC": 0.5048661933919906,
+      "AUROC": 0.6694580248130718,
+      "F1": 0.5368457300275482,
+      "F1@0.5": 0.31659461257066845,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 228.2
+    },
+    "LSTM|W=60|ch=both|rep=raw|seed=0": {
+      "variant": "where",
+      "model": "LSTM",
+      "W": 60,
+      "chans": "both",
+      "rep": "raw",
+      "seed": 0,
+      "n_inputs": [
+        60,
+        21,
+        7
+      ],
+      "config": {
+        "hidden": 64,
+        "layers": 2,
+        "dropout": 0.2
+      },
+      "best_epoch": 9,
+      "val_curve": [
+        0.47227331934559547,
+        0.482866423600279,
+        0.5013392932039598,
+        0.5069842980281049,
+        0.5212918288806357,
+        0.5227593630903518,
+        0.5209934164413593,
+        0.5317277128576959,
+        0.5494242167783626,
+        0.5410031808513894,
+        0.5478808958407463,
+        0.534340574697917,
+        0.5450151602502543,
+        0.5427001665193515,
+        0.5368006995995579
+      ],
+      "AUPRC": 0.5494242167783626,
+      "AUROC": 0.7059190747246019,
+      "F1": 0.5632502308402585,
+      "F1@0.5": 0.3753554502369668,
+      "chance": 0.3333333333333333,
+      "n": 6585,
+      "seconds": 184.8
+    }
+  },
+  "when": {
+    "LightGBM|W=10|ch=anom|rep=summary|seed=0": {
+      "variant": "when",
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "anom",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 133,
+      "grid": [
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.4761986741081127,
+          "best_iteration": 71
+        },
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.47380126820913404,
+          "best_iteration": 28
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.4787324064592482,
+          "best_iteration": 76
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.47960967861314513,
+          "best_iteration": 22
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.47921488988537736,
+          "best_iteration": 69
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.4705593928435147,
+          "best_iteration": 54
+        }
+      ],
+      "config": {
+        "num_leaves": 31,
+        "learning_rate": 0.1
+      },
+      "best_iteration": 22,
+      "AUPRC": 0.47960967861314513,
+      "AUROC": 0.5759688556107165,
+      "F1": 0.5864061640066044,
+      "F1@0.5": 0.15426997245179064,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "seconds": 18.7
+    },
+    "RF|W=10|ch=anom|rep=summary|seed=0": {
+      "variant": "when",
+      "model": "RF",
+      "W": 10,
+      "chans": "anom",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 133,
+      "config": {
+        "max_depth": 15
+      },
+      "AUPRC": 0.4696781876242917,
+      "AUROC": 0.575009221781172,
+      "F1": 0.5861133713045837,
+      "F1@0.5": 0.15828460038986356,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "seconds": 64.6
+    },
+    "LightGBM|W=10|ch=both|rep=summary|seed=0": {
+      "variant": "when",
+      "model": "LightGBM",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 202,
+      "grid": [
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.4791625917300587,
+          "best_iteration": 73
+        },
+        {
+          "config": {
+            "num_leaves": 15,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.47940828243214406,
+          "best_iteration": 13
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.48211055355959304,
+          "best_iteration": 96
+        },
+        {
+          "config": {
+            "num_leaves": 31,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.48022414976053124,
+          "best_iteration": 14
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.03
+          },
+          "val_AUPRC": 0.4791957090672466,
+          "best_iteration": 46
+        },
+        {
+          "config": {
+            "num_leaves": 63,
+            "learning_rate": 0.1
+          },
+          "val_AUPRC": 0.47206866363350325,
+          "best_iteration": 14
+        }
+      ],
+      "config": {
+        "num_leaves": 31,
+        "learning_rate": 0.03
+      },
+      "best_iteration": 96,
+      "AUPRC": 0.48211055355959304,
+      "AUROC": 0.581291546878276,
+      "F1": 0.5872132482693091,
+      "F1@0.5": 0.17521040550879877,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "seconds": 31.2
+    },
+    "RF|W=10|ch=both|rep=summary|seed=0": {
+      "variant": "when",
+      "model": "RF",
+      "W": 10,
+      "chans": "both",
+      "rep": "summary",
+      "seed": 0,
+      "n_inputs": 202,
+      "config": {
+        "max_depth": 15
+      },
+      "AUPRC": 0.4732775800483574,
+      "AUROC": 0.5732151855550304,
+      "F1": 0.5867173706369686,
+      "F1@0.5": 0.1661514683153014,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "seconds": 84.8
+    },
+    "LSTM|W=10|ch=anom|rep=raw|seed=0": {
+      "variant": "when",
+      "model": "LSTM",
+      "W": 10,
+      "chans": "anom",
+      "rep": "raw",
+      "seed": 0,
+      "n_inputs": [
+        10,
+        14,
+        7
+      ],
+      "config": {
+        "hidden": 128,
+        "layers": 1,
+        "dropout": 0.2
+      },
+      "best_epoch": 4,
+      "val_curve": [
+        0.4727981391161721,
+        0.4721641035322621,
+        0.46643686172971754,
+        0.47375222289553126,
+        0.45475069253661826,
+        0.46314491119394985,
+        0.4633433784916751,
+        0.47006350458087126,
+        0.4661851033340852,
+        0.47333243498824984
+      ],
+      "AUPRC": 0.47375222289553126,
+      "AUROC": 0.5826882114008933,
+      "F1": 0.5857182550708531,
+      "F1@0.5": 0.1850880479580367,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "seconds": 18.3
+    },
+    "LSTM|W=10|ch=both|rep=raw|seed=0": {
+      "variant": "when",
+      "model": "LSTM",
+      "W": 10,
+      "chans": "both",
+      "rep": "raw",
+      "seed": 0,
+      "n_inputs": [
+        10,
+        21,
+        7
+      ],
+      "config": {
+        "hidden": 128,
+        "layers": 1,
+        "dropout": 0.2
+      },
+      "best_epoch": 10,
+      "val_curve": [
+        0.46752311831080967,
+        0.4786361270507604,
+        0.4723030769991114,
+        0.48488052881687727,
+        0.47865877581313926,
+        0.47789226024804554,
+        0.48003464770932364,
+        0.474001804021212,
+        0.47743423429580045,
+        0.48735447485052646,
+        0.46964332753261606,
+        0.475102505278583,
+        0.47389300905890164,
+        0.46571435445048925,
+        0.4688951738949792,
+        0.4594595626501701
+      ],
+      "AUPRC": 0.48735447485052646,
+      "AUROC": 0.5817781868450136,
+      "F1": 0.5813347951212826,
+      "F1@0.5": 0.227156898434656,
+      "chance": 0.4064814814814815,
+      "n": 5400,
+      "seconds": 31.4
+    }
+  },
+  "summary": {
+    "selection": {
+      "where_hist": {
+        "LightGBM": {
+          "best_window": 30,
+          "windows": [
+            10,
+            30
+          ],
+          "rep": {
+            "10": "summary",
+            "30": "summary"
+          }
+        },
+        "RF": {
+          "best_window": 10,
+          "windows": [
+            10
+          ],
+          "rep": {
+            "10": "summary"
+          }
+        },
+        "LSTM": {
+          "best_window": 60,
+          "windows": [
+            10,
+            60
+          ],
+          "rep": {
+            "10": "raw",
+            "60": "raw"
+          }
+        }
+      },
+      "where": {
+        "LightGBM": {
+          "best_window": 60,
+          "windows": [
+            10,
+            60
+          ],
+          "rep": {
+            "10": "summary",
+            "60": "summary"
+          }
+        },
+        "RF": {
+          "best_window": 60,
+          "windows": [
+            10,
+            60
+          ],
+          "rep": {
+            "10": "summary",
+            "60": "summary"
+          }
+        },
+        "LSTM": {
+          "best_window": 60,
+          "windows": [
+            10,
+            60
+          ],
+          "rep": {
+            "10": "raw",
+            "60": "raw"
+          }
+        }
+      },
+      "when": {
+        "LightGBM": {
+          "best_window": 10,
+          "windows": [
+            10
+          ],
+          "rep": {
+            "10": "summary"
+          }
+        },
+        "RF": {
+          "best_window": 10,
+          "windows": [
+            10
+          ],
+          "rep": {
+            "10": "summary"
+          }
+        },
+        "LSTM": {
+          "best_window": 10,
+          "windows": [
+            10
+          ],
+          "rep": {
+            "10": "raw"
+          }
+        }
+      }
+    },
+    "cells": {
+      "where_hist": {
+        "LightGBM|W=10|ch=raw|rep=summary|seed=0": {
+          "AUPRC": 0.6551698688098684,
+          "AUROC": 0.7642574498886991,
+          "AUPRC_ci95": [
+            0.6381804905981123,
+            0.6721443779281938
+          ],
+          "rep": "summary",
+          "n_inputs": 83,
+          "chance": 0.3333333333333333
+        },
+        "LightGBM|W=10|ch=anom|rep=summary|seed=0": {
+          "AUPRC": 0.6530929651758323,
+          "AUROC": 0.7639341846503495,
+          "AUPRC_ci95": [
+            0.636322084403998,
+            0.6701920827803932
+          ],
+          "rep": "summary",
+          "n_inputs": 140,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.00207690363403612,
+            "boot_mean_diff": -0.0021340927593060605,
+            "ci95": [
+              -0.006793623322819814,
+              0.002621181891511078
+            ],
+            "share_a_better": 0.1955,
+            "n_boot": 2000
+          }
+        },
+        "LightGBM|W=10|ch=both|rep=summary|seed=0": {
+          "AUPRC": 0.6554586354794641,
+          "AUROC": 0.7648590449406136,
+          "AUPRC_ci95": [
+            0.6385756893030979,
+            0.6720497123248339
+          ],
+          "rep": "summary",
+          "n_inputs": 209,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": 0.0002887666695957636,
+            "boot_mean_diff": 0.00029368578570745176,
+            "ci95": [
+              -0.003498248725992273,
+              0.004139796683098464
+            ],
+            "share_a_better": 0.573,
+            "n_boot": 2000
+          }
+        },
+        "LightGBM|W=30|ch=raw|rep=summary|seed=0": {
+          "AUPRC": 0.6591976428410107,
+          "AUROC": 0.7674025145158027,
+          "AUPRC_ci95": [
+            0.642859170098058,
+            0.6757200578773246
+          ],
+          "rep": "summary",
+          "n_inputs": 113,
+          "chance": 0.3333333333333333
+        },
+        "LightGBM|W=30|ch=anom|rep=summary|seed=0": {
+          "AUPRC": 0.6507068365096846,
+          "AUROC": 0.7639378168440388,
+          "AUPRC_ci95": [
+            0.6340432458015911,
+            0.6675630122586454
+          ],
+          "rep": "summary",
+          "n_inputs": 196,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.008490806331325929,
+            "boot_mean_diff": -0.008541501013459775,
+            "ci95": [
+              -0.013697975634917672,
+              -0.0032827786776511176
+            ],
+            "share_a_better": 0.0,
+            "n_boot": 2000
+          }
+        },
+        "LightGBM|W=30|ch=both|rep=summary|seed=0": {
+          "AUPRC": 0.6562936429762157,
+          "AUROC": 0.7654674892720565,
+          "AUPRC_ci95": [
+            0.6398575798412897,
+            0.6730811234988692
+          ],
+          "rep": "summary",
+          "n_inputs": 295,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.0029039998647948373,
+            "boot_mean_diff": -0.002930420936455393,
+            "ci95": [
+              -0.007103980136859947,
+              0.0011146472045129164
+            ],
+            "share_a_better": 0.077,
+            "n_boot": 2000
+          }
+        },
+        "RF|W=10|ch=raw|rep=summary|seed=0": {
+          "AUPRC": 0.6475412009214143,
+          "AUROC": 0.7608068658838425,
+          "AUPRC_ci95": [
+            0.6306649528254424,
+            0.6647745679433026
+          ],
+          "rep": "summary",
+          "n_inputs": 83,
+          "chance": 0.3333333333333333
+        },
+        "RF|W=10|ch=anom|rep=summary|seed=0": {
+          "AUPRC": 0.631259776801081,
+          "AUROC": 0.7490641912401866,
+          "AUPRC_ci95": [
+            0.6139994825966958,
+            0.648170315682937
+          ],
+          "rep": "summary",
+          "n_inputs": 140,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.016281424120333288,
+            "boot_mean_diff": -0.01631944238873865,
+            "ci95": [
+              -0.022230696140623722,
+              -0.010591653362325771
+            ],
+            "share_a_better": 0.0,
+            "n_boot": 2000
+          }
+        },
+        "RF|W=10|ch=both|rep=summary|seed=0": {
+          "AUPRC": 0.635903299896565,
+          "AUROC": 0.7520765251321858,
+          "AUPRC_ci95": [
+            0.6187606010474703,
+            0.6531964156949277
+          ],
+          "rep": "summary",
+          "n_inputs": 209,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.011637901024849295,
+            "boot_mean_diff": -0.011647514701403875,
+            "ci95": [
+              -0.01587604214530739,
+              -0.007587880418214544
+            ],
+            "share_a_better": 0.0,
+            "n_boot": 2000
+          }
+        },
+        "LSTM|W=10|ch=raw|rep=raw|seed=0": {
+          "AUPRC": 0.6423279262548487,
+          "AUROC": 0.758439090706254,
+          "AUPRC_ci95": [
+            0.6253768213563194,
+            0.6594113370535936
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            10,
+            7,
+            14
+          ],
+          "chance": 0.3333333333333333
+        },
+        "LSTM|W=10|ch=anom|rep=raw|seed=0": {
+          "AUPRC": 0.6320180273125818,
+          "AUROC": 0.7478830018524187,
+          "AUPRC_ci95": [
+            0.6145812870452783,
+            0.6496767794069673
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            10,
+            14,
+            14
+          ],
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.010309898942266749,
+            "boot_mean_diff": -0.01037710378407041,
+            "ci95": [
+              -0.018305449175191342,
+              -0.0029919763832836005
+            ],
+            "share_a_better": 0.0035,
+            "n_boot": 2000
+          }
+        },
+        "LSTM|W=10|ch=both|rep=raw|seed=0": {
+          "AUPRC": 0.6329680189670495,
+          "AUROC": 0.7532808567826028,
+          "AUPRC_ci95": [
+            0.6155720023549606,
+            0.6503243634421454
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            10,
+            21,
+            14
+          ],
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.00935990728779923,
+            "boot_mean_diff": -0.009421647491082248,
+            "ci95": [
+              -0.015360327527141256,
+              -0.0029796565629658816
+            ],
+            "share_a_better": 0.0015,
+            "n_boot": 2000
+          }
+        },
+        "LSTM|W=60|ch=raw|rep=raw|seed=0": {
+          "AUPRC": 0.643034360826094,
+          "AUROC": 0.7617509249121788,
+          "AUPRC_ci95": [
+            0.6258623770717808,
+            0.6607702438602633
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            60,
+            7,
+            14
+          ],
+          "chance": 0.3333333333333333
+        },
+        "LSTM|W=60|ch=anom|rep=raw|seed=0": {
+          "AUPRC": 0.6373737069908034,
+          "AUROC": 0.7550823210755445,
+          "AUPRC_ci95": [
+            0.6205023708082952,
+            0.6545569553868671
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            60,
+            14,
+            14
+          ],
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.005660653835290463,
+            "boot_mean_diff": -0.005735073501978969,
+            "ci95": [
+              -0.012530016072472075,
+              0.0009659114074022187
+            ],
+            "share_a_better": 0.041,
+            "n_boot": 2000
+          }
+        },
+        "LSTM|W=60|ch=both|rep=raw|seed=0": {
+          "AUPRC": 0.634982195057243,
+          "AUROC": 0.7573753768400953,
+          "AUPRC_ci95": [
+            0.6183956283922883,
+            0.6522174281011399
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            60,
+            21,
+            14
+          ],
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.00805216576885115,
+            "boot_mean_diff": -0.008063146947978762,
+            "ci95": [
+              -0.01441240371510045,
+              -0.0016613356009181257
+            ],
+            "share_a_better": 0.01,
+            "n_boot": 2000
+          }
+        }
+      },
+      "where": {
+        "LightGBM|W=10|ch=raw|rep=summary|seed=0": {
+          "AUPRC": 0.5627647108484686,
+          "AUROC": 0.7022917066640376,
+          "AUPRC_ci95": [
+            0.5439101284644897,
+            0.582086131314376
+          ],
+          "rep": "summary",
+          "n_inputs": 76,
+          "chance": 0.3333333333333333
+        },
+        "LightGBM|W=10|ch=anom|rep=summary|seed=0": {
+          "AUPRC": 0.5233092365472373,
+          "AUROC": 0.6829377182559244,
+          "AUPRC_ci95": [
+            0.5049967500035596,
+            0.5424819545062851
+          ],
+          "rep": "summary",
+          "n_inputs": 133,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.03945547430123153,
+            "boot_mean_diff": -0.039254800040494954,
+            "ci95": [
+              -0.052087220597345635,
+              -0.025958807048751958
+            ],
+            "share_a_better": 0.0,
+            "n_boot": 2000
+          }
+        },
+        "LightGBM|W=10|ch=both|rep=summary|seed=0": {
+          "AUPRC": 0.5534289082152031,
+          "AUROC": 0.697656352966205,
+          "AUPRC_ci95": [
+            0.5342471032613391,
+            0.5727486241210478
+          ],
+          "rep": "summary",
+          "n_inputs": 202,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.009335802633265722,
+            "boot_mean_diff": -0.009300879955771993,
+            "ci95": [
+              -0.016123713768693804,
+              -0.0023552204797558235
+            ],
+            "share_a_better": 0.0035,
+            "n_boot": 2000
+          }
+        },
+        "LightGBM|W=60|ch=raw|rep=summary|seed=0": {
+          "AUPRC": 0.5680774956507465,
+          "AUROC": 0.7085337871845829,
+          "AUPRC_ci95": [
+            0.5497713168722066,
+            0.5871870960891404
+          ],
+          "rep": "summary",
+          "n_inputs": 136,
+          "chance": 0.3333333333333333
+        },
+        "LightGBM|W=60|ch=anom|rep=summary|seed=0": {
+          "AUPRC": 0.5365280932443773,
+          "AUROC": 0.687099382008188,
+          "AUPRC_ci95": [
+            0.5174577996643696,
+            0.5557467981218916
+          ],
+          "rep": "summary",
+          "n_inputs": 245,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.031549402406369165,
+            "boot_mean_diff": -0.031510536359834876,
+            "ci95": [
+              -0.042559323249880945,
+              -0.02028954257851524
+            ],
+            "share_a_better": 0.0,
+            "n_boot": 2000
+          }
+        },
+        "LightGBM|W=60|ch=both|rep=summary|seed=0": {
+          "AUPRC": 0.5612000815725543,
+          "AUROC": 0.7044763155027216,
+          "AUPRC_ci95": [
+            0.5433773868035,
+            0.5801312013334227
+          ],
+          "rep": "summary",
+          "n_inputs": 374,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.006877414078192201,
+            "boot_mean_diff": -0.0068004762784744785,
+            "ci95": [
+              -0.013316144907922725,
+              -0.00045816985368501235
+            ],
+            "share_a_better": 0.019,
+            "n_boot": 2000
+          }
+        },
+        "RF|W=10|ch=raw|rep=summary|seed=0": {
+          "AUPRC": 0.5474585249176969,
+          "AUROC": 0.6950044883536304,
+          "AUPRC_ci95": [
+            0.5281724030738728,
+            0.5663737707781449
+          ],
+          "rep": "summary",
+          "n_inputs": 76,
+          "chance": 0.3333333333333333
+        },
+        "RF|W=10|ch=anom|rep=summary|seed=0": {
+          "AUPRC": 0.4632499473641113,
+          "AUROC": 0.6381155141370168,
+          "AUPRC_ci95": [
+            0.44711815846951475,
+            0.4814782098695644
+          ],
+          "rep": "summary",
+          "n_inputs": 133,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.08420857755358557,
+            "boot_mean_diff": -0.08390666460191838,
+            "ci95": [
+              -0.10147161970034385,
+              -0.06671535625569253
+            ],
+            "share_a_better": 0.0,
+            "n_boot": 2000
+          }
+        },
+        "RF|W=10|ch=both|rep=summary|seed=0": {
+          "AUPRC": 0.5227274248787674,
+          "AUROC": 0.6776783017937847,
+          "AUPRC_ci95": [
+            0.5035910305725816,
+            0.5417961735616647
+          ],
+          "rep": "summary",
+          "n_inputs": 202,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.02473110003892942,
+            "boot_mean_diff": -0.024677006449181933,
+            "ci95": [
+              -0.034516028672727066,
+              -0.015013104335506441
+            ],
+            "share_a_better": 0.0,
+            "n_boot": 2000
+          }
+        },
+        "RF|W=60|ch=raw|rep=summary|seed=0": {
+          "AUPRC": 0.560166563356286,
+          "AUROC": 0.7017608875005837,
+          "AUPRC_ci95": [
+            0.5413443355619998,
+            0.5790029447778615
+          ],
+          "rep": "summary",
+          "n_inputs": 136,
+          "chance": 0.3333333333333333
+        },
+        "RF|W=60|ch=anom|rep=summary|seed=0": {
+          "AUPRC": 0.482685250616934,
+          "AUROC": 0.6442311943171736,
+          "AUPRC_ci95": [
+            0.46551542033426474,
+            0.5003898388253673
+          ],
+          "rep": "summary",
+          "n_inputs": 245,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.07748131273935199,
+            "boot_mean_diff": -0.0769986849003351,
+            "ci95": [
+              -0.09258551447164752,
+              -0.06224362604647888
+            ],
+            "share_a_better": 0.0,
+            "n_boot": 2000
+          }
+        },
+        "RF|W=60|ch=both|rep=summary|seed=0": {
+          "AUPRC": 0.5369246991455991,
+          "AUROC": 0.681213567800084,
+          "AUPRC_ci95": [
+            0.5187648510433379,
+            0.5555042675262957
+          ],
+          "rep": "summary",
+          "n_inputs": 374,
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.023241864210686858,
+            "boot_mean_diff": -0.023092667325467286,
+            "ci95": [
+              -0.03213637616886996,
+              -0.014822114052383945
+            ],
+            "share_a_better": 0.0,
+            "n_boot": 2000
+          }
+        },
+        "LSTM|W=10|ch=raw|rep=raw|seed=0": {
+          "AUPRC": 0.5396583559034009,
+          "AUROC": 0.6949083389978259,
+          "AUPRC_ci95": [
+            0.5218552395954033,
+            0.5590462410822933
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            10,
+            7,
+            7
+          ],
+          "chance": 0.3333333333333333
+        },
+        "LSTM|W=10|ch=anom|rep=raw|seed=0": {
+          "AUPRC": 0.49057707204764833,
+          "AUROC": 0.6581133348208031,
+          "AUPRC_ci95": [
+            0.4726382215718086,
+            0.5081698930474335
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            10,
+            14,
+            7
+          ],
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.04908128385575283,
+            "boot_mean_diff": -0.049017813305150766,
+            "ci95": [
+              -0.06520958783509284,
+              -0.03299135465592594
+            ],
+            "share_a_better": 0.0,
+            "n_boot": 2000
+          }
+        },
+        "LSTM|W=10|ch=both|rep=raw|seed=0": {
+          "AUPRC": 0.5453039970055938,
+          "AUROC": 0.6967628852071128,
+          "AUPRC_ci95": [
+            0.5263262614616911,
+            0.5648120067400496
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            10,
+            21,
+            7
+          ],
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": 0.0056456411021929,
+            "boot_mean_diff": 0.005557111318726033,
+            "ci95": [
+              -0.008387901097766253,
+              0.019648195982507118
+            ],
+            "share_a_better": 0.7815,
+            "n_boot": 2000
+          }
+        },
+        "LSTM|W=60|ch=raw|rep=raw|seed=0": {
+          "AUPRC": 0.5505444528834492,
+          "AUROC": 0.7042347746223816,
+          "AUPRC_ci95": [
+            0.5332780595914811,
+            0.5690544197676933
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            60,
+            7,
+            7
+          ],
+          "chance": 0.3333333333333333
+        },
+        "LSTM|W=60|ch=anom|rep=raw|seed=0": {
+          "AUPRC": 0.5048661933919906,
+          "AUROC": 0.6694580248130718,
+          "AUPRC_ci95": [
+            0.4870350398017215,
+            0.5232599934932476
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            60,
+            14,
+            7
+          ],
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.04567825949145865,
+            "boot_mean_diff": -0.045757090775878445,
+            "ci95": [
+              -0.06168036320719441,
+              -0.030032224958248317
+            ],
+            "share_a_better": 0.0,
+            "n_boot": 2000
+          }
+        },
+        "LSTM|W=60|ch=both|rep=raw|seed=0": {
+          "AUPRC": 0.5494242167783626,
+          "AUROC": 0.7059190747246019,
+          "AUPRC_ci95": [
+            0.5308981488651431,
+            0.5689554695728922
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            60,
+            21,
+            7
+          ],
+          "chance": 0.3333333333333333,
+          "vs_raw": {
+            "observed_diff": -0.0011202361050866028,
+            "boot_mean_diff": -0.0012707488344665392,
+            "ci95": [
+              -0.01326326893638489,
+              0.010235743491290016
+            ],
+            "share_a_better": 0.4295,
+            "n_boot": 2000
+          }
+        }
+      },
+      "when": {
+        "LightGBM|W=10|ch=raw|rep=summary|seed=0": {
+          "AUPRC": 0.4902243150895259,
+          "AUROC": 0.5879595876317968,
+          "AUPRC_ci95": [
+            0.47414529894050655,
+            0.5076967961604945
+          ],
+          "rep": "summary",
+          "n_inputs": 76,
+          "chance": 0.4064814814814815
+        },
+        "LightGBM|W=10|ch=anom|rep=summary|seed=0": {
+          "AUPRC": 0.47960967861314513,
+          "AUROC": 0.5759688556107165,
+          "AUPRC_ci95": [
+            0.4624001458043903,
+            0.49801720587111215
+          ],
+          "rep": "summary",
+          "n_inputs": 133,
+          "chance": 0.4064814814814815,
+          "vs_raw": {
+            "observed_diff": -0.010614636476380723,
+            "boot_mean_diff": -0.010510220957880491,
+            "ci95": [
+              -0.022833291576828656,
+              0.0008605516011951503
+            ],
+            "share_a_better": 0.037,
+            "n_boot": 2000
+          }
+        },
+        "LightGBM|W=10|ch=both|rep=summary|seed=0": {
+          "AUPRC": 0.48211055355959304,
+          "AUROC": 0.581291546878276,
+          "AUPRC_ci95": [
+            0.4660589902310721,
+            0.5005225110151476
+          ],
+          "rep": "summary",
+          "n_inputs": 202,
+          "chance": 0.4064814814814815,
+          "vs_raw": {
+            "observed_diff": -0.008113761529932928,
+            "boot_mean_diff": -0.007924950719005498,
+            "ci95": [
+              -0.016896009483916417,
+              0.0016257887245568839
+            ],
+            "share_a_better": 0.0515,
+            "n_boot": 2000
+          }
+        },
+        "RF|W=10|ch=raw|rep=summary|seed=0": {
+          "AUPRC": 0.4871150794576481,
+          "AUROC": 0.5821951037494802,
+          "AUPRC_ci95": [
+            0.4712369186268728,
+            0.5048429595452102
+          ],
+          "rep": "summary",
+          "n_inputs": 76,
+          "chance": 0.4064814814814815
+        },
+        "RF|W=10|ch=anom|rep=summary|seed=0": {
+          "AUPRC": 0.4696781876242917,
+          "AUROC": 0.575009221781172,
+          "AUPRC_ci95": [
+            0.4531046978303843,
+            0.48848027692398904
+          ],
+          "rep": "summary",
+          "n_inputs": 133,
+          "chance": 0.4064814814814815,
+          "vs_raw": {
+            "observed_diff": -0.017436891833356394,
+            "boot_mean_diff": -0.017196150794791146,
+            "ci95": [
+              -0.02963159056222652,
+              -0.0045622305870910715
+            ],
+            "share_a_better": 0.0025,
+            "n_boot": 2000
+          }
+        },
+        "RF|W=10|ch=both|rep=summary|seed=0": {
+          "AUPRC": 0.4732775800483574,
+          "AUROC": 0.5732151855550304,
+          "AUPRC_ci95": [
+            0.4567428293917757,
+            0.49162420967352627
+          ],
+          "rep": "summary",
+          "n_inputs": 202,
+          "chance": 0.4064814814814815,
+          "vs_raw": {
+            "observed_diff": -0.013837499409290688,
+            "boot_mean_diff": -0.013814625505143225,
+            "ci95": [
+              -0.024255427550802924,
+              -0.002547236954887123
+            ],
+            "share_a_better": 0.0065,
+            "n_boot": 2000
+          }
+        },
+        "LSTM|W=10|ch=raw|rep=raw|seed=0": {
+          "AUPRC": 0.48920416088612373,
+          "AUROC": 0.5891846808268686,
+          "AUPRC_ci95": [
+            0.47320673911484085,
+            0.50635567931747
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            10,
+            7,
+            7
+          ],
+          "chance": 0.4064814814814815
+        },
+        "LSTM|W=10|ch=anom|rep=raw|seed=0": {
+          "AUPRC": 0.47375222289553126,
+          "AUROC": 0.5826882114008933,
+          "AUPRC_ci95": [
+            0.4563033063476542,
+            0.4922075911458725
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            10,
+            14,
+            7
+          ],
+          "chance": 0.4064814814814815,
+          "vs_raw": {
+            "observed_diff": -0.015451937990592524,
+            "boot_mean_diff": -0.01542129597953339,
+            "ci95": [
+              -0.027971064080500672,
+              -0.0023023327223057237
+            ],
+            "share_a_better": 0.011,
+            "n_boot": 2000
+          }
+        },
+        "LSTM|W=10|ch=both|rep=raw|seed=0": {
+          "AUPRC": 0.48735447485052646,
+          "AUROC": 0.5817781868450136,
+          "AUPRC_ci95": [
+            0.47027782695891507,
+            0.5062392352523175
+          ],
+          "rep": "raw",
+          "n_inputs": [
+            10,
+            21,
+            7
+          ],
+          "chance": 0.4064814814814815,
+          "vs_raw": {
+            "observed_diff": -0.00184968603559732,
+            "boot_mean_diff": -0.0014382577684942774,
+            "ci95": [
+              -0.014715272630741712,
+              0.01247553132893099
+            ],
+            "share_a_better": 0.415,
+            "n_boot": 2000
+          }
+        }
+      }
+    },
+    "hypothesis_best_gain": {
+      "where_hist": {
+        "LightGBM|W=10": 0.0002887666695957636,
+        "LightGBM|W=30": -0.0029039998647948373,
+        "RF|W=10": -0.011637901024849295,
+        "LSTM|W=10": -0.00935990728779923,
+        "LSTM|W=60": -0.005660653835290463
+      },
+      "where": {
+        "LightGBM|W=10": -0.009335802633265722,
+        "LightGBM|W=60": -0.006877414078192201,
+        "RF|W=10": -0.02473110003892942,
+        "RF|W=60": -0.023241864210686858,
+        "LSTM|W=10": 0.0056456411021929,
+        "LSTM|W=60": -0.0011202361050866028
+      },
+      "when": {
+        "LightGBM|W=10": -0.008113761529932928,
+        "RF|W=10": -0.013837499409290688,
+        "LSTM|W=10": -0.00184968603559732
+      }
+    },
+    "hypothesis_mean_gain": {
+      "where_hist": -0.005854739068627613,
+      "where": -0.009943462660661317,
+      "when": -0.007933648991606979
+    }
+  }
+}

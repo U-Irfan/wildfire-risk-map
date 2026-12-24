@@ -101,7 +101,7 @@ def main():
         rationale = (f"Highest 2019 AUPRC: {top} ({C[top]['desc']}) {ap[top]:.4f}. {len(eq)} of {len(C)} candidates "
                      f"are within its 95% bootstrap interval; the simplest of those is {c['model']} with {c['desc']} "
                      f"(AUPRC {ap[chosen]:.4f}"
-                     + (f", {C[chosen]['vs_top']['observed_diff']:+.4f} vs top, 95% CI "
+                     + (f"; top minus chosen {C[chosen]['vs_top']['observed_diff']:+.4f}, 95% CI "
                         f"[{C[chosen]['vs_top']['ci95'][0]:+.4f}, {C[chosen]['vs_top']['ci95'][1]:+.4f}]"
                         if C[chosen]["vs_top"] else "") + "). "
                      + ("The LightGBM + LSTM rank ensemble is significantly better than every other candidate."
@@ -129,7 +129,7 @@ def main():
             d = C[k]["vs_top"]
             rows.append({"task": var, "candidate": f"{C[k]['model']} ({C[k]['desc']})", "AUPRC": ap[k],
                          "95% interval": f"[{ci(B[k])[0]:.3f}, {ci(B[k])[1]:.3f}]",
-                         "vs top": f"{d['observed_diff']:+.4f} [{d['ci95'][0]:+.4f}, {d['ci95'][1]:+.4f}]" if d else "top",
+                         "top - candidate": f"{d['observed_diff']:+.4f} [{d['ci95'][0]:+.4f}, {d['ci95'][1]:+.4f}]" if d else "top",
                          "within noise": "yes" if within[k] else "no", "chosen": "CHOSEN" if k == chosen else ""})
         save_json("model_choice", choice)
         save_json("model_choice_full", full)
@@ -140,7 +140,7 @@ def main():
            "figures/model_choice.png, figures/pr_curves.png\n\nTop 8 candidates per task by 2019 AUPRC (plus the "
            "chosen one). Rule: within the 95% bootstrap interval of the top candidate -> pick the simplest (tree model < "
            "LSTM < 3-seed ensemble < LightGBM+LSTM ensemble; then shorter history, fewer channels, fewer inputs).\n\n"
-           + md_table(rows, ["task", "candidate", "AUPRC", "95% interval", "vs top", "within noise", "chosen"])
+           + md_table(rows, ["task", "candidate", "AUPRC", "95% interval", "top - candidate", "within noise", "chosen"])
            + "\n\n" + "\n".join(f"- {v}: **{c['model']}**, {c['history_length_days']} days, anomalies "
                                 f"{'yes' if c['anomalies'] else 'no'}, AUPRC {c['AUPRC_2019']:.4f} "
                                 f"[{c['AUPRC_2019_ci95'][0]:.4f}, {c['AUPRC_2019_ci95'][1]:.4f}]. {c['rationale']}"
@@ -162,9 +162,13 @@ def figures(full, choice):
                   ("LSTM\n3-seed", "LSTM 3-seed mean", "LSTM"),
                   ("LightGBM +\nLSTM ranks", "LightGBM + LSTM rank ensemble", "text")]
         ch_key = choice[var]["unit_key"] or choice[var]["model"]
+        if ch_key not in [n[1] for n in names]:
+            cm = F[ch_key]["model"]
+            names.insert(2 * ["LightGBM", "RF", "LSTM"].index(cm) + 2 if cm in ("LightGBM", "RF", "LSTM") else len(names),
+                         (f"{NAMES.get(cm, cm)}\nchosen ({F[ch_key]['desc']})", ch_key, cm if cm in COLOURS else "text"))
         for i, (lab, k, col) in enumerate(names):
             r = F[k]
-            ax.bar(i, r["AUPRC"], 0.7, color=COLOURS[col], alpha=1.0 if "best" in lab or "3-seed" in lab or "+" in lab else 0.45,
+            ax.bar(i, r["AUPRC"], 0.7, color=COLOURS[col], alpha=0.45 if "10 d raw" in lab else 1.0,
                    edgecolor=COLOURS["text"] if k == ch_key else "none", lw=2 if k == ch_key else 0,
                    yerr=[[r["AUPRC"] - r["AUPRC_ci95"][0]], [r["AUPRC_ci95"][1] - r["AUPRC"]]],
                    error_kw=dict(lw=0.8, capsize=2, ecolor=COLOURS["text"]))
@@ -173,11 +177,11 @@ def figures(full, choice):
         ax.axhline(v2[var]["AUPRC"], color=COLOURS["LightGBM"], ls=":", lw=1, label=f"v2 LightGBM 10 d ({v2[var]['AUPRC']:.3f})")
         lo = min(F[k]["AUPRC_ci95"][0] for _, k, _ in names)
         hi = max(F[k]["AUPRC_ci95"][1] for _, k, _ in names)
-        ax.set_ylim(lo - 0.01, hi + 0.012)
+        ax.set_ylim(lo - 0.01, hi + 0.02)
         ax.set_xticks(range(len(names)), [n[0] for n in names], fontsize=5.5, rotation=90)
         ax.set_title(f"{VARIANT_LABELS[var]} (chance {choice[var]['chance']:.3f})")
         ax.set_ylabel("2019 AUPRC (95% interval)")
-        ax.legend(fontsize=7, loc="lower right")
+        ax.legend(fontsize=7, loc="upper left")
     fig.suptitle("Final comparison on 2019 validation (pale = 10 days raw; chosen = simplest within the noise of the best)",
                  fontsize=10)
     fig.tight_layout()

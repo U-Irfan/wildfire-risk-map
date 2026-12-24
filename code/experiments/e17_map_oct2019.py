@@ -319,7 +319,7 @@ def main():
                               "x average": v["observed_rate_vs_average"], "mean corrected p": v["mean_corrected_p"]})
     log_md(f"## E17 October 2019 daily risk maps ({stamp()}) -> results/map_oct2019.json, "
            "results/map_oct2019_predictions.csv.gz, figures/map_oct2019_10.png, figures/map_oct2019_24.png, "
-           f"figures/map_oct2019_month.png\n\nChosen map model: {lab}. Trained on 2012-2018, fixed trees/epochs; "
+           f"figures/map_oct2019_month.png\n\n{lab}. Trained on 2012-2018, fixed trees/epochs; "
            f"prior correction with pi = {pi:.6f} (October 2012-18). October 2019 is validation-year data. Capture = "
            "share of the observed fire cell-days in the riskiest 10% / 20% of cells of their own day (per day), or of "
            "all cell-days of the month (pooled).\n\n"
@@ -334,5 +334,119 @@ def main():
                                              for d, v in out["figure_days"].items()))
 
 
+def sensitivity():
+    """The chosen (2019 matched-sample) model ranks map cell-days worse than
+    the E10 RF. Check: the best E13/E14 RF configuration for where + history
+    on the map, and day-cluster bootstrap intervals (resample the 31 days,
+    2,000 times) for differences in cell-day AUROC and per-day top-20%
+    capture between the map models."""
+    from sklearn.metrics import roc_auc_score
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from e15_significance_v3 import best_unit, desc
+    out = load_json("map_oct2019")
+    pi = out["pi"]
+    m, cells, f = cell_fires()
+    oct19 = f[(f.date >= "2019-10-01") & (f.date <= "2019-10-31")]
+    obs = oct19.groupby(["cell", "date"]).size().rename("n_obs").reset_index()
+    m = m.merge(obs, on=["cell", "date"], how="left")
+    m["n_obs"] = m.n_obs.fillna(0).astype(int)
+    m["fire"] = (m.n_obs > 0).astype(int)
+    k, r = best_unit("where_hist", "RF")
+    tag = "v3_rf_best_where_hist"
+    if load_preds("mapmonth", tag) is None:
+        c = {"model": "RF", "config": r["config"], "history_length_days": r["W"], "channels": r["chans"],
+             "inputs": {"weather_representation": r["rep"]}}
+        A, M = map_arrays(c, "where_hist")
+        p = fit_fixed(c, A).predict(M)
+        save_preds("mapmonth", tag, M.meta.sample_id.to_numpy(), p)
+
+    def align(t):
+        z = load_preds("mapmonth", t)
+        d = dict(zip(z[0], z[1]))
+        return np.array([d[i] for i in m.sample_id])
+    P = {"chosen": align("v3_chosen_where_hist"), "RF_best_v3": align(tag), "E10_RF": align("RF"),
+         "conditions_only": align("v3_chosen_where"), "history_only": align("v3_history_only")}
+    res, pcs = {}, {}
+    for name, p in P.items():
+        res[name], pcs[name], _ = evaluate_map(m, p, pi)
+    out["models"]["RF_best_v3"] = res["RF_best_v3"]
+    out["models"]["RF_best_v3"]["config"] = {"key": k, "desc": desc(r), "2019_AUPRC": r["AUPRC"]}
+    y = m.fire.values
+    days = m.date.values
+    ud = np.unique(days)
+    idx_by_day = [np.where(days == d)[0] for d in ud]
+    ranks = {n: day_rank(m, p) for n, p in P.items()}
+    rng = np.random.default_rng(0)
+    B = 2000
+    stats = {n: {"AUROC": np.empty(B), "top20": np.empty(B)} for n in P}
+    for b in range(B):
+        idx = np.concatenate([idx_by_day[i] for i in rng.integers(0, len(ud), len(ud))])
+        yb = y[idx]
+        for n, p in P.items():
+            stats[n]["AUROC"][b] = roc_auc_score(yb, p[idx])
+            stats[n]["top20"][b] = (ranks[n][idx] >= 80)[yb == 1].mean()
+    comp = {}
+    rows = []
+    for a, bname in [("chosen", "E10_RF"), ("RF_best_v3", "E10_RF"), ("chosen", "RF_best_v3"),
+                     ("conditions_only", "E10_RF"), ("history_only", "E10_RF")]:
+        for met in ("AUROC", "top20"):
+            d = stats[a][met] - stats[bname][met]
+            obs_ = (res[a]["AUROC_cellday"] - res[bname]["AUROC_cellday"]) if met == "AUROC" else \
+                (res[a]["capture"]["top20_per_day"] - res[bname]["capture"]["top20_per_day"])
+            lo, hi = np.percentile(d, [2.5, 97.5])
+            comp[f"{a} - {bname} | {met}"] = {"observed_diff": float(obs_), "ci95": [float(lo), float(hi)],
+                                              "share_a_better": float((d > 0).mean())}
+            rows.append({"comparison": f"{a} - {bname}", "metric": "cell-day AUROC" if met == "AUROC" else
+                         "top-20%/day capture", "diff": float(obs_), "95% CI (days resampled)": f"[{lo:+.4f}, {hi:+.4f}]",
+                         "share first better": float((d > 0).mean())})
+    out["sensitivity"] = {"note": "day-cluster bootstrap (31 days resampled with replacement, 2,000 times)",
+                          "comparisons": comp}
+    save_json("map_oct2019", out)
+    rr = res["RF_best_v3"]
+    log_md(f"## E17b Map sensitivity: chosen LightGBM vs random forests on the October 2019 map ({stamp()}) "
+           "-> results/map_oct2019.json (models.RF_best_v3, sensitivity)\n\n"
+           f"Best E13/E14 RF for where + history ({desc(r)}, 2019 AUPRC {r['AUPRC']:.4f}) on the map: AUROC "
+           f"{rr['AUROC_cellday']:.4f}, AUPRC {rr['AUPRC_cellday']:.5f}, top 10%/day {rr['capture']['top10_per_day']:.4f}, "
+           f"top 20%/day {rr['capture']['top20_per_day']:.4f}, expected fires {rr['expected_fires']:.1f} vs "
+           f"{rr['observed_fire_celldays']} observed fire cell-days, ECE {rr['ECE_corrected']:.6f}.\n\n"
+           + md_table(rows, ["comparison", "metric", "diff", "95% CI (days resampled)", "share first better"],
+                      fmt={"diff": "+.4f", "share first better": ".3f"}))
+
+
+def write_rf_csv():
+    """Same per-cell-day file for the best E13/E14 RF (where + history), which
+    ranks the map better than the 2019-chosen LightGBM (E17b). The app can use
+    either file; SHAP explanations (E18) exist only for the LightGBM file."""
+    out = load_json("map_oct2019")
+    pi = out["pi"]
+    m, cells, f = cell_fires()
+    oct19 = f[(f.date >= "2019-10-01") & (f.date <= "2019-10-31")]
+    obs = oct19.groupby(["cell", "date"]).size().rename("n_obs").reset_index()
+    m = m.merge(obs, on=["cell", "date"], how="left")
+    m["n_obs"] = m.n_obs.fillna(0).astype(int)
+    m["fire"] = (m.n_obs > 0).astype(int)
+    z = load_preds("mapmonth", "v3_rf_best_where_hist")
+    d = dict(zip(z[0], z[1]))
+    p = np.array([d[i] for i in m.sample_id])
+    pc = prior_correct(p, pi)
+    rk = day_rank(m, p)
+    pd.DataFrame({"sample_id": m.sample_id, "cell": m.cell, "lat": m.lat.round(5), "lon": m.lon.round(5),
+                  "date": m.date.dt.strftime("%Y-%m-%d"), "score": np.round(p, 6), "p_fire": np.round(pc, 7),
+                  "risk_level": level_of(pc / pi), "day_rank": rk, "fire": m.fire, "n_fires": m.n_obs}
+                 ).to_csv(RESULTS / "map_oct2019_predictions_rf.csv.gz", index=False, compression="gzip")
+    out["recommendation"] = (
+        "The E16 rule (2019 matched-sample AUPRC) picks LightGBM, but on the October 2019 map (all cell-days) the "
+        "random forest ranks cell-days significantly better (E17b: AUROC +0.05, top-20%/day capture +0.13 for the "
+        "best v3 RF vs the chosen LightGBM; day-cluster bootstrap). For the web map, "
+        "map_oct2019_predictions_rf.csv.gz (best v3 RF: 10 days, summary features) is the better-performing file; "
+        "map_oct2019_predictions.csv.gz (chosen LightGBM) is the one with SHAP explanations.")
+    save_json("map_oct2019", out)
+
+
 if __name__ == "__main__":
-    main()
+    if "--rf-csv" in sys.argv:
+        write_rf_csv()
+    elif "--sensitivity" in sys.argv:
+        sensitivity()
+    else:
+        main()
