@@ -96,6 +96,8 @@ def step_grid_cells(root):
     if ep.exists():
         from p2_features import elevation_at
         c["elev_m"] = elevation_at(ep, c.lat.to_numpy(), c.lon.to_numpy())
+    if len(c) < 1000:
+        raise RuntimeError("only %d WUI cells - the blocks table looks wrong" % len(c))
     c.to_parquet(out / "cells.parquet", index=False)
     log("  grid cells: %d WUI cells of 4 km (%.1f min)" % (len(c), (time.time() - t0) / 60))
     # fire history per cell at 1 January of each year

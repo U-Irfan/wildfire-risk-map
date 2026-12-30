@@ -257,6 +257,23 @@ def _run_step(name, fn, root, force=False):
     return "done"
 
 
+def _repair_empty_runs(root):
+    """30 Dec: the first national export read the Puerto Rico geodatabase and
+    produced empty tables that later steps marked as done.  Undo that once."""
+    import shutil as _sh
+    b = root / "blocks" / "blocks_west.csv.gz"
+    if b.exists() and b.stat().st_size < 50e6:
+        log("repair: blocks table from the wrong geodatabase found - removing it and the steps built on it")
+        for f in (root / "blocks").glob("*"):
+            f.unlink()
+        for m in ("wui_export", "samples", "grid_cells", "grid_train", "grid_model", "grid_2019"):
+            (root / "markers" / (m + ".done")).unlink(missing_ok=True)
+        if (root / "grid").exists():
+            _sh.rmtree(root / "grid", ignore_errors=True)
+        if (root / "samples").exists():
+            _sh.rmtree(root / "samples", ignore_errors=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["run", "step", "list"])
@@ -276,6 +293,7 @@ def main():
         fn = dict((n, f) for n, f, _ in STEPS)[a.name]
         run_step(a.name, fn, root, force=a.force)
         return
+    _repair_empty_runs(root)
     t_start = time.time()
     while True:
         log("=" * 60)

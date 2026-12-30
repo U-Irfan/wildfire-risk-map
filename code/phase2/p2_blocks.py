@@ -24,8 +24,12 @@ def _places(root):
 
 
 def _is_national(p):
+    """The lower-48 geodatabase: CONUS_WUI_block_...v4.gdb (4th ed.) or
+    US_States_WUI_block_...v5.gdb (5th ed.).  NOT OCONUS_* (Puerto Rico, territories)."""
     n = p.name.upper()
-    return n.endswith(".GDB") and ("CONUS" in n or "US_STATES" in n)
+    if not n.endswith(".GDB") or n.startswith("OCONUS"):
+        return False
+    return n.startswith("CONUS") or n.startswith("US_STATES")
 
 
 def find_gdb(root):
@@ -55,8 +59,8 @@ def unzip_gdb(z, root):
     out.mkdir(parents=True, exist_ok=True)
     log("unzipping %s (%.1f GB) to %s" % (z, z.stat().st_size / 1e9, out))
     with zipfile.ZipFile(z) as zf:
-        members = [m for m in zf.namelist()
-                   if ".gdb/" in m and ("CONUS" in m.upper() or "US_STATES" in m.upper())]
+        members = [m for m in zf.namelist() if ".gdb/" in m and
+                   any(_is_national(Path(part)) for part in Path(m).parts if part.lower().endswith(".gdb"))]
         if not members:
             raise RuntimeError("no national .gdb inside %s; members e.g. %s" % (z, zf.namelist()[:10]))
         for i, m in enumerate(members):
@@ -91,6 +95,13 @@ def step_wui_export(root):
         (LOGS / "blocks_export_log.txt").write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     if rc not in (0, None):
         raise RuntimeError("export_blocks returned %s - see logs/blocks_export_log.txt" % rc)
+    import pandas as pd
+    n = sum(len(c) for c in pd.read_csv(out / "blocks_west.csv.gz", usecols=[0], chunksize=1_000_000))
+    if n < 1_000_000:                      # the lower 48 have about 11 million blocks
+        for f in need:
+            f.unlink(missing_ok=True)
+        raise RuntimeError("only %d blocks exported from %s - wrong geodatabase?" % (n, gdb.name))
+    log("  %d census blocks exported" % n)
 
 
 STEPS = [("wui_export", step_wui_export, ["fod"])]

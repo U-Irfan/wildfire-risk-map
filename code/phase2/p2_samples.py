@@ -330,6 +330,8 @@ def step_samples(root):
     fod_conus = fod[fod.state.isin(CONUS)]
     if not pw.exists():
         fw = fires[fires.is_wui_at_fire == 1].reset_index(drop=True)
+        if len(fw) < 1000:
+            raise RuntimeError("only %d WUI fires - the WUI export looks wrong" % len(fw))
         log("samples: %d WUI fires 2001-2020 (%d outside every block)"
             % (len(fw), int(fires.block_id.isna().sum())))
         where = build_where(fw, blocks, rng)
