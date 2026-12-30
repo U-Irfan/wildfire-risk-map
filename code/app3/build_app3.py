@@ -8,6 +8,7 @@ export_dir holds what the PC copies to phase2/logs/out:
   importance.json (optional), sample_summary.json (optional), phase1_compare.json (optional)
 site_dir gets index.html (copied) and data/*.
 """
+import base64
 import gzip
 import json
 import shutil
@@ -39,9 +40,12 @@ def main(src, dst):
     iy, ix = cells.iy.to_numpy().astype(np.uint16), cells.ix.to_numpy().astype(np.uint16)
     n = len(cells)
     buf = iy.tobytes() + ix.tobytes() + hud.tobytes() + sidx.tobytes() + wui.tobytes()
-    (dst / "data" / "cells.bin").write_bytes(buf)
+    # binary arrays go out as base64 inside JSON: artifact hosts serve .bin files as
+    # downloads that public-link visitors cannot fetch
+    b64 = lambda b: json.dumps({"b64": base64.b64encode(b).decode()})
+    (dst / "data" / "cells.json").write_text(b64(buf))
     for name, arr in (("risk", risk), ("erc", erc)):
-        (dst / "data" / ("%s.bin.gz" % name)).write_bytes(gzip.compress(arr.tobytes(), 9))
+        (dst / "data" / ("%s.json" % name)).write_text(b64(gzip.compress(arr.tobytes(), 9)))
     f = pd.read_parquet(src / "app_fires_2019.parquet")
     wk0 = np.datetime64(meta["week_start"][:10])
     f["week"] = np.clip(((f.date.values.astype("datetime64[D]") - wk0).astype(int)) // 7, 0, meta["weeks"] - 1)

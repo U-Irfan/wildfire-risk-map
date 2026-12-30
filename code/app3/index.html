@@ -159,9 +159,16 @@ const cv = $('map'), ctx = cv.getContext('2d');
 const off = document.createElement('canvas'), octx = off.getContext('2d');
 let img;
 
+async function bytes(url){              // binary data shipped as base64 inside JSON
+  const j = await (await fetch(url)).json();
+  const s = atob(j.b64), a = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+  return a;
+}
 async function gunzip(url){
-  const r = await fetch(url);
-  const ds = r.body.pipeThrough(new DecompressionStream('gzip'));
+  const buf = await bytes(url);
+  if (buf[0] !== 0x1f || buf[1] !== 0x8b) return buf;          // already decoded by the server
+  const ds = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
   return new Uint8Array(await new Response(ds).arrayBuffer());
 }
 const pct = v => (v*100).toFixed(1).replace(/\.0$/,'') + '%';
@@ -173,10 +180,10 @@ function weekLabel(w){const d=new Date(S.week_start+'T00:00:00');d.setDate(d.get
 async function load(){
   S = await (await fetch('data/summary.json')).json();
   W=S.width; H=S.height; N=S.n;
-  const cb = new Uint8Array(await (await fetch('data/cells.bin')).arrayBuffer());
+  const cb = await bytes('data/cells.json');
   const u16 = (o,n)=>new Uint16Array(cb.buffer.slice(o,o+2*n));
   cells = {iy:u16(0,N), ix:u16(2*N,N), hu:u16(4*N,N), st:cb.slice(6*N,7*N), wui:cb.slice(7*N,8*N)};
-  [risk, erc] = await Promise.all([gunzip('data/risk.bin.gz'), gunzip('data/erc.bin.gz')]);
+  [risk, erc] = await Promise.all([gunzip('data/risk.json'), gunzip('data/erc.json')]);
   fires = await (await fetch('data/fires.json')).json();
   lines = await (await fetch('data/lines.json')).json();
   cellAt = new Int32Array(W*H).fill(-1);
@@ -292,6 +299,8 @@ const NAMES = {lightgbm_tuned:'LightGBM, tuned', lightgbm:'LightGBM', lightgbm_s
 
 function header(){
   const g=S.grid_2019_eval, f=[];
+  if(g){ const a=g.models.lightgbm.fires_captured['top10%'], b=g.models.baseline_erc_pct_d1.fires_captured['top10%'];
+    $('headline').textContent = `${Math.round(a*100)}% of 2019’s WUI fires started in the model’s top tenth of the map — ${(a/b).toFixed(1)}× the fire-danger index`; }
   if(g){ const m=g.models; f.push({v:pct(m.lightgbm.fires_captured['top10%']), t:'of 2019 WUI fires fell in the model’s top 10% of cell-days', a:1});
     f.push({v:pct(m.baseline_erc_pct_d1.fires_captured['top10%']), t:'for the ERC fire-danger index'});
     if(m.baseline_climatology) f.push({v:pct(m.baseline_climatology.fires_captured['top10%']), t:'for climatology (place + season only)'}); }

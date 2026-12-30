@@ -1,0 +1,104 @@
+{
+ "where": {
+  "n_train": 56010,
+  "n_val": 6585,
+  "missing_gridmet": 0,
+  "ERA5-Land 9 km": {
+   "AUPRC": 0.568,
+   "ci": [
+    0.5495,
+    0.5873
+   ]
+  },
+  "gridMET 4 km": {
+   "AUPRC": 0.532,
+   "ci": [
+    0.5138,
+    0.5512
+   ]
+  },
+  "both": {
+   "AUPRC": 0.5618,
+   "ci": [
+    0.5437,
+    0.5809
+   ]
+  },
+  "gridMET_minus_ERA5": {
+   "diff": -0.036,
+   "ci": [
+    -0.0492,
+    -0.0228
+   ],
+   "p_better": 0.0
+  }
+ },
+ "where_hist": {
+  "n_train": 56010,
+  "n_val": 6585,
+  "missing_gridmet": 0,
+  "ERA5-Land 9 km": {
+   "AUPRC": 0.6586,
+   "ci": [
+    0.6423,
+    0.6749
+   ]
+  },
+  "gridMET 4 km": {
+   "AUPRC": 0.6595,
+   "ci": [
+    0.6426,
+    0.6767
+   ]
+  },
+  "both": {
+   "AUPRC": 0.66,
+   "ci": [
+    0.6433,
+    0.6771
+   ]
+  },
+  "gridMET_minus_ERA5": {
+   "diff": 0.0009,
+   "ci": [
+    -0.0052,
+    0.0071
+   ],
+   "p_better": 0.62
+  }
+ },
+ "when": {
+  "n_train": 45994,
+  "n_val": 5400,
+  "missing_gridmet": 0,
+  "ERA5-Land 9 km": {
+   "AUPRC": 0.4871,
+   "ci": [
+    0.4714,
+    0.5037
+   ]
+  },
+  "gridMET 4 km": {
+   "AUPRC": 0.491,
+   "ci": [
+    0.4756,
+    0.5077
+   ]
+  },
+  "both": {
+   "AUPRC": 0.4882,
+   "ci": [
+    0.4721,
+    0.5051
+   ]
+  },
+  "gridMET_minus_ERA5": {
+   "diff": 0.0039,
+   "ci": [
+    -0.0101,
+    0.0166
+   ],
+   "p_better": 0.718
+  }
+ }
+}
