@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US wildland-urban interface fire risk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#10303d);--land:light-dark(#fbfbf2,#13242e);--ink:light-dark(#13242e,#e6eef0);--soft:light-dark(#4b5d66,#9db3bb);--line:light-dark(#a8551b,#c98a55);--acc:#d6127e;--panel:light-dark(#ffffff,#0f2630);--rule:light-dark(#d9dccf,#24404c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,34px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:1px solid var(--rule);background:var(--panel);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+small,.note{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sea);padding:26px 0 6px}
+.top p{max-width:68ch;margin:10px 0 0;color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:18px}
+.fig b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1}
+.fig span{font-size:14px;color:var(--soft)}
+.fig b.acc{color:var(--acc)}
+</style>
+<header class="top">
+ <div class="wrap">
+  <h1 id="headline">Where homes meet wildland, week by week</h1>
+  <p id="lede">Daily chance of a wildfire starting in every 4 km cell of the contiguous US that holds wildland-urban interface housing, averaged by week for 2019 &mdash; a year the models never trained on.</p>
+  <div class="figs" id="figs"></div>
+ </div>
+</header>
+
+<style>
+.mapband{background:var(--sea);padding:1px 0 18px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+@media(max-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{position:relative;background:var(--land);border:1px solid var(--rule);border-radius:10px;overflow:hidden;touch-action:none}
+#map{display:block;width:100%;aspect-ratio:2.25/1;cursor:grab}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.ctl .grp{display:flex;gap:4px;flex-wrap:wrap}
+.week{display:flex;gap:10px;align-items:center;flex:1 1 320px}
+.week input{flex:1;accent-color:var(--acc);height:44px}
+.week output{font-weight:600;min-width:9.5em}
+.zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}
+.zoom button{width:44px;padding:0;font-size:20px;font-weight:800}
+.legend{position:absolute;left:10px;bottom:10px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;font-size:13px;max-width:300px}
+.ramp{height:10px;border-radius:5px;margin:6px 0 2px}
+.ramp+div{display:flex;justify-content:space-between}
+aside.info{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px}
+aside.info h3{font-size:20px;margin-bottom:6px}
+aside.info dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:14px}
+aside.info dt{color:var(--soft)}aside.info dd{margin:0;font-weight:600}
+#spark{width:100%;height:120px;display:block}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;background:var(--land)}
+</style>
+<section class="mapband">
+ <div class="wrap">
+  <div class="ctl">
+   <div class="grp" role="group" aria-label="Layer">
+    <button id="L-risk" aria-pressed="true">Model risk</button>
+    <button id="L-erc" aria-pressed="false">Fire-danger index (ERC)</button>
+   </div>
+   <button id="fires" aria-pressed="true">Fires that week</button>
+   <div class="week"><button id="play" aria-label="Play">&#9654;</button><input id="wk" type="range" min="0" max="51" value="30" aria-label="Week of 2019"><output id="wkl"></output></div>
+  </div>
+  <div class="mapgrid">
+   <div class="mapbox">
+    <canvas id="map"></canvas>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zre" aria-label="Whole country" style="font-size:13px">US</button></div>
+    <div class="legend"><div id="legt"></div><div class="ramp" id="ramp"></div><div><span id="leg0"></span><span id="leg1"></span></div><div class="note" id="legf"></div></div>
+    <div class="loading" id="loading">Loading map data&hellip;</div>
+   </div>
+   <aside class="info" id="info">
+    <h3>Click a cell</h3>
+    <p class="note">Each coloured square is a 4&nbsp;km grid cell with at least 0.5&nbsp;km&sup2; of wildland-urban interface housing. Drag to pan, use + and &minus; to zoom. Magenta dots are the fires reported that week.</p>
+    <div class="ctl grp" id="regions"></div>
+   </aside>
+  </div>
+ </div>
+</section>
+
+<style>
+.band{padding:34px 0}
+.band+.band{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px;margin-top:18px}
+.bars .row{display:grid;grid-template-columns:11em minmax(0,1fr) 4.6em;gap:8px;align-items:center;font-size:14px;margin:5px 0}
+.bars .track{background:light-dark(#eef0e6,#17323d);border-radius:4px;height:20px;position:relative}
+.bars .fill{height:100%;border-radius:4px;background:var(--line)}
+.bars .fill.best{background:var(--acc)}
+.bars .fill.base{background:light-dark(#8fa3ab,#5d7a85)}
+.bars .mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bars b{text-align:right}
+h3.sub{font-size:19px;margin:18px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2 id="h-grid">How much better than the fire-danger index?</h2>
+  <p class="note" style="max-width:70ch">Every WUI cell on every day of 2019 was ranked by each method. The bars show what share of the year&rsquo;s WUI fires started in the highest-ranked cell-days. A random ranking catches as many fires as the share of cell-days it flags.</p>
+  <div class="two" id="capture"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Fire or no fire: the matched tests</h2>
+  <p class="note" style="max-width:70ch">Each reported WUI fire of 2019 against its controls. <b>Where</b>: two WUI places in the same state with similar housing, within 30 days. <b>When</b>: the same place a week before and after. Score: area under the precision&ndash;recall curve (higher is better); the black line marks chance.</p>
+  <div class="two" id="tasks"></div>
+  <h3 class="sub">By region (where + fire history, tuned LightGBM vs ERC)</h3>
+  <div class="scroll"><table id="regtab"></table></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>What drives the predictions</h2>
+  <div class="two"><div class="bars" id="imp"></div><div id="method"></div></div>
+ </div>
+</section>
+
+<style>
+footer{background:var(--sea);padding:22px 0;font-size:14px}
+footer a{color:var(--ink)}
+</style>
+<footer>
+ <div class="wrap">
+  <p><b>Data:</b> fire records FPA FOD 6th ed. (Short, USDA Forest Service); WUI census blocks 1990&ndash;2020 (Radeloff et al., SILVIS / USDA Forest Service); daily weather and fire danger gridMET 4&nbsp;km (Abatzoglou). Models trained on 2001&ndash;2018; 2019 shown here; 2020 is held back for the final test.</p>
+  <p><a href="phase1.html">California detail (phase 1 app)</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STOPS = [[255,243,176],[253,191,90],[242,118,46],[200,36,43],[109,15,61]];
+const LUT = new Uint8ClampedArray(256*3);
+for (let i=0;i<256;i++){const t=i/255*(STOPS.length-1),k=Math.min(STOPS.length-2,Math.floor(t)),f=t-k;
+  for(let c=0;c<3;c++)LUT[i*3+c]=STOPS[k][c]+(STOPS[k+1][c]-STOPS[k][c])*f;}
+$('ramp').style.background = 'linear-gradient(90deg,' + STOPS.map(s=>'rgb('+s+')').join(',') + ')';
+
+let S, cells, risk, erc, fires, lines, W, H, N, cellAt;
+let layer='risk', week=30, showFires=true, sel=-1;
+const view = {s:1, x:0, y:0};
+const cv = $('map'), ctx = cv.getContext('2d');
+const off = document.createElement('canvas'), octx = off.getContext('2d');
+let img;
+
+async function gunzip(url){
+  const r = await fetch(url);
+  const ds = r.body.pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(ds).arrayBuffer());
+}
+const pct = v => (v*100).toFixed(1).replace(/\.0$/,'') + '%';
+const prob = u => Math.pow(10, S.risk_log10_range[0] + u/255*(S.risk_log10_range[1]-S.risk_log10_range[0]));
+const oneIn = p => p>=0.5 ? 'over 1 in 2' : '1 in ' + Math.round(1/p).toLocaleString();
+function weekLabel(w){const d=new Date(S.week_start+'T00:00:00');d.setDate(d.getDate()+7*w);
+  return 'Week of ' + d.toLocaleDateString(undefined,{day:'numeric',month:'short'}) + ' 2019';}
+
+async function load(){
+  S = await (await fetch('data/summary.json')).json();
+  W=S.width; H=S.height; N=S.n;
+  const cb = new Uint8Array(await (await fetch('data/cells.bin')).arrayBuffer());
+  const u16 = (o,n)=>new Uint16Array(cb.buffer.slice(o,o+2*n));
+  cells = {iy:u16(0,N), ix:u16(2*N,N), hu:u16(4*N,N), st:cb.slice(6*N,7*N), wui:cb.slice(7*N,8*N)};
+  [risk, erc] = await Promise.all([gunzip('data/risk.bin.gz'), gunzip('data/erc.bin.gz')]);
+  fires = await (await fetch('data/fires.json')).json();
+  lines = await (await fetch('data/lines.json')).json();
+  cellAt = new Int32Array(W*H).fill(-1);
+  for(let i=0;i<N;i++) cellAt[cells.iy[i]*W+cells.ix[i]] = i;
+  off.width=W; off.height=H; img = octx.createImageData(W,H);
+  $('wk').max = S.weeks-1; $('loading').remove();
+  header(); panels(); regions(); resize(); paint();
+}
+
+function paint(){
+  const a = layer==='risk' ? risk : erc, d = img.data, base = week*N;
+  d.fill(0);
+  for(let i=0;i<N;i++){const v=a[base+i], p=(cells.iy[i]*W+cells.ix[i])*4;
+    d[p]=LUT[v*3]; d[p+1]=LUT[v*3+1]; d[p+2]=LUT[v*3+2]; d[p+3]=255;}
+  octx.putImageData(img,0,0);
+  $('wkl').textContent = weekLabel(week);
+  if(layer==='risk'){ $('legt').textContent='Daily chance of a WUI fire starting in the cell';
+    $('leg0').textContent=oneIn(prob(0)); $('leg1').textContent=oneIn(prob(255)); }
+  else { $('legt').textContent='ERC percentile (local 2001–2018 climate)'; $('leg0').textContent='0'; $('leg1').textContent='100'; }
+  const nf = fires.filter(f=>f[2]===week).length;
+  $('legf').textContent = nf.toLocaleString() + ' WUI fires reported this week';
+  draw(); if(sel>=0) info(sel);
+}
+
+function isDark(){ const t=document.documentElement.dataset.theme; return t ? t==='dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
+function draw(){
+  if(!S || !lines) return;
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio||1;
+  const k = cv.width / W * view.s;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle = getComputedStyle(cv.parentElement).backgroundColor; ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.setTransform(k,0,0,k,view.x*dpr,view.y*dpr);
+  ctx.imageSmoothingEnabled = view.s < 2.5;
+  ctx.drawImage(off,0,0);
+  ctx.lineWidth = 0.7/k*dpr; ctx.strokeStyle = isDark() ? '#c98a55' : '#a8551b';
+  ctx.beginPath();
+  for(const l of lines){ l.forEach((p,j)=>{const x=(p[0]-S.lon0)/S.step+.5, y=(S.lat0-p[1])/S.step+.5; j?ctx.lineTo(x,y):ctx.moveTo(x,y);}); }
+  ctx.stroke();
+  if(showFires){ ctx.fillStyle='#d6127e'; const rad=Math.max(0.6, 2.2*dpr/k);
+    for(const f of fires){ if(f[2]!==week) continue; const x=(f[1]-S.lon0)/S.step+.5, y=(S.lat0-f[0])/S.step+.5;
+      ctx.beginPath(); ctx.arc(x,y,rad,0,7); ctx.fill(); } }
+  if(sel>=0){ ctx.strokeStyle=isDark()?'#ffffff':'#13242e'; ctx.lineWidth=2*dpr/k; ctx.strokeRect(cells.ix[sel]-1,cells.iy[sel]-1,3,3); }
+}
+
+function resize(){ const dpr=devicePixelRatio||1, r=cv.getBoundingClientRect();
+  cv.width=Math.round(r.width*dpr); cv.height=Math.round(r.height*dpr); draw(); }
+const ro = new ResizeObserver(resize); ro.observe(cv);
+
+function zoomAt(f, cx, cy){ const ns=Math.min(24,Math.max(1,view.s*f)); const g=ns/view.s;
+  view.x = cx-(cx-view.x)*g; view.y = cy-(cy-view.y)*g; view.s=ns; clamp(); draw(); }
+function clamp(){ const r=cv.getBoundingClientRect(); const w=r.width*view.s, h=r.height*view.s;
+  view.x=Math.min(0,Math.max(r.width-w,view.x)); view.y=Math.min(0,Math.max(r.height-h,view.y)); }
+function toCell(ev){ const r=cv.getBoundingClientRect(); const k=r.width/W*view.s;
+  const x=Math.floor((ev.clientX-r.left-view.x)/k), y=Math.floor((ev.clientY-r.top-view.y)/k);
+  if(x<0||y<0||x>=W||y>=H) return -1;
+  for(const [dx,dy] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const i=cellAt[(y+dy)*W+x+dx]; if(i>=0) return i;}
+  return -1; }
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y,moved:false};cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+  if(Math.abs(dx)+Math.abs(dy)>4) drag.moved=true; view.x=drag.vx+dx; view.y=drag.vy+dy; clamp(); draw();});
+cv.addEventListener('pointerup',e=>{ if(drag&&!drag.moved){ const i=toCell(e); if(i>=0){sel=i; info(i); draw();} } drag=null;});
+cv.addEventListener('wheel',e=>{e.preventDefault(); const r=cv.getBoundingClientRect(); zoomAt(e.deltaY<0?1.25:0.8,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+const mid=()=>{const r=cv.getBoundingClientRect(); return [r.width/2,r.height/2];};
+$('zin').onclick=()=>zoomAt(1.6,...mid()); $('zout').onclick=()=>zoomAt(0.625,...mid());
+$('zre').onclick=()=>{view.s=1;view.x=0;view.y=0;draw();};
+const setLayer=l=>{layer=l; $('L-risk').setAttribute('aria-pressed',l==='risk'); $('L-erc').setAttribute('aria-pressed',l==='erc'); paint();};
+$('L-risk').onclick=()=>setLayer('risk'); $('L-erc').onclick=()=>setLayer('erc');
+$('fires').onclick=()=>{showFires=!showFires; $('fires').setAttribute('aria-pressed',showFires); draw();};
+$('wk').oninput=e=>{week=+e.target.value; paint();};
+let timer=null;
+$('play').onclick=()=>{ if(timer){clearInterval(timer);timer=null;$('play').innerHTML='&#9654;';return;}
+  $('play').innerHTML='&#10074;&#10074;'; timer=setInterval(()=>{week=(week+1)%S.weeks; $('wk').value=week; paint();},700); };
+addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight'){week=Math.min(S.weeks-1,week+1);$('wk').value=week;paint();}
+  if(e.key==='ArrowLeft'){week=Math.max(0,week-1);$('wk').value=week;paint();} });
+
+const REG = {West:[-125,31,-102,49.5], California:[-124.6,32.4,-114,42.1], Southeast:[-92,24.5,-75,37], Plains:[-106,26,-93,49], Northeast:[-81,37,-66.8,47.6]};
+function regions(){ $('regions').innerHTML = Object.keys(REG).map(k=>`<button data-r="${k}">${k}</button>`).join('');
+  $('regions').querySelectorAll('button').forEach(b=>b.onclick=()=>{const [x0,y0,x1,y1]=REG[b.dataset.r];
+    const r=cv.getBoundingClientRect(); const px0=(x0-S.lon0)/S.step, px1=(x1-S.lon0)/S.step, py0=(S.lat0-y1)/S.step, py1=(S.lat0-y0)/S.step;
+    const s=Math.min(W/(px1-px0), H/(py1-py0)); view.s=Math.max(1,Math.min(24,s)); const k=r.width/W*view.s;
+    view.x=-px0*k + (r.width-(px1-px0)*k)/2; view.y=-py0*k + (r.height-(py1-py0)*k)/2; clamp(); draw();}); }
+
+function info(i){
+  const st=S.states[cells.st[i]]||'', lat=S.lat0-cells.iy[i]*S.step, lon=S.lon0+cells.ix[i]*S.step;
+  const rs=[...Array(S.weeks)].map((_,w)=>risk[w*N+i]), es=[...Array(S.weeks)].map((_,w)=>erc[w*N+i]);
+  const nf = fires.filter(f=>Math.abs(f[0]-lat)<S.step/2+1e-6 && Math.abs(f[1]-lon)<S.step/2+1e-6).length;
+  $('info').innerHTML = `<h3>${esc(st)} cell, ${lat.toFixed(2)}&deg;N ${(-lon).toFixed(2)}&deg;W</h3>
+   <dl><dt>This week</dt><dd>${oneIn(prob(rs[week]))} days</dd>
+   <dt>ERC percentile</dt><dd>${Math.round(es[week]/2.55)}</dd>
+   <dt>WUI area</dt><dd>${(cells.wui[i]/15).toFixed(1)} km&sup2; of 16</dd>
+   <dt>Housing density</dt><dd>${cells.hu[i].toLocaleString()} units/km&sup2;</dd>
+   <dt>WUI fires in 2019</dt><dd>${nf}</dd></dl>
+   <svg id="spark" viewBox="0 0 520 120" preserveAspectRatio="none" role="img" aria-label="Weekly model risk and ERC through 2019"></svg>
+   <p class="note">Magenta: model risk. Grey: ERC percentile. Line: selected week.</p>
+   <div class="ctl grp" id="regions"></div>`;
+  const sv=$('spark'), x=w=>w/(S.weeks-1)*520;
+  const path=(a,c,wd)=>`<path d="${a.map((v,w)=>(w?'L':'M')+x(w).toFixed(1)+','+(112-v/255*104).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${wd}"/>`;
+  sv.innerHTML = path(es,'#8fa3ab',2)+path(rs,'#d6127e',3)+`<line x1="${x(week)}" x2="${x(week)}" y1="0" y2="120" stroke="currentColor" stroke-width="1.5"/>`;
+  regions();
+}
+
+function bars(el, title, rows, max, chance){
+  el.innerHTML = `<h3 class="sub">${esc(title)}</h3>` + rows.map(r=>`<div class="row"><span>${esc(r.n)}</span>
+   <div class="track"><div class="fill ${r.c||''}" style="width:${(100*r.v/max).toFixed(1)}%"></div>${chance!=null?`<div class="mark" style="left:${(100*chance/max).toFixed(1)}%"></div>`:''}</div><b>${r.t}</b></div>`).join('');
+}
+
+const NAMES = {lightgbm_tuned:'LightGBM, tuned', lightgbm:'LightGBM', lightgbm_sameday:'+ same-day weather', lightgbm_plus_firedanger:'+ ERC/BI percentiles',
+  gru:'GRU (GPU)', transformer:'Transformer (GPU)', ensemble:'Ensemble', logistic:'Logistic regression',
+  baseline_erc_pct_d1:'ERC percentile', baseline_bi_pct_d1:'BI percentile', baseline_lr_erc_bi:'ERC + BI (logistic)',
+  baseline_climatology:'Climatology', random:'Random', baseline_erc_d1:'ERC raw', baseline_bi_d1:'BI raw'};
+
+function header(){
+  const g=S.grid_2019_eval, f=[];
+  if(g){ const m=g.models; f.push({v:pct(m.lightgbm.fires_captured['top10%']), t:'of 2019 WUI fires fell in the model’s top 10% of cell-days', a:1});
+    f.push({v:pct(m.baseline_erc_pct_d1.fires_captured['top10%']), t:'for the ERC fire-danger index'});
+    if(m.baseline_climatology) f.push({v:pct(m.baseline_climatology.fires_captured['top10%']), t:'for climatology (place + season only)'}); }
+  f.push({v:S.n.toLocaleString(), t:'WUI cells of 4 km mapped'});
+  f.push({v:S.n_fires.toLocaleString(), t:'WUI fires in 2019 on the map'});
+  $('figs').innerHTML = f.map(x=>`<div class="fig"><b class="${x.a?'acc':''}">${esc(x.v)}</b><span>${esc(x.t)}</span></div>`).join('');
+}
+
+function panels(){
+  const g=S.grid_2019_eval;
+  if(g){ const order=['lightgbm','baseline_climatology','baseline_erc_pct_d1','random'];
+    $('capture').innerHTML = ['top5%','top10%','top20%'].map(q=>`<div class="bars" id="cap-${q}"></div>`).join('');
+    for(const q of ['top5%','top10%','top20%']){
+      bars($('cap-'+q), 'Fires in the top '+q.slice(3)+' of cell-days',
+        order.filter(k=>g.models[k]).map(k=>({n:NAMES[k], v:g.models[k].fires_captured[q], t:pct(g.models[k].fires_captured[q]),
+        c:k==='lightgbm'?'best':(k.startsWith('baseline')||k==='random'?'base':'')})), 1, null); } }
+  const M=S.metrics||{}, T={where:'Where', where_hist:'Where + fire history', when:'When'};
+  $('tasks').innerHTML = Object.keys(T).filter(t=>M[t]).map(t=>`<div class="bars" id="t-${t}"></div>`).join('');
+  for(const t of Object.keys(T)){ if(!M[t]) continue; const ms=M[t].models;
+    const keys=Object.keys(ms).filter(k=>NAMES[k] && !['baseline_erc_d1','baseline_bi_d1'].includes(k)).sort((a,b)=>ms[b].auprc-ms[a].auprc);
+    const best=keys.find(k=>!k.startsWith('baseline'));
+    const mx=Math.min(1,Math.max(...keys.map(k=>ms[k].auprc))*1.08);
+    bars($('t-'+t), T[t]+' (chance '+M[t].chance.toFixed(3)+')', keys.map(k=>({n:NAMES[k], v:ms[k].auprc, t:ms[k].auprc.toFixed(3),
+      c:k===best?'best':(k.startsWith('baseline')?'base':'')})), mx, M[t].chance); }
+  const rg=(M.where_hist||{}).by_region;
+  if(rg){ $('regtab').innerHTML = '<tr><th>Region</th><th>Fires 2019</th><th>Chance</th><th>LightGBM</th><th>ERC</th></tr>' +
+    Object.entries(rg).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n_fires.toLocaleString()}</td><td>${v.chance.toFixed(3)}</td><td><b>${v.lightgbm_tuned.toFixed(3)}</b></td><td>${v.baseline_erc_pct_d1.toFixed(3)}</td></tr>`).join(''); }
+  const im=(S.importance||{}).where_hist_shap || (S.grid_model||{}).importance;
+  if(im){ const e=Object.entries(im).slice(0,12), mx=e[0][1];
+    bars($('imp'), 'Top inputs (mean |SHAP|, where + history)', e.map(([k,v])=>({n:k, v, t:v.toFixed(3)})), mx, null); }
+  const ss=S.sample_summary;
+  $('method').innerHTML = `<h3 class="sub">Method in brief</h3><p class="note" style="font-size:15px">${ss?`${ss.where_fires.toLocaleString()} WUI fires 2001–2020 across 48 states, each with ${((ss.where_rows-ss.where_fires)/ss.where_fires).toFixed(1)} matched no-fire places and up to two same-place days. `:''}
+   Inputs: 61 days of gridMET weather and fuel moisture, census-block housing and vegetation, and the fire history of the previous 10 years. Training 2001–2018, checks on 2018, results on 2019; 2020 untouched. The map model learns from every WUI fire cell-day against random cell-days and is corrected back to the true daily rate.</p>`;
+}
+
+load().catch(err=>{ const l=$('loading'); if(l) l.textContent='Could not load the map data: '+err.message; });
+}
+</script>
+</body>
+</html>

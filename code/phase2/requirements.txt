@@ -1,0 +1,17 @@
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+lightgbm
+xarray
+netCDF4
+h5netcdf
+geopandas
+pyogrio
+shapely
+pyproj
+requests
+psutil
+optuna
+matplotlib

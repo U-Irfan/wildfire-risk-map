@@ -70,13 +70,13 @@ ID_PATTERNS = [r'^BLK20$', r'^GEOID20$', r'^BLK_?ID20$', r'^BLOCKID20$',
                r'^BLK10$', r'^GEOID10$', r'^BLOCKID10$', r'^GEOID$',
                r'^BLOCK_?ID$', r'^BLK_?ID$', r'^BLK\d*$', r'^GISJOIN$']
 STATE_PATTERNS = [r'^STATEFP\d*$', r'^STATE_?FIPS$', r'^STFIPS\d*$',
-                  r'^STATE_?FP$', r'^STATE$', r'^STATE_?ABBR$', r'^STUSPS\d*$',
+                  r'^STATE_?FP$', r'^STATE$', r'^STATE_?ABBR$', r'^STATE_?ABBREV$', r'^STUSPS\d*$',
                   r'^ST_?ABBR$', r'^ST$', r'^STATE_?NAME$']
 _YR = r'_?((?:19|20)\d{2}|\d{2})$'
 YEAR_PATTERNS = {
     'huden': [r'^HUDEN' + _YR, r'^HU_?DEN' + _YR, r'^HDEN' + _YR,
               r'^HOUSING_?DEN(?:SITY)?' + _YR, r'^HU_?DENS(?:ITY)?' + _YR],
-    'veg': [r'^VEG' + _YR, r'^WVEG' + _YR, r'^WILD_?VEG' + _YR,
+    'veg': [r'^VEG((?:19|20)\d{2})_?PC$', r'^VEG' + _YR, r'^WVEG' + _YR, r'^WILD_?VEG' + _YR,
             r'^VEG_?PCT' + _YR, r'^PCT_?VEG' + _YR, r'^PVEG' + _YR,
             r'^VEG_?P' + _YR, r'^WILDLAND_?VEG(?:_?PCT)?' + _YR],
     'wuiflag': [r'^WUIFLAG' + _YR, r'^WUI_?FLAG' + _YR, r'^WUI_?CODE' + _YR],

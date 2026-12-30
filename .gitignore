@@ -8,3 +8,4 @@ __pycache__/
 *.pyc
 *.log
 *.csv.gz
+code/phase2/inputs/fod.zip
